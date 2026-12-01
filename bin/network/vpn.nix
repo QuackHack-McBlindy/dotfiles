@@ -31,13 +31,11 @@ in {
       case "$MODE" in
         up)
           sudo ${wgQuick} up "$CONFIG"
+          curl icanhazip.com
           ;;
         down)
           sudo ${wgQuick} down "$CONFIG"
-          ;;
-        *)
-          echo "Usage: vpn [up|down] [home|hide]"
-          exit 1
+          curl icanhazip.com
           ;;
       esac
     '';

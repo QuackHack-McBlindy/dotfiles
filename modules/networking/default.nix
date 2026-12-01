@@ -90,9 +90,9 @@
             hosts = {
                 "192.168.1.1" = [ "router.lan" "router.local" "router" ];
                 # 🦆 say ⮞ NixOS hosts
-                "${hosts.desktop.ip}"          = [ "desktop.lan" "desktop.local" "desktop" ];
+                "${hosts.desktop.ip}"          = [ "desktop.lan" "desktop.local" "desktop" "cache.lan" "cache" ];
                 "${hosts.desktop.wgip}"        = [ "desktop.wg" ];
-                "${hosts.homie.ip}"            = [ "homie.lan" "homie.local" "homie" "cache" ];
+                "${hosts.homie.ip}"            = [ "homie.lan" "homie.local" "homie" ];
                 "${hosts.homie.wgip}"          = [ "homie.wg" ];
                 "${hosts.laptop.ip}"           = [ "laptop.lan" "laptop.local" "laptop" ];
                 "${hosts.laptop.wgip}"         = [ "desktop.wg" ];
@@ -176,7 +176,6 @@ in {
         (lib.mkIf (lib.elem "default" config.this.host.modules.networking) defaultNetworking)
 
         (lib.mkIf (lib.elem "wireless" config.this.host.modules.networking) (lib.mkMerge [
-            #defaultNetworking
             wirelessNetworking
         ]))
 

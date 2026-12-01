@@ -213,7 +213,7 @@
 
         git fetch origin main
         if ! git merge-tree --write-tree HEAD origin/main >/dev/null 2>&1; then
-          echo "error: dev has conflicts with main — release PR would be unmergeable" >&2
+          echo "error: dev has conflicts with main - release PR would be unmergeable" >&2
           echo "resolve with: git merge origin/main   (then re-run)" >&2
           duck_fuck
           exit 1
@@ -274,7 +274,7 @@
         echo "waiting for CI checks to pass..."
         if ! gh pr checks "$pr_url" --watch --fail-fast; then
           echo ""
-          echo "❌ CI FAILED — PR left open"
+          echo "❌ CI FAILED - PR left open"
           echo ""
 
           echo "Fetching failed workflow runs..."
@@ -319,7 +319,7 @@
           sleep 2
         done
         if [[ "$mergeable" != "MERGEABLE" ]]; then
-          echo "error: PR is not mergeable ($mergeable) — inspect $pr_url" >&2
+          echo "error: PR is not mergeable ($mergeable) - inspect $pr_url" >&2
           duck_fuck
           exit 1
         fi

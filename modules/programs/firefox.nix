@@ -439,9 +439,8 @@ in {
         DisableAccounts = true;
 
 # 🦆 duck say ⮞ BOOKMARKS ==============================#
-        Bookmarks = {
-          __content = defaultBookmarks;
-        };
+        Bookmarks = defaultBookmarks;
+
 
 # 🦆 duck say ⮞ AddOns - Extensions =====================#
         ExtensionSettings = {

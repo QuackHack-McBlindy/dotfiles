@@ -9,6 +9,8 @@ let
   sanitize = path:
     replaceStrings ["/"] ["-"] (removePrefix "/" (removePrefix "./" path));
 
+
+  # 🦆 duck say ⮞ Create a home, yo!
   mkUserLinks = user: baseDir: let
     userHome  = config.users.users.${user}.home;
     storePath = builtins.path {
@@ -20,6 +22,12 @@ let
 
     find ${storePath} -type f -print0 | while IFS= read -r -d $'\0' src; do
       rel_path="''${src#${storePath}/}"
+
+      # 🦆 strip .sh for scripts in bin/
+      if [[ "$rel_path" == bin/*.sh ]]; then
+        rel_path="''${rel_path%.sh}"
+      fi
+
       target="${userHome}/''${rel_path}"
       dir="$(dirname "$target")"
 
@@ -117,7 +125,7 @@ in {
             fi
             ln -vsfn "${toString source}" "${fullPath}"
             chown -h "${username}:users" "${fullPath}"
-            echo "🦆 duck say ⮞ Linked: ${fullPath} → ${toString source}"
+            echo "🦆 duck say ⮞ Linked: ${fullPath} -> ${toString source}"
           '';
       in {
         text = concatStringsSep "\n" (mapAttrsToList mkLink config.link);

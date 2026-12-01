@@ -10,29 +10,36 @@
 } : let
   # 🦆 says ⮞ dis fetch what host has Mosquitto
   sysHosts = lib.attrNames self.nixosConfigurations;
-  mqttHost = lib.findSingle (host:
+
+  zigduckHost = lib.findSingle (host:
       let cfg = self.nixosConfigurations.${host}.config;
-      in cfg.services.mosquitto.enable or false
+      in builtins.elem "zigduck" cfg.this.host.modules.services
     ) null null sysHosts;
-  mqttHostip = if mqttHost != null
-    then self.nixosConfigurations.${mqttHost}.config.this.host.ip or (
-      let
-        resolved = builtins.readFile (pkgs.runCommand "resolve-host" {} ''
-          ${pkgs.dnsutils}/bin/host -t A ${mqttHost} > $out
-        '');
-      in
-        lib.lists.head (lib.strings.splitString " " (lib.lists.elemAt (lib.strings.splitString "\n" resolved) 0))
-    )
-    else (throw "No Mosquitto host found in configuration");
-  mqttAuth = "-u mqtt -P $(cat ${config.sops.secrets.z2m_mosquitto.path})";
+
+  isZigduckHost = config.this.host.hostname == zigduckHost;
 
 in {
+  security.sudo.extraRules = [
+    {
+      users = [ "pungkula" ];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/systemctl start xmrig";
+          options = [ "NOPASSWD" ];
+        }
+        {
+          command = "/run/current-system/sw/bin/systemctl stop xmrig";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
+
   yo.scripts.tibber = {
-    description = "Fetches home electricity price data";
+    description = "Fetches home electricity price data and starts/stops XMRig based on price. ";
     category = "🛖 Home Automation";
     aliases = ["el"];
-#    runAt = lib.mkIf (config.this.host.hostname != "homie") [ "07:00" "18:00" ];
-#    runEvery = lib.mkIf (config.this.host.hostname == "homie") "55";
+    runEvery = "05";
     parameters = [
       { name = "mode"; description = "Operational mode, possible values are: price, usage and history"; default = "usage";  }
       { name = "homeIDFile"; description = "File path containing the Tibber user home ID"; default = config.sops.secrets.tibber_id.path;  }
@@ -41,7 +48,7 @@ in {
       { name = "user"; description = "User which Mosquitto runs on"; default = "mqtt"; optional = false; }
       { name = "pwfile"; description = "Password file for Mosquitto user"; optional = false; default = config.sops.secrets.z2m_mosquitto.path; }
     ];
-    logLevel = "DEBUG";
+    logLevel = "INFO";
     helpFooter = ''
       ${pkgs.gnuplot}/bin/gnuplot -persist <<EOF
 set xdata time
@@ -56,9 +63,6 @@ EOF
     '';
     code = ''
       ${cmdHelpers}
-      MQTT_BROKER="${mqttHostip}" && dt_debug "$MQTT_BROKER"
-      MQTT_USER="$user" && dt_debug "$MQTT_USER"
-      MQTT_PASSWORD=$(cat "$pwfile")
       TIBBER_TOKEN=$(cat $APIKeyFile)
       HOME_ID=$(cat $homeIDFile)
       SAVE_PATH="$filePath"
@@ -101,7 +105,10 @@ EOF
 
         dt_debug "$TOTAL SEK / kWh"
         echo "$TOTAL SEK / kWh"
-        mqtt_pub -t "${zigduck.baseTopic}/tibber/price" -m "{\"current_price\": $TOTAL}"
+        ${lib.optionalString isZigduckHost ''
+          zigduck-cli --publish --topic "${zigduck.baseTopic}/tibber/price" --payload "{\"current_price\": $TOTAL}"
+          dt_debug "published price"
+        ''}
         yo say --text "Aktuellt elpris är just nu: $TOTAL kronor per kilo watt timme"
       fi
 
@@ -169,8 +176,12 @@ EOF
 
         dt_debug "Elförbrukning hittills i $MONTH_NAME: $TOTAL_KWH kWh"
         echo "$TOTAL_KWH"
-        #mqtt_pub -t "${zigduck.baseTopic}/tibber/usage" -m "{\"monthly_usage\": $TOTAL_KWH}"
-        mqtt_pub -t "${zigduck.baseTopic}/tibber/usage" -m "{\"monthly_usage\": \"$TOTAL_KWH\"}"
+
+        ${lib.optionalString isZigduckHost ''
+          zigduck-cli --publish --topic "${zigduck.baseTopic}/tibber/usage" --payload "{\"monthly_usage\": \"$TOTAL_KWH\"}"
+          dt_debug "published usage"
+        ''}
+
 
         QUERY_JSON=$(${pkgs.jq}/bin/jq -n \
           --arg q "{
@@ -209,18 +220,30 @@ EOF
 
         dt_debug "$TOTAL SEK / kWh"
         echo "$TOTAL SEK / kWh"
-        mqtt_pub -t "${zigduck.baseTopic}/tibber/price" -m "{\"current_price\": \"$TOTAL\"}"
-        mqtt_pub -t "${zigduck.baseTopic}/tibber/energy" -m "{\"current_price\": \"$TOTAL\", \"monthly_usage\": \"$TOTAL_KWH\"}"
+        ${lib.optionalString isZigduckHost ''
+          zigduck-cli --publish --topic "${zigduck.baseTopic}/tibber/price" --payload "{\"current_price\": \"$TOTAL\"}"
+          zigduck-cli --publish --topic "${zigduck.baseTopic}/tibber/energy" --payload "{\"current_price\": \"$TOTAL\", \"monthly_usage\": \"$TOTAL_KWH\"}"
+          dt_debug "published"
+        ''}
+
 
         yo say --text "Aktuellt elpris är just nu: $TOTAL kronor per kilo watt timme"
+      fi
+
+      if (( $(echo "$TOTAL > 0.52" | bc -l) )); then
+        dt_debug "Price is $TOTAL: stopping xmrig"
+        sudo systemctl stop xmrig
+      else
+        dt_debug "Price is $TOTAL: starting xmrig"
+        sudo systemctl start xmrig
       fi
     '';
     voice = {
       priority = 3;
       sentences = [
-        "vad kostar strömmen"
-        "hur mycket kostar strömmen"
-        "vad är elpriset just nu"
+        "(va|vad) kostar (strömmen|elen)"
+        "hur mycket kostar (strömmen|elen)"
+        "vad är el[ ]priset [just] [nu]"
       ];
     };
   };

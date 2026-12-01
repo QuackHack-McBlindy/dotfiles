@@ -27,7 +27,7 @@
   # 🦆 says ⮞ auto detect summer/winter time (for EPG)
   flakeEpoch =
     if self ? lastModified then toString self.lastModified
-    else throw "flake has no lastModified — needs to be a git-backed flake";
+    else throw "flake has no lastModified - needs to be a git-backed flake";
   tzProbe = pkgs.runCommand "tz-probe" {
     nativeBuildInputs = [ pkgs.tzdata ];
     env.TZDIR = "${pkgs.tzdata}/share/zoneinfo";
@@ -389,13 +389,13 @@ in { # 🦆 duck say ⮞ house config
             ];
 
             motion_detected = [
+              # 🦆 ⮞ 1: start lights.
+              # 🦆 ⮞ 2: cancel the off-countdown on fan.
+              # 🦆 ⮞ 3: if my team is playin' NOW activate scene & if tv is off start the game on TV and TTS dat the game is on now
               { type = "scene"; scene = "kitchenInstant"; }
               { type = "shell";
                 command = ''
-                  { type = "scene"; scene = "kitchenInstant"; }
-                  # 🦆 ⮞ 1: start lights.
-                  # 🦆 ⮞ 2: cancel the off-countdown on fan.
-                  # 🦆 ⮞ 3: if my team is playin' NOW activate scene & if tv is off start the game on TV and TTS dat the game is on now
+                  zigduck-cli --publish --topic "zigduck/Fläkt/set" --payload '{"countdown": 0}'
                   STATE=$(jq -r '."Fläkt".state' /var/lib/zigduck/state.json)
                   if [ "$STATE" = "OFF" ]; then
                     zigduck-cli --device "Fläkt" --state on

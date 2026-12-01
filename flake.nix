@@ -38,4 +38,4 @@
             devShells   = lib.mapModules  ./devShells (path: import path);
             #checks      = lib.mapModules ./tests (path: import path);
             specialArgs = { pkgs = system: nixpkgs.legacyPackages.${system}; };
-        };} # 🦆 duck say ⮞ flakes all set, with no debating — next nix file awaiting, ducks be there waitin'
+        };} # 🦆 duck say ⮞ flakes all set, with no debating - next nix file awaiting, ducks be there waitin'

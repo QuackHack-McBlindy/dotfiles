@@ -1,5 +1,5 @@
 # dotfiles/bin/misc/duckPUCK.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
-{ # 🦆 says ⮞ hockey assistant and analyzer — SHL + HockeyAllsvenskan
+{ # 🦆 says ⮞ hockey assistant and analyzer - SHL + HockeyAllsvenskan
   self,
   lib,
   config,

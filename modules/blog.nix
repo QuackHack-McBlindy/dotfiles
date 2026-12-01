@@ -246,7 +246,7 @@
     ''
       <p class="big-quote">${section.content}</p>
       ${optionalString (section.author or null != null)
-        ''<p class="big-quote-cite">— ${esc section.author}</p>''}
+        ''<p class="big-quote-cite">- ${esc section.author}</p>''}
     '';
 
   renderCrossLinks = links: ''
@@ -1879,7 +1879,7 @@ in {
       default = null;
       description = ''
         Full override for posts.json. When set, blog.posts is used ONLY for
-        page generation — this list is emitted verbatim as posts.json.
+        page generation - this list is emitted verbatim as posts.json.
       '';
     };
 

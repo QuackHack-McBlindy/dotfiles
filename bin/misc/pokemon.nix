@@ -47,6 +47,66 @@
             '.pokemon[$pokemon].abilities[] | select(.hidden == true).name'
     }
 
+    pokedex_weaknesses() {
+        local pokemon="$1"
+
+        local type_chart='
+        {
+          "normal":   [],
+          "fire":     ["grass","ice","bug","steel"],
+          "water":    ["fire","ground","rock"],
+          "electric": ["water","flying"],
+          "grass":    ["water","ground","rock"],
+          "ice":      ["grass","ground","flying","dragon"],
+          "fighting": ["normal","ice","rock","dark","steel"],
+          "poison":   ["grass","fairy"],
+          "ground":   ["fire","electric","poison","rock","steel"],
+          "flying":   ["grass","fighting","bug"],
+          "psychic":  ["fighting","poison"],
+          "bug":      ["grass","psychic","dark"],
+          "rock":     ["fire","ice","flying","bug"],
+          "ghost":    ["psychic","ghost"],
+          "dragon":   ["dragon"],
+          "dark":     ["psychic","ghost"],
+          "steel":    ["ice","rock","fairy"],
+          "fairy":    ["fighting","dragon","dark"]
+        }'
+
+        _pokedex_json | jq -r --arg pokemon "$pokemon" --argjson chart "$type_chart" '
+          . as $dex
+          | ($dex.pokemon[$pokemon].types // []) as $defTypes
+          | if ($defTypes | length) == 0 then ""
+            else
+              [ $chart | to_entries[] as $atk
+                | ($defTypes | map(select(. as $d | $atk.value | index($d))) | length) as $n
+                | select($n > 0)
+                | "\($atk.key) ×\(if $n == 1 then 2 else 4 end)"
+              ] | join(", ")
+            end
+        '
+    }
+
+    pokedex_evolve_level() {
+        _pokedex_json | jq -r --arg pokemon "$1" '
+          [ .pokemon[$pokemon].evolutionSteps[]?
+            | select(.species != $pokemon)
+            | select(.condition != null)
+            | select(.condition | test("(^|\\s)(Lv\\.|Level)\\s*[0-9]+"))
+            | .condition | capture("(Lv\\.|Level)\\s*(?<lv>[0-9]+)").lv
+          ] | .[0] // empty
+        '
+    }
+
+    pokedex_evolve_condition() {
+        _pokedex_json | jq -r --arg pokemon "$1" '
+          [ .pokemon[$pokemon].evolutionSteps[]?
+            | select(.species != $pokemon)          # skip the self-entry
+            | select(.condition != null and .condition != "")
+            | "\(.species) (\(.condition))"
+          ] | join(", ")
+        '
+    }
+
     pokedex_cry() {
         local pokemon="$1"
         local version="''${2:-latest}"
@@ -112,7 +172,6 @@
             '.pokemon[$pokemon].evolutionSteps[].species'
     }
 
-
     pokedex_happiness() {
         _pokedex_json | jq -r --arg pokemon "$1" \
             '.pokemon[$pokemon].baseHappiness // "unknown"'
@@ -147,8 +206,6 @@
         _pokedex_json | jq -r --arg pokemon "$1" \
             '.pokemon[$pokemon].genera // "unknown"'
     }
-
-
 
     pokedex_evo_chain_json() {
         local pokemon="$1"
@@ -208,9 +265,8 @@
   '';
 in {
   yo.scripts.pokemon = {
-    description = "Search user defined Pokémon using PokéNix.";
+    description = "Search user defined Pokémon using PokéNix, or ask the Pokédex any Pokémon related question.";
     category = "🧩 Miscellaneous";
-    # autoStart = false;
     logLevel = "WARNING";
     parameters = [
       { name = "pokemon";    type = "string"; description = "Subject Pokémon";
@@ -463,6 +519,29 @@ in {
                 echo "No happiness data for $POKEMON."
               else
                 echo "$POKEMON has base happiness $V."
+              fi
+              ;;
+            evolvelevel)
+              [ -z "$POKEMON" ] && { echo "Which Pokémon?"; exit 0; }
+              V=$(pokedex_evolve_level "$POKEMON")
+              if [ -n "$V" ]; then
+                echo "$POKEMON evolves at level $V."
+              else
+                C=$(pokedex_evolve_condition "$POKEMON")
+                if [ -z "$C" ]; then
+                  echo "$POKEMON doesn't evolve."
+                else
+                  echo "$POKEMON has no level-based evolution - it evolves into $C."
+                fi
+              fi
+              ;;
+            weakness)
+              [ -z "$POKEMON" ] && { echo "Which Pokémon?"; exit 0; }
+              W=$(pokedex_weaknesses "$POKEMON")
+              if [ -z "$W" ] || [ "$W" = "[]" ]; then
+                echo "No weakness data for $POKEMON."
+              else
+                echo "$POKEMON's weaknesses: $W."
               fi
               ;;
             catchrate)
@@ -818,6 +897,7 @@ in {
         "vad {question} [en] {pokemon}"
         "när {question} [en] {pokemon}"
         "i vilken level {question} [sig] [en] {pokemon} {move}"
+        "i vilken level {question} [sig] [en] {pokemon}"
         "vilka [egg] {question} [är|har] {pokemon} [i]"
         "vad har {pokemon} för {question} [ability]"
 
@@ -888,6 +968,8 @@ in {
           { "in" = "från|evolvesfrom|evolves-from";  out = "evolvesfrom"; }
           { "in" = "art|kategori|species|genera";    out = "genera"; }
           { "in" = "lär|får|inlärning|learn";        out = "learnset"; }
+          { "in" = "evolve level|evolution level|utvecklingsnivå|utvecklas|utveckla|utvecklar"; out = "evolvelevel"; }
+          { "in" = "weakness|weaknesses|svaghet|svagheter"; out = "weakness"; }
           #{ "in" = "evolvar|evolvas|evolve|evolution";       out = "evolve"; }
           # json field: pastTypes
           # json field: locationAreaEncounters

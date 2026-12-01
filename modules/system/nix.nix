@@ -1,155 +1,140 @@
-{
+# dotfiles/modules/system/nix.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+#    »  ★ QuackHack-McBLindy.com ★ «
+{ # 🦆 ⮞ nix configuration
   config,
   lib,
   pkgs,
   ...
-} : let
+}: let
+  inherit (lib) mkIf elem optional;
 
-    SSLpem = ''
-        "@SSLCERT@"
-    '';
-    SSLFile =
-        pkgs.runCommand "SSLFile"
-            { preferLocalBuild = true; }
-            ''
-            cat > $out <<EOF
-${SSLpem}
-EOF
-            '';
-    buildKey = ''
-        "@BUILDKEY@"
-    '';
+  isInstaller = config.this.installer;
+  cacheEnabled =
+    (!isInstaller) && (elem "cache" config.this.host.modules.services);
 
-    buildKeyFile =
-        pkgs.runCommand "buildKeyFile"
-            { preferLocalBuild = true; }
-            ''
-            cat > $out <<EOF
-${buildKey}
-EOF
-            '';
+  nixCABundle = "/run/nix/ca-bundle.pem";
 in {
-    config = lib.mkIf (lib.elem "nix" config.this.host.modules.system) {
-        documentation.nixos.enable = false;
-        nixpkgs.config.allowUnfree = true;
-        system.tools.nixos-option.enable = true;
+  config = mkIf (elem "nix" config.this.host.modules.system) {
+    documentation.nixos.enable = false;
+    nixpkgs.config.allowUnfree = true;
+    system.tools.nixos-option.enable = true;
 
-        nix = {
-            distributedBuilds = true;
+    nix = {
+      distributedBuilds = true;
 
-            buildMachines = [{
-                protocol = "ssh";
-                hostName = "desktop";
-                sshUser = "builder";
-                sshKey = "/root/.ssh/id_ed25519_builder";
-                system = "x86_64-linux";
-                maxJobs = 4;
-                speedFactor = 5;
-                supportedFeatures = [ "kvm" "big-parallel" ];
-                mandatoryFeatures = [ "big-parallel" ];
-            }];
+      buildMachines = [{
+        protocol          = "ssh";
+        hostName          = "desktop";
+        sshUser           = "builder";
+        sshKey            = "/root/.ssh/id_ed25519_builder";
+        system            = "x86_64-linux";
+        maxJobs           = 4;
+        speedFactor       = 5;
+        supportedFeatures = [ "kvm" "big-parallel" ];
+        mandatoryFeatures = [ "big-parallel" ];
+      }];
 
-            settings = {
-                # direnv
-                keep-outputs = true;
-                keep-derivations = true;
+      settings =
+        {
+          keep-outputs     = true;
+          keep-derivations = true;
 
-                warn-dirty = false;
-                experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
-                auto-optimise-store = true;
-                sandbox = true;
-                log-lines = 30;
-                min-free = 1073741824; # 1GB
-                max-free = 8589934592; # 8GB
+          warn-dirty            = false;
+          experimental-features = [ "nix-command" "flakes" "pipe-operators" ];
+          auto-optimise-store   = true;
+          sandbox               = true;
+          log-lines             = 30;
+          min-free              = 1073741824;
+          max-free              = 8589934592;
 
-                builders-use-substitutes = true;
-                allowed-users = [
-                    "@wheel"
-                    "builder"
-                    "pungkula"
-                ];
-                trusted-users = [
-                    "root"
-                    "pungkula"
-                    "builder"
-                ];
-                trusted-public-keys = [ config.this.host.keys.publicKeys.cache ];
-                substituters = [
-                    "https://cache/"
-                    "https://cache.nixos.org/"
-                ];
-            };
+          builders-use-substitutes = true;
 
-            extraOptions = ''
-                download-buffer-size = 2097152
-                connect-timeout = 15
-                http-connections = 50
+          allowed-users = [ "@wheel" "pungkula" ]
+                       ++ optional config.this.user.builder.enable "builder";
+          trusted-users = [ "root" "pungkula" ]
+                       ++ optional config.this.user.builder.enable "builder";
 
-                show-trace = true
-                trace-function-calls = false
-            '';
+          trusted-public-keys = [
+            "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+          ] ++ optional (config.this.host.keys.publicKeys ? cache)
+                 config.this.host.keys.publicKeys.cache;
 
-            gc = {
-                automatic = true;
-                dates = "weekly";
-                options = "--delete-older-than 7d";
-            };
+          substituters = [ "https://cache.nixos.org/" ]
+                      ++ optional (!isInstaller) "https://cache.lan/";
+        }
+        // lib.optionalAttrs (!isInstaller) {
+          ssl-cert-file = nixCABundle;
         };
 
-        systemd.services.clear-log = {
-            description = "Clear >1 month-old logs every week";
-            serviceConfig = {
-                Type = "oneshot";
-                ExecStart = "${pkgs.systemd}/bin/journalctl --vacuum-time=21d";
-            };
-        };
-        systemd.timers.clear-log = {
-            wantedBy = [ "timers.target" ];
-            partOf = [ "clear-log.service" ];
-            timerConfig.OnCalendar = "weekly UTC";
-        };
+      extraOptions = ''
+        download-buffer-size = 2097152
+        connect-timeout      = 15
+        http-connections     = 50
+        show-trace           = true
+        trace-function-calls = false
+      '';
 
-        systemd.services.build_config = lib.mkIf (!config.this.installer) {
-            wantedBy = [ "multi-user.target" ];
+      gc = {
+        automatic = true;
+        dates     = "weekly";
+        options   = "--delete-older-than 7d";
+      };
+    };
 
-            preStart = ''
-                mkdir -p /root/.ssh
-                sed -e "/@BUILDKEY@/{
-                    r ${config.sops.secrets.id_ed25519_builder.path}
-                    d
-                }" ${buildKeyFile} > /root/.ssh/id_ed25519_builder
+    sops.secrets = mkIf (!isInstaller) {
+      id_ed25519_builder = {
+        sopsFile = ./../../secrets/id_ed25519_builder.yaml;
+        owner    = "root";
+        group    = "root";
+        mode     = "0400";
+      };
+    };
 
-                mkdir -p /root/.ssh
-                sed -e "/@SSLCERT@/{
-                    r ${config.sops.secrets.cache_cert.path}
-                    d
-                }" ${SSLFile} > /etc/ssl/certs/cache_cert.pem
-            '';
+    systemd.tmpfiles.rules = mkIf (!isInstaller) [
+      "d /run/nix 0755 root root -"
+      "C+ /run/nix/ca-bundle.pem 0444 root root - ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
 
-            serviceConfig = {
-                ExecStart = "${pkgs.bash}/bin/bash -c 'echo succes;'";
-                Restart = "on-failure";
-                RestartSec = "2s";
-                RuntimeDirectory = [ "root" ];
-                User = "root";
-            };
-        };
+      "d /root/.ssh 0700 root root -"
+      "L+ /root/.ssh/id_ed25519_builder - - - - ${config.sops.secrets.id_ed25519_builder.path}"
+    ];
 
-       # FIXME TRUST CERTIFICATE
-        security.pki.certificateFiles = [  ];
+    systemd.paths.build-nix-ca-bundle = mkIf cacheEnabled {
+      wantedBy = [ "paths.target" ];
+      pathConfig.PathChanged = config.sops.secrets.cache_cert.path;
+    };
 
-        sops.secrets = lib.mkIf (!config.this.installer) {
-            id_ed25519_builder = {
-                sopsFile = ./../../secrets/id_ed25519_builder.yaml;
-                owner = "root";
-                group = "root";
-                mode = "0440";
-            };
-            cache_cert = {
-                sopsFile = ./../../secrets/cache_cert.yaml;
-                owner = "root";
-                group = "root";
-                mode = "0440";
-            };
-        };
-    };}
+    systemd.services.build-nix-ca-bundle = mkIf cacheEnabled {
+      description = "Combine system trust + cache.lan cert into nix CA bundle";
+      wantedBy    = [ "multi-user.target" ];
+      requiredBy  = [ "nix-daemon.service" ];
+      before      = [ "nix-daemon.service" ];
+      after       = [ "sops-install-secrets.service" ];
+      wants       = [ "sops-install-secrets.service" ];
+      serviceConfig.Type = "oneshot";
+      script = ''
+        ${pkgs.coreutils}/bin/install -d -m 0755 /run/nix
+        ${pkgs.coreutils}/bin/cat ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt \
+          > /run/nix/ca-bundle.pem.tmp
+        if [ -r "${config.sops.secrets.cache_cert.path}" ]; then
+          ${pkgs.coreutils}/bin/cat "${config.sops.secrets.cache_cert.path}" \
+            >> /run/nix/ca-bundle.pem.tmp
+        fi
+        ${pkgs.coreutils}/bin/mv /run/nix/ca-bundle.pem.tmp /run/nix/ca-bundle.pem
+        ${pkgs.coreutils}/bin/chmod 0444 /run/nix/ca-bundle.pem
+      '';
+    };
+
+    systemd.services.clear-log = {
+      description = "Clear >1 month-old logs every week";
+      serviceConfig = {
+        Type      = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/journalctl --vacuum-time=21d";
+      };
+    };
+    systemd.timers.clear-log = {
+      wantedBy = [ "timers.target" ];
+      partOf   = [ "clear-log.service" ];
+      timerConfig.OnCalendar = "weekly UTC";
+    };
+
+  };}

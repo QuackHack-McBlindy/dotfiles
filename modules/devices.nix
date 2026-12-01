@@ -459,72 +459,74 @@
           endpoint           = 11;
         };
         "0x0017880102f08526" = {
-          friendly_name = "Spotlight Kök 2";
-          room = "kitchen"; type = "light"; icon = icons.light.spotlight; endpoint = 11;
+          friendly_name = "Spotlight Kök 2"; room = "kitchen";
+          type = "light"; icon = icons.light.spotlight; endpoint = 11;
         };
         "0x0017880103a0d280" = {
-          friendly_name = "Uppe";
-          room = "kitchen"; type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
+          friendly_name = "Uppe"; room = "kitchen";
+          type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
           supports_color = true;
         };
         "0x0017880103e0add1" = {
-          friendly_name = "Golvet";
-          room = "kitchen"; type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
+          friendly_name = "Golvet"; room = "kitchen";
+          type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
           supports_color = true;
         };
         "0xa4c13873044cb7ea" = {
-          friendly_name = "Kök Bänk Slinga";
-          room = "kitchen"; type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
+          friendly_name = "Kök Bänk Slinga"; room = "kitchen";
+          type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
         };
         "0x70ac08fffe9fa3d1" = {
-          friendly_name = "Motion Sensor Kök";
-          room = "kitchen"; type = "motion"; icon = icons.sensor.motion; endpoint = 1;
+          friendly_name = "Motion Sensor Kök"; room = "kitchen";
+          type = "motion"; icon = icons.sensor.motion; endpoint = 1;
           batteryType = "CR2032";
         };
         "0xa4c1380afa9f7f3e" = {
-           friendly_name = "Smoke Alarm Kitchen";
+           friendly_name = "Smoke Alarm Kitchen"; room = "kitchen";
            enable        = false;
-           room          = "kitchen"; type = "sensor"; icon = icons.sensor.smoke; endpoint = 1;
+           type = "sensor"; icon = icons.sensor.smoke; endpoint = 1;
         };
         "0xa4c138b9aab1cf3f" = {
-          friendly_name = "Fläkt"; aliases = [ "fläkten" "fläckten" ];
-          room = "kitchen"; type = "outlet"; icon = icons.outlet; endpoint = 1;
+          friendly_name = "Fläkt"; room = "kitchen";
+          aliases = [ "fläkten" "fläckten" ];
+          type = "outlet"; icon = icons.outlet; endpoint = 1;
         };
 
 
         # 🦆 says ⮞ LIVING ROOM
         "0x0c4314fffe179b05" = {
-          friendly_name = "Larm";
-          room = "livingroom"; type = "outlet"; icon = icons.outlet; endpoint = 1;
+          friendly_name = "Larm"; room = "livingroom";
+          type = "outlet"; icon = icons.outlet; endpoint = 1;
         };
         "0x0017880104f78065" = {
-          friendly_name = "Dimmer Switch Vardagsrum";
-          room = "livingroom"; type = "dimmer"; icon = icons.dimmer; endpoint = 1;
+          friendly_name = "Dimmer Switch Vardagsrum"; room = "livingroom";
+          type = "dimmer"; icon = icons.dimmer; endpoint = 1;
           batteryType = "CR2450";
         };
         "0x00178801037e754e" = {
-          friendly_name = "Takkrona 1";
-          room = "livingroom"; type = "light"; icon = icons.light.chandelier; endpoint = 1;
+          friendly_name = "Takkrona 1"; room = "livingroom";
+          type = "light"; icon = icons.light.chandelier; endpoint = 1;
           supports_color = true; supports_temperature = false;
         };
         "0x0017880103c73f85" = {
-          friendly_name = "Takkrona 2";
-          room = "livingroom"; type = "light"; icon = icons.light.chandelier; endpoint = 1;
+          friendly_name = "Takkrona 2"; room = "livingroom";
+          type = "light"; icon = icons.light.chandelier; endpoint = 1;
           supports_color = true; supports_temperature = false;
         };
         "0x0017880103f94041" = {
-          friendly_name = "Takkrona 3";
-          room = "livingroom"; type = "light"; icon = icons.light.chandelier; endpoint = 1;
+          friendly_name = "Takkrona 3"; room = "livingroom";
+          type = "light"; icon = icons.light.chandelier; endpoint = 1;
           supports_color = true; supports_temperature = false;
         };
         "0x0017880103c753b8" = {
-          friendly_name = "Takkrona 4";
-          room = "livingroom"; type = "light"; icon = icons.light.chandelier; endpoint = 1;
-          supports_color = true; supports_temperature = false;
+          friendly_name = "Takkrona 4"; room = "livingroom";
+          type = "light"; icon = icons.light.chandelier; endpoint = 1;
+          supports_color = true;
+          supports_temperature = false;
         };
         "0x54ef4410003e58e2" = {
-          friendly_name = "Roller Shade";
-          room = "livingroom"; type = "blind"; icon = icons.blinds; endpoint = 1;
+          friendly_name = "Roller Shade"; room = "livingroom";
+          type = "blind"; icon = icons.blinds; endpoint = 1;
         };
         "0x0017880104540411" = {
           friendly_name = "PC";
@@ -544,13 +546,15 @@
 
         # 🦆 says ⮞ HALLWAY
         "0x00178801021311c4" = {
-          friendly_name = "Motion Sensor Hall";
-          room = "hallway"; type = "motion"; icon = icons.sensor.motion; endpoint = 1;
+          friendly_name = "Motion Sensor Hall"; room = "hallway";
+          type = "motion"; icon = icons.sensor.motion; endpoint = 1;
           batteryType = "AAA"; #⮜ AAA-AWESOME 🦆
         };
         "0x00158d00053ec9b1" = {
-          friendly_name = "Door Sensor Hall"; aliases = [ "dörr" "dörren" "ytterdörren" ];
-          room = "hallway"; type = "sensor"; icon = icons.sensor.contact; endpoint = 1;
+          friendly_name = "Door Sensor Hall";
+          aliases = [ "dörr" "dörren" "ytterdörren" ];
+          type = "sensor";
+          room = "hallway"; icon = icons.sensor.contact; endpoint = 1;
         };
         "0x0017880109ac14f3" = {
           friendly_name = "Tak Hall"; room = "hallway";
@@ -599,20 +603,45 @@
         };
         "0x0017880104f77d61" = {
           friendly_name = "Dimmer Switch Sovrum"; room = "bedroom";
-          type = "dimmer"; icon = icons.dimmer; endpoint = 1; batteryType = "CR2450";
+          type = "dimmer"; icon = icons.dimmer; endpoint = 1;
+          batteryType = "CR2450";
         };
         "0x0017880106156cb0" = {
           friendly_name = "Taket Sovrum 1"; room = "bedroom";
-          type = "light"; icon = icons.light.ceiling; endpoint = 11; supports_color = true;
+          type = "light"; icon = icons.light.ceiling; endpoint = 11;
+          supports_color = true;
         };
-        "0x0017880103c7467d" = { friendly_name = "Taket Sovrum 2"; room = "bedroom"; type = "light"; icon = icons.light.ceiling; endpoint = 11; supports_color = true; };
-        "0x0017880104051a86" = { friendly_name = "Sänggavel"; room = "bedroom"; type = "light"; icon = icons.light.strip_rgb; endpoint = 11; supports_color = true; };
-        "0xf4b3b1fffeaccb27" = { friendly_name = "Motion Sensor Sovrum"; room = "bedroom"; type = "motion"; icon = icons.sensor.motion; endpoint = 1; batteryType = "CR2032"; };
-        "0x0017880103f44b5f" = { friendly_name = "Dörrslinga"; room = "bedroom"; type = "light"; icon = icons.light.strip_rgb; endpoint = 11; supports_color = true; };
-        "0x00178801001ecdaa" = { friendly_name = "Bloom"; room = "bedroom"; type = "light"; icon = icons.light.desk; endpoint = 11; supports_color = true; };
+        "0x0017880103c7467d" = {
+          friendly_name = "Taket Sovrum 2"; room = "bedroom";
+          type = "light"; icon = icons.light.ceiling; endpoint = 11;
+          supports_color = true;
+        };
+        "0x0017880104051a86" = {
+          friendly_name = "Sänggavel"; room = "bedroom";
+          type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
+          supports_color = true;
+        };
+        "0xf4b3b1fffeaccb27" = {
+          friendly_name = "Motion Sensor Sovrum"; room = "bedroom";
+          type          = "motion"; icon = icons.sensor.motion; endpoint = 1;
+          batteryType   = "CR2032";
+        };
+        "0x0017880103f44b5f" = {
+          friendly_name = "Dörrslinga"; room = "bedroom";
+          type = "light"; icon = icons.light.strip_rgb; endpoint = 11;
+          supports_color = true;
+        };
+        "0x00178801001ecdaa" = {
+          friendly_name = "Bloom"; room = "bedroom";
+          type = "light"; icon = icons.light.desk; endpoint = 11;
+          supports_color = true;
+        };
 
         # 🦆 says ⮞ MISCELLANEOUS
-        "0xa4c1382543627626" = { friendly_name = "Power Plug"; room = "other"; type = "outlet"; icon = icons.outlet; endpoint = 1; };
+        "0xa4c1382543627626" = {
+          friendly_name = "Power Plug"; room = "other";
+          type = "outlet"; icon = icons.outlet; endpoint = 1;
+        };
         "0x000b57fffe0f0807" = {
           friendly_name = "IKEA 5 Dimmer"; room = "other";
           type = "remote"; icon = icons.remote; endpoint = 1;
@@ -627,13 +656,48 @@
         };
 
         # 🦆 says ⮞ TV-AREA (entertainment area)
-        "00178801095f06300b" = { friendly_name = "TV Play Strip"; room = "tv-area"; type = "hue_light"; icon = icons.light.strip_rgb; endpoint = 1; supports_color = true; hue_id = 38; };
-        "0017880106ff30720b" = { friendly_name = "TV Play 1"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 40; };
-        "0017880109f06a700b" = { friendly_name = "TV Play 2"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 41; };
-        "0017880109f06a7c0b" = { friendly_name = "TV Play 3"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 37; };
-        "0017880106ff22530b" = { friendly_name = "TV Play 4"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 39; };
-        "001788010985d1820b" = { friendly_name = "Play Top L"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 61; };
-        "00178801098d5b320b" = { friendly_name = "Play Top R"; room = "tv-area"; type = "hue_light"; icon = icons.light.ambient; endpoint = 1; supports_color = true; hue_id = 60; };
+        "00178801095f06300b" = {
+          friendly_name = "TV Play Strip"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.strip_rgb; endpoint = 1;
+          supports_color = true;
+          hue_id = 38;
+        };
+        "0017880106ff30720b" = {
+          friendly_name = "TV Play 1"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 40;
+        };
+        "0017880109f06a700b" = {
+          friendly_name = "TV Play 2"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 41;
+        };
+        "0017880109f06a7c0b" = {
+          friendly_name = "TV Play 3"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 37;
+        };
+        "0017880106ff22530b" = {
+          friendly_name = "TV Play 4"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 39;
+        };
+        "001788010985d1820b" = {
+          friendly_name = "Play Top L"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 61;
+        };
+        "00178801098d5b320b" = {
+          friendly_name = "Play Top R"; room = "tv-area";
+          type = "hue_light"; icon = icons.light.ambient; endpoint = 1;
+          supports_color = true;
+          hue_id = 60;
+        };
     };
 
 

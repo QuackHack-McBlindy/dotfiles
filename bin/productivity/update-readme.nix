@@ -237,7 +237,7 @@ in {
         total=$(get_config_value '.pokemonTotal')
         dt_debug "Pokémon total: $total"
         if [ -z "$total" ] || [ "$total" = "null" ]; then
-          dt_warning "pokemonTotal missing from config — skipping badge update"
+          dt_warning "pokemonTotal missing from config - skipping badge update"
           return 0
         fi
         local tmp

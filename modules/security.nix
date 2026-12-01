@@ -104,23 +104,21 @@
     pungkula ALL=(ALL) NOPASSWD: /run/current-system/sw/bin/systemctl restart yo-wake
   '';
 
-  # 🦆 says ⮞ ensures sops required keys are properly decrypted before building
-#  services.sops-yubikey.enable = true;
 
   security.sudo.extraRules = [
     {
       users = [ "pungkula" ];
       commands = [
         {
-          command = "/run/current-system/sw/bin/nix-env";
-          options = [ "NOPASSWD" ];
-        }
-        {
           command = "/etc/profiles/per-user/pungkula/bin/rollback";
           options = [ "NOPASSWD" ];
         }
         {
           command = "/run/current-system/sw/bin/smartctl";
+          options = [ "NOPASSWD" ];
+        }
+        {
+          command = "/run/current-system/sw/bin/nix-env --list-generations -p /nix/var/nix/profiles/system";
           options = [ "NOPASSWD" ];
         }
        # {

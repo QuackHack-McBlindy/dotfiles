@@ -359,7 +359,7 @@ in {
                         (lib.mkIf config.this.user.builder.enable {
                             builder = {
                                 isNormalUser = true;
-                                home = "/root";
+                                home = "/var/lib/builder";
                                 shell = pkgs.bash;
                                 openssh.authorizedKeys.keys = config.this.user.builder.sshKeys;
                                 extraGroups = [ "wheel" "builders" ];
