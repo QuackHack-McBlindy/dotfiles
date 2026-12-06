@@ -5,8 +5,9 @@
   ...
 } : with lib;
 let
-  homeBase = config.this.user.me.dotfilesDir + "/home";
-  sanitize = path:
+  flakeRoot = config.this.user.me.dotfilesDir;
+  homeBase  = config.this.user.me.dotfilesDir + "/home";
+  sanitize  = path:
     replaceStrings ["/"] ["-"] (removePrefix "/" (removePrefix "./" path));
 
 
@@ -41,9 +42,49 @@ let
     done
   '';
 
+
+  # 🦆 duck say ⮞ Create files from root of flake!
+  mkFlakeLinks = user: flakeRoot: let
+    userHome  = config.users.users.${user}.home;
+    storePath = builtins.path {
+      path = flakeRoot;
+      name = "home-manifest";
+    };
+  in ''
+    echo "🦆 duck say ⮞ Mirroring home directory for ${user}"
+
+    find ${storePath} -type f -print0 | while IFS= read -r -d $'\0' src; do
+      rel_path="''${src#${storePath}/}"
+
+      # 🦆 strip .sh for scripts in bin/
+      if [[ "$rel_path" == bin/*.sh ]]; then
+        rel_path="''${rel_path%.sh}"
+      fi
+
+      target="${userHome}/''${rel_path}"
+      dir="$(dirname "$target")"
+
+      mkdir -vp "$dir"
+
+      [[ -e "$target" && ! -L "$target" ]] && mv -f "$target" "$target.backup"
+      ln -vsfn "$src" "$target"
+      chown -h ${user}:users "$target"
+
+      echo "🦆 duck say ⮞ Linked: $rel_path"
+    done
+  '';
+
+in {
+
 in {
 
   options = {
+    flakeFile = mkOption {
+      type = types.attrsOf (types.either types.lines types.path);
+      default = {};
+      description = "Files to create directly at flake root.";
+    };
+    
     file = mkOption {
       type = types.attrsOf (types.either types.lines types.path);
       default = {};

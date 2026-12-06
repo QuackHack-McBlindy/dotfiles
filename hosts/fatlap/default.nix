@@ -66,10 +66,10 @@
             wgip = "10.0.0.3";
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
-                system = [ "nix" "pkgs" "gnome" "crossEnv" "gtk" ];
+                system = [ "nix" "pkgs" "crossEnv" "gtk" ];
                 networking = [ "wireless" "pool" "wg-client" ];
                 services = [ "ssh" "keyd" "yo-client" ];
-                programs = [ "default" "thunar" "firefox" "vesktop" ];
+                programs = [ "default" "hypr" "ghostty" "thunar" "firefox" "vesktop" ];
                 virtualisation = [  ];
             };
             keys.publicKeys = {

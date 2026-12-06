@@ -24,3 +24,4 @@
 ## 🦆 ⭐ 🦆 ⭐ 🦆 ⭐
 
 [![Star History](total-stars.svg)](https://github.com/QuackHack-McBlindy/)
+

@@ -1,0 +1,8 @@
+[package]
+name = "magctl"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hyprland = "0.4.0-beta.3"
+dirs = "5.0"   # or the latest version
