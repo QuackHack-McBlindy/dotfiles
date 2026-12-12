@@ -389,3 +389,7 @@ messagedialog {
   background-color: @bg;
   color: @fg;
 }
+
+.thunar thunariconview {
+  font-size: 36pt;
+}

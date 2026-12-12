@@ -14,6 +14,8 @@ in {
 
       shellAliases = {
         d = "cd ${config.this.user.me.dotfilesDir}";
+        z = "hyprctl keyword cursor:zoom_factor 1.0";
+        zz = "hyprctl keyword cursor:zoom_factor 1.0";
         hide = "firejail --net=tornet bash";
         mp3 = "find /Pool/Music -type f -name '*.mp3' | fzf | xargs mpg123";
         psx = "ps aux | fzf --preview 'echo {} | awk '\\''{print $2}'\\'' | xargs -I {} ps --pid {}'";

@@ -7,27 +7,10 @@
   ...
 } : {
 
-    boot = {
-        loader.systemd-boot.enable = true;
-        initrd = {
-            kernelModules = [
-                "kvm-intel"
-                "virtio_balloon"
-                "virtio_console"
-                "virtio_rng"
-            ];
-            availableKernelModules = [
-              "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sr_mod"
-            ];
-        };
-        kernelPackages = pkgs.linuxPackages_6_1;
-    };
-
-
     this = { # 🦆 duck say ⮞ this defines everythang
         home = ./../../home; # 🦆 duck say ⮞ nix store home path
         theme = { # 🦆 duck say ⮞ themez
-            name = "gtk3.css";
+            name = "gtk.css";
             iconTheme = {
                 name = "Papirus-Dark";
                 package = pkgs.papirus-icon-theme;
@@ -43,6 +26,8 @@
                 packages = [ pkgs.fira-code ];
             };
         };
+
+        # 🦆 duck say ⮞ CONFIG THIS USER
         user = {
             enable = true;
             me = {
@@ -58,20 +43,40 @@
             i18n = "sv_SE.UTF-8";
             yubikey.enable = false;
         };
+
+        # 🦆 duck say ⮞ CONFIG THIS MACHINE
         host = {
             system = "x86_64-linux";
             hostname = "fatlap";
             interface = [ "enp4s0" ];
             ip = "192.168.1.254";
             wgip = "10.0.0.3";
+
+            boot = {
+                loader.systemd-boot.enable = true;
+                initrd = {
+                    kernelModules = [
+                        "kvm-intel"
+                        "virtio_balloon"
+                        "virtio_console"
+                        "virtio_rng"
+                    ];
+                    availableKernelModules = [
+                      "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sr_mod"
+                    ];
+                };
+                kernelPackages = pkgs.linuxPackages_6_1;
+            };
+
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
-                system = [ "nix" "pkgs" "gnome" "crossEnv" "gtk" ];
+                system = [ "nix" "pkgs" "crossEnv" "gtk" ];
                 networking = [ "wireless" "pool" "wg-client" ];
                 services = [ "ssh" "keyd" "yo-client" ];
-                programs = [ "default" "thunar" "firefox" "vesktop" ];
+                programs = [ "default" "hypr" "ghostty" "thunar" "firefox" "vesktop" ];
                 virtualisation = [  ];
             };
+
             keys.publicKeys = {
                 host = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFSz6e911QVv8HptH8835tv/2K14ypgdsq7xJmTKZsfr";
                 ssh = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPwZL27kGTQDIlSe03abT9F24nSAizORyjo5cI3BD92s";
@@ -87,19 +92,19 @@
         };
     };
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/5aab4a05-d34d-4956-b491-c2e87fb5ee22";
-      fsType = "ext4";
+
+    # 🦆 duck say ⮞ DISKS
+    fileSystems."/boot" = {
+        device          = "/dev/disk/by-label/boot";
+        fsType          = "vfat";
     };
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/BEA5-1FB5";
-      fsType = "vfat";
+    fileSystems."/" = {
+        device      = "/dev/disk/by-label/nixos";
+        fsType      = "ext4";
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/cd86c28d-de55-4928-9066-e06be489a3b7"; }
-    ];
+    swapDevices = [{ device = "/dev/disk/by-label/swap"; }];
 
 
     # This value determines the NixOS release from which the default

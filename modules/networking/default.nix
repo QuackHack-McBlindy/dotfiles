@@ -149,10 +149,11 @@
                 enable = true;
                 logRefusedConnections = true;
                 allowedUDPPorts =
-                    if builtins.elem "wg-server" (config.this.host.modules.networking or [])
-                    then [51820]
-                    else  [6222 5353 443 53];
-                allowedTCPPorts = [6262 9040 443 53];
+                    (if builtins.elem "wg-server" (config.this.host.modules.networking or [])
+                    then [ 51820 ]
+                    else [ 6222 5353 443 53 ])
+                    ++ config.this.host.openUDP;
+                allowedTCPPorts = [ 6262 9040 443 53 ] ++ config.this.host.openTCP;
             };
             resolvconf = {
                 useLocalResolver = false;

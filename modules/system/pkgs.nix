@@ -15,9 +15,10 @@
             (lib.mkIf (config.networking.hostName == "desktop") [
                 inputs.zigduck-gnome.packages.${pkgs.system}.default
                 inputs.magnixify.packages.${pkgs.system}.default
+                pkgs.hypr_magnifier
                 pkgs.intel-vaapi-driver
                 pkgs.libva-utils
-
+                pkgs.socat
                 pkgs.nix-prefetch-github
                 pkgs.element-desktop
                 pkgs.cargo
@@ -32,7 +33,6 @@
                 pkgs.jellyfin-web
                 pkgs.jellycli
                 pkgs.kanata
-                pkgs.xclip
                 pkgs.terraform
                 pkgs.terraformer
 

@@ -53,29 +53,29 @@ path() {
   echo -e "${PATH//:/\\n}"
 }
 
-hm-logs() {
-  log_output=$(sudo journalctl -u "home-manager-${USER}.service" | tail -100)
-  conflict_file=$(echo "$log_output" | grep -oP "(?<=Existing file ')[^']+" | tail -n 1)
-  if [ -n "$conflict_file" ]; then
-    backup_file="${conflict_file}.bak2"
-    echo "Moving file from $conflict_file to $backup_file"
-    mv "$conflict_file" "$backup_file"
-    if [ $? -eq 0 ]; then
-      echo "File successfully moved to $backup_file"
-    else
-      echo "Failed to move file."
-    fi
-  else
-    echo "No conflicting files found in the last 100 log entries."
-  fi
-}
+
 
 # 🦆 ⮞ copy pipe or fallback copy $1 to clip
 c() {
-  if [ -p /dev/stdin ]; then
-    xclip -selection clipboard
+  local clip_cmd
+  if command -v wl-copy >/dev/null 2>&1; then
+    clip_cmd=(wl-copy)
+  elif command -v xclip >/dev/null 2>&1; then
+    clip_cmd=(xclip -selection clipboard)
   else
-    xclip -selection clipboard < "$1"
+    echo "c: neither wl-copy nor xclip found" >&2
+    return 1
+  fi
+
+  if [ -t 0 ]; then
+    if [ -z "$1" ]; then
+      echo "Usage: c [file]" >&2
+      echo "  or:  some_command | c" >&2
+      return 1
+    fi
+    "${clip_cmd[@]}" < "$1"
+  else
+    "${clip_cmd[@]}"
   fi
 }
 

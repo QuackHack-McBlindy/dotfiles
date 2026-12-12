@@ -64,6 +64,12 @@
         icon    = icons.intercom;
         ip      = "192.168.1.224";
       };
+      "arris" = {
+        enable  = false;
+        room    = "other";
+        icon    = icons.intercom;
+        ip      = "192.168.1.223";
+      };
 
       # 🦆 ⮞ ★ ESP32-S3-WATCH-rs ★ » https://github.com/QuackHack-McBlindy/ESP32-S3-WATCH-rs
       "watch"   = {

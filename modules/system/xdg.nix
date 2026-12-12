@@ -14,6 +14,10 @@
                 common = {
                     default = [ "gtk" ];
                 };
+                hyprland.default = [
+                  "gtk"
+                  "hyprland"
+                ];
             };
         };
 

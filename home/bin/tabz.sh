@@ -7,49 +7,22 @@ fi
 
 num_spaces=$1
 
-
-temp_file=$(mktemp)
-
-output_file=$(mktemp)
-
-echo "🦆 says ⮞ Paste text & press Ctrl+D."
-cat > "$temp_file"
-
-clear
-echo "--------"
-echo " "
+if ! command -v wl-paste >/dev/null 2>&1 || ! command -v wl-copy >/dev/null 2>&1; then
+    echo "wl-clipboard not installed!"
+    exit 1
+fi
 
 if [ "$num_spaces" -ge 0 ]; then
-    spaces=$(printf '%*s' "$num_spaces")
-    while IFS= read -r line; do
-        echo "$spaces$line"
-        echo "$spaces$line" >> "$output_file"
-    done < "$temp_file"
+    prefix=$(printf '%*s' "$num_spaces")
+    wl-paste --no-newline | sed "s/^/$prefix/" | tee /dev/stderr | wl-copy
     operation="increased"
 else
     spaces_to_remove=$((num_spaces * -1))
-    while IFS= read -r line; do
-        processed_line=$(echo "$line" | sed "s/^ \{0,$spaces_to_remove\}//")
-        echo "$processed_line"
-        echo "$processed_line" >> "$output_file"
-    done < "$temp_file"
+    wl-paste --no-newline | sed "s/^ \{0,$spaces_to_remove\}//" | tee /dev/stderr | wl-copy
     operation="decreased"
 fi
 
-# 🦆 says ⮞ xclip? auto  pasta
-if command -v xclip >/dev/null 2>&1; then
-    cat "$output_file" | xclip -selection clipboard
-    echo "-------"
-    echo "syntax $operation ${num_spaces#-} spaces"
-    echo "-------"
-    echo "✓ Copied!"
-else
-    echo "-------"
-    echo "syntax $operation ${num_spaces#-} spaces"
-    echo "-------"
-    echo "xclip not installed!"
-fi
-
-# 🦆 says ⮞ cleanup
-rm "$temp_file" "$output_file"
-echo " "
+echo "-------"
+echo "syntax $operation ${num_spaces#-} spaces"
+echo "-------"
+echo "✓ Copied!"

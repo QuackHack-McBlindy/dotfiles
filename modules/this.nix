@@ -277,6 +277,30 @@ in {
                 description = "WireGuard peer IP address";
             };
 
+
+            openTCP = mkOption {
+                type = types.listOf types.port;
+                default = [ ];
+                example = [ 8080 3000 ];
+                description = "Extra TCP ports to open in the firewall";
+            };
+
+            openUDP = mkOption {
+                type = types.listOf types.port;
+                default = [ ];
+                example = [ 19132 ];
+                description = "Extra UDP ports to open in the firewall";
+            };
+
+
+            boot = mkOption {
+                type = types.attrs;
+                default = { };
+                description = ''
+                    Raw NixOS `boot.*` options.
+                '';
+            };
+
             modules = {
                 hardware = mkOption {
                     type = types.listOf types.str;
@@ -335,6 +359,7 @@ in {
 
 #== CONFIG ====================#
     config = lib.mkMerge [
+
         (lib.mkIf config.this.user.enable (lib.mkMerge [
             {
                 users = {
@@ -371,7 +396,7 @@ in {
             (lib.mkIf config.this.user.yubikey.enable {
                 environment.systemPackages = with pkgs; [
                     age-plugin-yubikey
-                    yubioath-flutter
+                    #yubioath-flutter
                     yubikey-agent
                     yubikey-personalization
                     yubikey-manager
@@ -594,5 +619,6 @@ in {
         {
             assertions = hostIPValidations;
         }
+        { boot = config.this.host.boot; }
 
     ];}

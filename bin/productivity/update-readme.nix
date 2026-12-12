@@ -210,6 +210,9 @@ in {
           bash)
             bash --version 2>/dev/null | head -n1 | awk '{print $4}' | cut -d'(' -f1 || echo "unknown"
             ;;
+          hyprland)
+            hyprctl version 2>/dev/null | awk 'NR==1 {print $2}' || echo "unknown"
+            ;;
           gnome)
             gnome-shell --version 2>/dev/null | awk '{print $3}' || echo "unknown"
             ;;
@@ -260,6 +263,7 @@ in {
         kernel_version=$(uname -r | cut -d'-' -f1)
         nix_version=$(nix --version | awk '{print $3}')
         bash_version=$(bash --version | head -n1 | awk '{print $4}' | cut -d'(' -f1)
+        hyprland_version=$(get_version hyprland)
         gnome_version=$(gnome-shell --version | awk '{print $3}')
         #python_version=$(python3 --version 2>/dev/null | awk '{print $2}' || echo "unknown")
         python_version="3.12"
@@ -276,6 +280,7 @@ in {
         linux_badge="https://img.shields.io/badge/Linux-''${kernel_version}-red?style=flat-square\\&logo=linux\\&logoColor=white"
         nix_badge="https://img.shields.io/badge/Nix-''${nix_version}-blue?style=flat-square\\&logo=nixos\\&logoColor=white"
         bash_badge="https://img.shields.io/badge/bash-''${bash_version}-red?style=flat-square\\&logo=gnubash\\&logoColor=white"
+        hyprland_badge="https://img.shields.io/badge/Hyprland-''${hyprland_version}-00a8cc?style=flat-square\\&logo=hyprland\\&logoColor=white"
         gnome_badge="https://img.shields.io/badge/GNOME-''${gnome_version}-purple?style=flat-square\\&logo=gnome\\&logoColor=white"
         python_badge="https://img.shields.io/badge/Python-''${python_version}-%23FFD43B?style=flat-square\\&logo=python\\&logoColor=white"
         rust_badge="https://img.shields.io/badge/Rust-''${rustc_version}-orange?style=flat-square\\&logo=rust\\&logoColor=white"
@@ -304,6 +309,7 @@ in {
           -e "s|https://img.shields.io/badge/Linux-[^)]*|$linux_badge|g" \
           -e "s|https://img.shields.io/badge/Nix-[^)]*|$nix_badge|g" \
           -e "s|https://img.shields.io/badge/bash-[^)]*|$bash_badge|g" \
+          -e "s|https://img.shields.io/badge/Hyprland-[^)]*|$hyprland_badge|g" \
           -e "s|https://img.shields.io/badge/GNOME-[^)]*|$gnome_badge|g" \
           -e "s|https://img.shields.io/badge/Python-[^)]*|$python_badge|g" \
           -e "s|https://img.shields.io/badge/Rust-[^)]*|$rust_badge|g" \

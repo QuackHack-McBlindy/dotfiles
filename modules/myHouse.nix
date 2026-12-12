@@ -287,32 +287,7 @@ in { # 🦆 duck say ⮞ house config
             ];
           };
 
-          desktop_error  = {
-            enable      = true;
-            description = "Notify about any error logs for desktop";
-            topic       = "${zigduck.baseTopic}/ducktrace/desktop/error";
-            actions  = [ # 🦆 says ⮞ notify if any machine has an error happening
-#              "skicka en notis om [🦆📜] ❌ERROR❌ desktop: $MQTT_PAYLOAD"
-              { type    = "shell"; command = ''
-                HOSTNAME=$(echo "$MQTT_TOPIC" | sed 's|.*/ducktrace/||; s|/error$||')
-                yo do "skicka en notis om [🦆📜] ❌ERROR❌ desktop: $MQTT_PAYLOAD"
-              ''; }
-            ];
-          };
 
-          homie_error  = {
-            enable      = true;
-            description = "Notify about error logs for host homie";
-            topic       = "${zigduck.baseTopic}/ducktrace/homie/error";
-            actions  = [ "skicka en notis om [🦆📜] ❌ERROR❌ homie: $MQTT_PAYLOAD" ];
-          };
-
-          nasty_error  = {
-            enable      = true;
-            description = "Notify about error logs for host nasty";
-            topic       = "${zigduck.baseTopic}/ducktrace/nasty/error";
-            actions  = [ "skicka en notis om [🦆📜] ❌ERROR❌ nasty: $MQTT_PAYLOAD" ];
-          };
 
 
       # 🦆 says ⮞ below are used to create cards
@@ -486,7 +461,7 @@ in { # 🦆 duck say ⮞ house config
             actions      = [ "väck mig klockan elva och trettio'" ];
           };
 
-          cacel_weekend  = {
+          cancel_weekend  = {
             enable       = true;
             description  = "No wakeup on weekends";
             schedule     = { start = "04:00"; days = ["sat" "sun"]; };
@@ -821,12 +796,163 @@ in { # 🦆 duck say ⮞ house config
     tv       = {
       privateKeyFile = config.sops.secrets.adb.path;
       publicKey      = "QAAAACEJNfsfRV4PQ9Ah87MbTVbMkbXC6CAMDOR+0K6mIpv/4TSzYMkc2qit3Kryc55IVOjwR3fJRjj/uL549gZ7nEemWtcd3AsYQBp0iIEor8nu1L/V6jfsTY6Xe/pl06xoroy6OwZRWuDbZ4wD2xQRRQjfPd+JtYnMAWneM6r1V15uR67w4ITvjk3ckyfgNeLZMUwahMRjC3wSjaU9sAdKNmg8yPd8uHZ+mK6mstxJFAGEpnnm1lE7Z2r0DF6h6MKY1++dwhU+WM5BRDNiBg+D4i6fDW4+Z1I9ENuFnjT17zAxZXch04SNlG3O94BANYP7jmKp60OvtDL6msfphntuIUzMCkndF9De0Kv4lJdQxe1d+wf+AFpmtd/xtrk45YdMV+eWCJf2OkidaHmSj4ffkAobpun0VrkZN2Z1JymmdsvUbyMjAsby3Zun0xr3EocUS8Jy5TcsK/dcpD6CB5dqzlHhsHSAWt2TDwPzZYXgV1xc+q+PqM09OVN1xActJu75UMkg5b84U15hwQvYdwB8UaopMWWk6p064c7gxYSfH7fSxwkW2Jy1CElgJa55Pp4SZG9b/3B+VcNL1WSf6v/lvJqPbrRvBqvS0+e9wcFMNZtQKTX3n5X0wW1/czZPCQX+hmM8Uu1qrtaz4rKViIEGf4YR0/9eUGYQVfuAxAh8ZmsroJlnAAEAAQA= pungkula@desktop";
-      # 🦆 says ⮞ Livingroom
+
+      # 🦆 says ⮞ Bedroom
       shield = {
         enable       = true;
+        isDefault    = false;
+        room         = "bedroom";
+        ip           = devices.shield.ip;
+        apps = {
+          telenor    = "se.telenor.stream/.MainActivity";
+          tv4        = "se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity";
+        };
+
+        # 🦆 says ⮞ EPG scraper/builder (can be overridden per-channel too)
+        scraper      = {
+          row_xpath                = ''//table[@id="channel-schedule"]//tr'';
+          time_xpath               = ".//time";
+          time_attr                = "datetime";
+          title_xpath              = ''.//a[contains(@class, "program-title")]'';
+          desc_xpath               = ".//p";
+          time_formats             = [ "%H:%M" "%H.%M" ];
+          time_strip_pattern       = ''[^\d:\.]'';
+          default_duration_minutes = 30;
+          timezone_offset_hours    = timezone_offset_hours;
+          pm_heuristic_after_hour  = null;
+        };
+
+        # 🦆 says ⮞ channels on diz TV!
+        channels       = {
+          "1"          = {
+            name       = "SVT1";
+            id         = 1; # 🦆 says ⮞ adb channel ID
+            # 🦆 says ⮞ OR
+            # stream_url = "https://url.com/";
+            # 🦆 ⮞ commandz to start this channel!
+            cmd        = "open_telenor && wait 5 && start_channel_1";
+            # 🦆 says ⮞ automagi generated tv-guide web & EPG
+            icon       = ./themes/icons/tv/1.png;
+            scrape_url = "https://tv-tabla.se/tabla/svt1/";
+            # 🦆 says ⮞ tv-scraper PER-CHANNEL overrides
+            # scraper  = {};
+          };
+          "2"          = {
+            id         = 2;
+            name       = "SVT2";
+            cmd        = "open_telenor && wait 5 && start_channel_2";
+            icon       = ./themes/icons/tv/2.png;
+            scrape_url = "https://tv-tabla.se/tabla/svt2/";
+          };
+          "3"          = {
+            id         = 3;
+            name       = "Kanal 3";
+            cmd        = "open_telenor && wait 5 && start_channel_3";
+            icon       = ./themes/icons/tv/3.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv3/";
+          };
+          "4"          = {
+            id         = 4;
+            name       = "TV4";
+            cmd        = "open_telenor && wait 5 && start_channel_4";
+            icon       = ./themes/icons/tv/4.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv4/";
+          };
+          "5"          = {
+            id         = 5;
+            name       = "Kanal 5";
+            cmd        = "open_telenor && wait 5 && start_channel_5";
+            icon       = ./themes/icons/tv/5.png;
+            scrape_url = "https://tv-tabla.se/tabla/kanal_5/";
+          };
+          "6"          = {
+            id         = 6;
+            name       = "Kanal 6";
+            cmd        = "open_telenor && wait 5 && start_channel_6";
+            icon       = ./themes/icons/tv/6.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv6/";
+          };
+          "7"          = {
+            id         = 7;
+            name       = "Sjuan";
+            cmd        = "open_telenor && wait 5 && start_channel_7";
+            icon       = ./themes/icons/tv/7.png;
+            scrape_url = "https://tv-tabla.se/tabla/sjuan/";
+          };
+          "8"          = {
+            id         = 8;
+            name       = "TV8";
+            icon       = ./themes/icons/tv/8.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv8/";
+          };
+          "9"          = {
+            id         = 9;
+            name       = "Kanal 9";
+            icon       = ./themes/icons/tv/9.png;
+            scrape_url = "https://tv-tabla.se/tabla/kanal_9/";
+          };
+          "10"         = {
+            id         = 10;
+            name       = "Kanal 10";
+            icon       = ./themes/icons/tv/10.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv10/";
+          };
+          "11"         = {
+            id         = 11;
+            name       = "Kanal 11";
+            icon       = ./themes/icons/tv/11.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv11/";
+          };
+          "12"         = {
+            id         = 12;
+            name       = "Kanal 12";
+            icon       = ./themes/icons/tv/12.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv12/";
+          };
+          "13"         = {
+            id         = 13;
+            name       = "TV4 Hockey";
+            icon       = ./themes/icons/tv/13.png;
+            cmd        = "open_tv4 && nav_select && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_hockey/";
+          };
+          "14"         = {
+            id         = 14;
+            name       = "TV4 Sport Live 1";
+            icon       = ./themes/icons/tv/14.png;
+            cmd        = "open_tv4 && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_right && nav_right && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_1/";
+          };
+          "15"         = {
+            id         = 15;
+            name       = "TV4 Sport Live 2";
+            icon       = ./themes/icons/tv/15.png;
+            cmd        = "open_tv4 && nav_select && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_down && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_2/";
+          };
+          "16"         = {
+            id         = 16;
+            name       = "TV4 Sport Live 3";
+            icon       = ./themes/icons/tv/16.png;
+            cmd        = "open_tv4 && nav_down && nav_right && nav_right && nav_center";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_3/";
+          };
+          "17"         = {
+            id         = 17;
+            name       = "TV4 Sport Live 4";
+            icon       = ./themes/icons/tv/17.png;
+            cmd        = "open_tv4 && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_down && nav_right && nav_right && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_4/";
+          };
+        };
+      };
+
+      arris = {
+        enable       = true;
+        isDefault    = true;
         aliases      = [ "tv" "tvn" "teven" ];
         room         = "tv-area";
-        ip           = devices.shield.ip;
+        ip           = devices.arris.ip;
         apps = {
           telenor    = "se.telenor.stream/.MainActivity";
           tv4        = "se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity";

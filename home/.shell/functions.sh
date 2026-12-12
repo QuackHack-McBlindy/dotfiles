@@ -36,31 +36,80 @@ hidden() {
 #    done
 #}
 
-# copy files to clipboard
+# copy file content of a directory to clipboard
+c0() {
+    if [ "$#" -eq 0 ]; then
+        echo "Usage: c0 file1 [file2 ...]" >&2
+        return 1
+    fi
+    local f
+    for f in "$@"; do
+        printf '===== %s =====\n' "$f"
+        cat "$f"
+        printf '\n\n'
+    done | wl-copy
+}
 
 cdir() {
-    find . -type f \
-      -not -path '*/.git/*' \
-      -not -path '*/.github/*' \
-      -not -path '*/hooks/*' \
-      -not -path '*/images/*' \
-      -not -path '*/sprites/*' \
-      -not -path '*/icons/*' \
-      -not -name '.gitignore' \
-      -not -name '.pre-commit-config.yaml' \
-      -not -name 'CHANGELOG.md' \
-      -not -name 'flake.lock' \
-      -not -name 'LICENSE' \
-      -print0 \
-    | sort -z \
-    | while IFS= read -r -d '' f; do
-        if file --mime-type -b "$f" | grep -q '^text/'; then
-          printf '===== %s =====\n' "$f"
-          cat "$f"
-          printf '\n\n'
+    local target=37000
+    local total=0
+    local n_included=0
+    local output=""
+    local -a excluded=()
+    local f raw block_len
+
+    while IFS= read -r -d '' f; do
+        if ! file --mime-type -b "$f" | grep -q '^text/'; then
+            continue
         fi
-    done \
-    | xclip -selection clipboard
+
+        raw=$( { printf '===== %s =====\n' "$f"; cat "$f"; printf '\n\n'; printf '_'; } )
+        block_len=$(( ${#raw} - 1 ))
+
+        if (( total + block_len > target )); then
+            excluded+=("$f")
+        else
+            output+="${raw%_}"
+            total=$(( total + block_len ))
+            n_included=$(( n_included + 1 ))
+        fi
+    done < <(
+        find . -type f \
+          -not -path '*/.git/*' \
+          -not -path '*/.github/*' \
+          -not -path '*/hooks/*' \
+          -not -path '*/images/*' \
+          -not -path '*/sprites/*' \
+          -not -path '*/icons/*' \
+          -not -path '*/dump/*' \
+          -not -path '*/release/*' \
+          -not -path '*/target/*' \
+          -not -path '*/.cache/*' \
+          -not -path '*/Screenshots/*' \
+          -not -name '.gitignore' \
+          -not -name '.pre-commit-config.yaml' \
+          -not -name 'CHANGELOG.md' \
+          -not -name 'flake.lock' \
+          -not -name 'LICENSE' \
+          -print0 \
+        | sort -z
+    )
+
+    if (( n_included > 0 )); then
+        printf '%s' "$output" | wl-copy
+        printf 'Included: %d files, %d chars\n' "$n_included" "$total"
+    else
+        printf 'No files fit under %d chars (each one alone is too big)\n' "$target"
+    fi
+
+    if (( ${#excluded[@]} > 0 )); then
+        printf '\nNot included (%d files) — run to copy:\n' "${#excluded[@]}"
+        printf 'c0'
+        for f in "${excluded[@]}"; do
+            printf ' %q' "$f"
+        done
+        printf '\n'
+    fi
 }
 
 ####### IMAGEMAGICK ##########

@@ -9,7 +9,13 @@
 in {
     config = lib.mkMerge [
         (lib.mkIf (lib.elem "gnome" config.this.host.modules.system) {
+            environment.variables = {
+              XDG_CURRENT_DESKTOP = "gnome";
+              XDG_SESSION_DESKTOP = "gnome";
+            };
+
             environment.systemPackages = with pkgs; [
+                pkgs.xclip
                 pkgs.gtk3
                 pkgs.gtk4
                 pkgs.gnome-terminal

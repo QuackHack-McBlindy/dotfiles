@@ -3,15 +3,15 @@
 <!-- VERSIONS_START -->
 ![CI](https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/nix.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-black?style=plastic-square&logo=opensourceinitiative&logoColor=white)
-![NixOS](https://img.shields.io/badge/NixOS-26.11-blue?style=flat-square&logo=NixOS&logoColor=white)
+![NixOS](https://img.shields.io/badge/NixOS-27.05-blue?style=flat-square&logo=NixOS&logoColor=white)
 ![Nix](https://img.shields.io/badge/Nix-2.35.6-blue?style=flat-square&logo=nixos&logoColor=white)
-![Linux Kernel](https://img.shields.io/badge/Linux-6.18.64-red?style=flat-square&logo=linux&logoColor=white)
-![GNOME](https://img.shields.io/badge/GNOME-51.1-purple?style=flat-square&logo=gnome&logoColor=white)
+![Linux Kernel](https://img.shields.io/badge/Linux-6.18.67-red?style=flat-square&logo=linux&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-00a8cc?style=flat-square&logo=hyprland&logoColor=white)
 ![Bash](https://img.shields.io/badge/bash-5.3.20-red?style=flat-square&logo=gnubash&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-%23FFD43B?style=flat-square&logo=python&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-1.97.1-orange?style=flat-square&logo=rust&logoColor=white)
 ![yo](https://img.shields.io/badge/💬%20yo-0.2.17-black?style=plastic)
-![zigduck](https://img.shields.io/badge/🦆%20zigduck-0.2.17-black?style=plastic)
+![zigduck](https://img.shields.io/badge/🦆%20zigduck-0.2.18-black?style=plastic)
 
 
 <!-- VERSIONS_END -->
@@ -45,7 +45,7 @@ _This is a <abbr title="Magically automated with duck-powered quackery">automagi
 
 
 __Here lives all home machines/phone config files,__<br>
-__and home automations, fully reproducible,__<br>
+__from Hyprland rice & a wicked wild automated house, fully reproducible,__<br>
 __crafted as a tiny Nix flake__<br>
 __Glued together by a Nix-flavoured command line utility,__<br>
 __easiy expanded and used to deploy, doc, and duck around__<br>
@@ -54,7 +54,8 @@ __easiy expanded and used to deploy, doc, and duck around__<br>
 ## **What Makes This Configuration Unique?**
 
 **I manage my own homes.**<br>
-**Custom everything.**<br>
+**I like writing my own stuff.**<br>
+**Customized to the max, to maintain all of the below - with no need foreither monitor or keyboard.**<br>
 
 
 
@@ -72,9 +73,9 @@ __easiy expanded and used to deploy, doc, and duck around__<br>
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
 | 🌐 **Network** | [![WireGuard](https://img.shields.io/badge/🌐_WG-dc2626?style=plastic)](modules/networking/wg-server.nix) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-490-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
-| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-1-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
-| 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-43-dc2626?style=plastic)](modules/secrets.nix) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-395-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-1-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-34-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
+| 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
 | 🎉 **???** | [![Pokémon](https://img.shields.io/badge/🔴_Pokémon-5204-e63946?style=plastic)](https://github.com/QuackHack-McBlindy/pokenix) [![Ducks](https://img.shields.io/badge/🦆_Ducks-4594-eab308?style=plastic)](bin/) | [![Posts](https://img.shields.io/badge/📝_Posts-9-7c3aed?style=flat-square)](modules/posts) |
 <!-- BADGES_END -->
@@ -144,6 +145,23 @@ Define each hosts data at `config.this.host`.
 <!-- HOST_START -->
 ```nix
 {
+  boot =   {
+    binfmt =     {
+      emulatedSystems = [ "aarch64-linux" ]
+    };
+    initrd =     {
+      availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ]
+    };
+    kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
+    loader =     {
+      efi =       {
+        canTouchEfiVariables = true
+      };
+      systemd-boot =       {
+        enable = true
+      }
+    }
+  };
   hostname = "desktop";
   interface = [ "enp119s0" ];
   ip = "192.168.1.111";
@@ -167,11 +185,21 @@ Define each hosts data at `config.this.host`.
   modules =   {
     hardware = [ "cpu/intel" "audio" ];
     networking = [ "default" "pool" "wg-client" ];
-    programs = [ "default" "thunar" "firefox" "vesktop" "matrix" ];
-    services = [ "ssh" "default" "yo" "yo-client" "adb" "openrgb" "backup" "cache" "keyd" "jelly" "duckdns" "tor" "sunshine" ];
-    system = [ "nix" "pkgs" "gnome" "crossEnv" "gtk" ];
+    programs = [ "default" "hypr" "thunar" "firefox" "vesktop" "matrix" ];
+    services = [ "ssh" "default" "yo-client" "backup" "cache" "keyd" "duckdns" "tor" ];
+    system = [ "nix" "pkgs" "crossEnv" "gtk" ];
     virtualisation = [ "docker" "vm" ]
   };
+  openTCP = [
+8111
+7777
+3030
+9001
+12345
+51821
+8000
+  ];
+  openUDP = [  ];
   system = "x86_64-linux";
   wgip = "10.0.0.2"
 }
@@ -190,14 +218,14 @@ Define any optional theme configuration at `config.this.theme`.
 ```nix
 {
   cursorTheme =   {
-    name = "Bibata-Modern-Classic";
-    package = "/nix/store/qf0hqvlf7falfxxx8vs67adk6m08qdmd-bibata-cursors-2.0.7";
-    size = 32
+    name = "Bibata-Modern-Classic-Hyprcursor";
+    package = "/nix/store/1f7mszv55r14nmaajkzmkrdm132q68d6-bibata-cursors-2.0.7";
+    size = 16
   };
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/n0x0mrlx0j63ak5slnvp5m21xpb0k50q-fira-code-6.2" ];
+    packages = [ "/nix/store/1kavszab79773pm7rq2s1xigraqil8iw-fira-code-6.2" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -207,10 +235,11 @@ Define any optional theme configuration at `config.this.theme`.
   };
   iconTheme =   {
     name = "Papirus-Dark";
-    package = "/nix/store/amv9cln7a5bf44lbcjndmigcdxpf500z-papirus-icon-theme-20260801"
+    package = "/nix/store/l49vlyfa47c0dvbwc5g0b208k56p6kik-papirus-icon-theme-20260801"
   };
   name = "gtk.css";
-  styles = "/nix/store/n3bncz93i7ksagzf5i95s48ppix5gnmy-gtk.css"
+  styles = "/nix/store/r2gc0s8siyk86cmjaw1p5isafi5mvpxi-gtk.css";
+  wallpaper = "/nix/store/wx278z55xzk9wx5c0rr31ijmz1mxcikc-.background-image.png"
 }
 ```
 
@@ -515,32 +544,7 @@ in { # 🦆 duck say ⮞ house config
             ];
           };
 
-          desktop_error  = {
-            enable      = true;
-            description = "Notify about any error logs for desktop";
-            topic       = "${zigduck.baseTopic}/ducktrace/desktop/error";
-            actions  = [ # 🦆 says ⮞ notify if any machine has an error happening
-#              "skicka en notis om [🦆📜] ❌ERROR❌ desktop: $MQTT_PAYLOAD"
-              { type    = "shell"; command = ''
-                HOSTNAME=$(echo "$MQTT_TOPIC" | sed 's|.*/ducktrace/||; s|/error$||')
-                yo do "skicka en notis om [🦆📜] ❌ERROR❌ desktop: $MQTT_PAYLOAD"
-              ''; }
-            ];
-          };
 
-          homie_error  = {
-            enable      = true;
-            description = "Notify about error logs for host homie";
-            topic       = "${zigduck.baseTopic}/ducktrace/homie/error";
-            actions  = [ "skicka en notis om [🦆📜] ❌ERROR❌ homie: $MQTT_PAYLOAD" ];
-          };
-
-          nasty_error  = {
-            enable      = true;
-            description = "Notify about error logs for host nasty";
-            topic       = "${zigduck.baseTopic}/ducktrace/nasty/error";
-            actions  = [ "skicka en notis om [🦆📜] ❌ERROR❌ nasty: $MQTT_PAYLOAD" ];
-          };
 
 
       # 🦆 says ⮞ below are used to create cards
@@ -625,7 +629,7 @@ in { # 🦆 duck say ⮞ house config
                 command = ''
                   zigduck-cli --publish --topic "zigduck/Fläkt/set" --payload '{"countdown": 0}'
                   STATE=$(jq -r '."Fläkt".state' /var/lib/zigduck/state.json)
-                  if [ "$STATE" = "OFF" ]; then     
+                  if [ "$STATE" = "OFF" ]; then
                     zigduck-cli --device "Fläkt" --state on
                   fi
 
@@ -714,7 +718,7 @@ in { # 🦆 duck say ⮞ house config
             actions      = [ "väck mig klockan elva och trettio'" ];
           };
 
-          cacel_weekend  = {
+          cancel_weekend  = {
             enable       = true;
             description  = "No wakeup on weekends";
             schedule     = { start = "04:00"; days = ["sat" "sun"]; };
@@ -1049,12 +1053,163 @@ in { # 🦆 duck say ⮞ house config
     tv       = {
       privateKeyFile = config.sops.secrets.adb.path;
       publicKey      = "QAAAACEJNfsfRV4PQ9Ah87MbTVbMkbXC6CAMDOR+0K6mIpv/4TSzYMkc2qit3Kryc55IVOjwR3fJRjj/uL549gZ7nEemWtcd3AsYQBp0iIEor8nu1L/V6jfsTY6Xe/pl06xoroy6OwZRWuDbZ4wD2xQRRQjfPd+JtYnMAWneM6r1V15uR67w4ITvjk3ckyfgNeLZMUwahMRjC3wSjaU9sAdKNmg8yPd8uHZ+mK6mstxJFAGEpnnm1lE7Z2r0DF6h6MKY1++dwhU+WM5BRDNiBg+D4i6fDW4+Z1I9ENuFnjT17zAxZXch04SNlG3O94BANYP7jmKp60OvtDL6msfphntuIUzMCkndF9De0Kv4lJdQxe1d+wf+AFpmtd/xtrk45YdMV+eWCJf2OkidaHmSj4ffkAobpun0VrkZN2Z1JymmdsvUbyMjAsby3Zun0xr3EocUS8Jy5TcsK/dcpD6CB5dqzlHhsHSAWt2TDwPzZYXgV1xc+q+PqM09OVN1xActJu75UMkg5b84U15hwQvYdwB8UaopMWWk6p064c7gxYSfH7fSxwkW2Jy1CElgJa55Pp4SZG9b/3B+VcNL1WSf6v/lvJqPbrRvBqvS0+e9wcFMNZtQKTX3n5X0wW1/czZPCQX+hmM8Uu1qrtaz4rKViIEGf4YR0/9eUGYQVfuAxAh8ZmsroJlnAAEAAQA= pungkula@desktop";
-      # 🦆 says ⮞ Livingroom
+
+      # 🦆 says ⮞ Bedroom
       shield = {
         enable       = true;
+        isDefault    = false;
+        room         = "bedroom";
+        ip           = devices.shield.ip;
+        apps = {
+          telenor    = "se.telenor.stream/.MainActivity";
+          tv4        = "se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity";
+        };
+
+        # 🦆 says ⮞ EPG scraper/builder (can be overridden per-channel too)
+        scraper      = {
+          row_xpath                = ''//table[@id="channel-schedule"]//tr'';
+          time_xpath               = ".//time";
+          time_attr                = "datetime";
+          title_xpath              = ''.//a[contains(@class, "program-title")]'';
+          desc_xpath               = ".//p";
+          time_formats             = [ "%H:%M" "%H.%M" ];
+          time_strip_pattern       = ''[^\d:\.]'';
+          default_duration_minutes = 30;
+          timezone_offset_hours    = timezone_offset_hours;
+          pm_heuristic_after_hour  = null;
+        };
+
+        # 🦆 says ⮞ channels on diz TV!
+        channels       = {
+          "1"          = {
+            name       = "SVT1";
+            id         = 1; # 🦆 says ⮞ adb channel ID
+            # 🦆 says ⮞ OR
+            # stream_url = "https://url.com/";
+            # 🦆 ⮞ commandz to start this channel!
+            cmd        = "open_telenor && wait 5 && start_channel_1";
+            # 🦆 says ⮞ automagi generated tv-guide web & EPG
+            icon       = ./themes/icons/tv/1.png;
+            scrape_url = "https://tv-tabla.se/tabla/svt1/";
+            # 🦆 says ⮞ tv-scraper PER-CHANNEL overrides
+            # scraper  = {};
+          };
+          "2"          = {
+            id         = 2;
+            name       = "SVT2";
+            cmd        = "open_telenor && wait 5 && start_channel_2";
+            icon       = ./themes/icons/tv/2.png;
+            scrape_url = "https://tv-tabla.se/tabla/svt2/";
+          };
+          "3"          = {
+            id         = 3;
+            name       = "Kanal 3";
+            cmd        = "open_telenor && wait 5 && start_channel_3";
+            icon       = ./themes/icons/tv/3.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv3/";
+          };
+          "4"          = {
+            id         = 4;
+            name       = "TV4";
+            cmd        = "open_telenor && wait 5 && start_channel_4";
+            icon       = ./themes/icons/tv/4.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv4/";
+          };
+          "5"          = {
+            id         = 5;
+            name       = "Kanal 5";
+            cmd        = "open_telenor && wait 5 && start_channel_5";
+            icon       = ./themes/icons/tv/5.png;
+            scrape_url = "https://tv-tabla.se/tabla/kanal_5/";
+          };
+          "6"          = {
+            id         = 6;
+            name       = "Kanal 6";
+            cmd        = "open_telenor && wait 5 && start_channel_6";
+            icon       = ./themes/icons/tv/6.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv6/";
+          };
+          "7"          = {
+            id         = 7;
+            name       = "Sjuan";
+            cmd        = "open_telenor && wait 5 && start_channel_7";
+            icon       = ./themes/icons/tv/7.png;
+            scrape_url = "https://tv-tabla.se/tabla/sjuan/";
+          };
+          "8"          = {
+            id         = 8;
+            name       = "TV8";
+            icon       = ./themes/icons/tv/8.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv8/";
+          };
+          "9"          = {
+            id         = 9;
+            name       = "Kanal 9";
+            icon       = ./themes/icons/tv/9.png;
+            scrape_url = "https://tv-tabla.se/tabla/kanal_9/";
+          };
+          "10"         = {
+            id         = 10;
+            name       = "Kanal 10";
+            icon       = ./themes/icons/tv/10.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv10/";
+          };
+          "11"         = {
+            id         = 11;
+            name       = "Kanal 11";
+            icon       = ./themes/icons/tv/11.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv11/";
+          };
+          "12"         = {
+            id         = 12;
+            name       = "Kanal 12";
+            icon       = ./themes/icons/tv/12.png;
+            scrape_url = "https://tv-tabla.se/tabla/tv12/";
+          };
+          "13"         = {
+            id         = 13;
+            name       = "TV4 Hockey";
+            icon       = ./themes/icons/tv/13.png;
+            cmd        = "open_tv4 && nav_select && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_hockey/";
+          };
+          "14"         = {
+            id         = 14;
+            name       = "TV4 Sport Live 1";
+            icon       = ./themes/icons/tv/14.png;
+            cmd        = "open_tv4 && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_right && nav_right && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_1/";
+          };
+          "15"         = {
+            id         = 15;
+            name       = "TV4 Sport Live 2";
+            icon       = ./themes/icons/tv/15.png;
+            cmd        = "open_tv4 && nav_select && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_down && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_2/";
+          };
+          "16"         = {
+            id         = 16;
+            name       = "TV4 Sport Live 3";
+            icon       = ./themes/icons/tv/16.png;
+            cmd        = "open_tv4 && nav_down && nav_right && nav_right && nav_center";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_3/";
+          };
+          "17"         = {
+            id         = 17;
+            name       = "TV4 Sport Live 4";
+            icon       = ./themes/icons/tv/17.png;
+            cmd        = "open_tv4 && nav_left && nav_down && nav_down && nav_down && nav_select && wait 3 && nav_down && nav_down && nav_down && nav_down && nav_down && nav_down && nav_right && nav_right && nav_select";
+            scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_4/";
+          };
+        };
+      };  
+        
+      arris = {
+        enable       = true;
+        isDefault    = true;
         aliases      = [ "tv" "tvn" "teven" ];
         room         = "tv-area";
-        ip           = devices.shield.ip;
+        ip           = devices.arris.ip;
         apps = {
           telenor    = "se.telenor.stream/.MainActivity";
           tv4        = "se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity";
@@ -1413,9 +1568,9 @@ I like my flakes tiny & ny modules dynamically loaded,
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
         yo-gnome.url         = "github:quackhack-mcblindy/yo-gnome-shell-extension";
-        zigduck-gnome.url    = "github:quackhack-mcblindy/zigduck-gnome-shell-extension";
         zigduck.url          = "github:QuackHack-McBlindy/zigduck";
-        #zigduck.url          = "path:/home/pungkula/zigduck2mqttnix";
+        zigduck-gnome.url    = "github:quackhack-mcblindy/zigduck-gnome-shell-extension";  
+        #zigduck.url          = "path:/home/pungkula/zigduck";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         magnixify.url        = "github:QuackHack-McBlindy/magnixify-gnome-shell-extension";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
@@ -1494,9 +1649,11 @@ git+file:///home/pungkula/dotfiles
 └───packages
     ├───aarch64-linux
     │   ├───health-rs omitted (use '--all-systems' to show)
+    │   ├───hypr_magnifier omitted (use '--all-systems' to show)
     │   └───kagi omitted (use '--all-systems' to show)
     └───x86_64-linux
         ├───health-rs: package 'health-rs-0.1.0'
+        ├───hypr_magnifier: package 'hypr-magnifier-0.1.0'
         ├───installer: package 'nixos-auto-installer-24.05.20240406.ff0dbd9-x86_64-linux.iso'
         └───kagi: package 'kagi'
 ```
@@ -1511,12 +1668,12 @@ git+file:///home/pungkula/dotfiles
 **Build automated, offline USB NixOS installer**
 
 ```bash
-$ sudo bash usb-installer \
+$ sudo bash usb-installer.sh \
   --user "pungkula" \
   --host "laptop" \
   --ssid "IfYouDontHaveEthernet" \
   --wifipass "CanBeOmitted" \
-  --publickey "ssh-ed25519 AAAAC3FoRSsHCoNnEcTiOn..."
+  --publickey "ssh-ed25519 AAAAC3FoRSsHCoNnEcTiOn..." # so you can SSH into the fresh machine
 ```
 
 <br>
@@ -1600,6 +1757,7 @@ View All Scripts
 | [yo tv-scrape](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/tv-scrape.nix) [--dir] [--wildcard] |  | Scrape the web for TV-guide data and save data for frontend. | ✅ |
 | **Misc** | | | |
 | [yo alarm](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/alarm.nix) [--hours] [--minutes] [--minuteWord] [--prep] [--list] [--cancel] |  | Set an alarm for a specified time | ✅ |
+| [yo joke](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/joke.nix)  |  | Duck says s funny joke. | ✅ |
 | [yo notify](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/notify.nix) [--message] [--tag] |  | Send a Zigduck notification. | ✅ |
 | [yo time](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/time.nix)  |  | Tells time, day, date & week | ✅ |
 | [yo timer](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/timer.nix) [--minutes] [--seconds] [--hours] [--list] [--sound] |  | Set a timer | ✅ |
@@ -1683,7 +1841,6 @@ View All Scripts
 | [yo duckPUCK-shl](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/duckPUCK-shl.nix) [--mode] [--team] [--stat] [--count] [--dataDir] | puck, shl | \[🏒🦆\] - Your Personal Hockey Assistant! - Expert commentary and analyzer specialized on Swedish Hockey League (SHL). Analyzing games, scraping scoreboards and keeping track of all dates and numbers. | ✅ |
 | [yo extract](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/extract.nix) [--x] [--y] [--variable] |  | Extract the value between two segments in MQTT\_TOPIC and overwrite it. | ✅ |
 | [yo invokeai](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/invokeai.nix) --prompt [--host] [--port] [--outputDir] [--width] [--height] [--steps] [--cfgScale] [--seed] [--model] | genimg | AI generated images powered by InvokeAI | ✅ |
-| [yo joke](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/joke.nix) [--jokeFile] |  | Duck says s funny joke. | ✅ |
 | [yo pokemon](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/pokemon.nix) [--pokemon] [--ball] [--dex] [--iv] [--ev] [--stats] [--level] [--many] [--question] [--ribbon] [--eggMoves] [--move] [--ability] [--shiny] [--ha] [--em] [--ribbons] [--listMissing] [--shinyLeft] [--speak] |  | Search user defined Pokémon using PokéNix, or ask the Pokédex any Pokémon related question. | ✅ |
 | [yo post](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/post.nix) [--postalCodeFile] [--postalCode] |  | Check for the next postal delivery day. (Sweden) | ✅ |
 | [yo qr](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/qr.nix) --input [--icon] [--output] |  | Create fun randomized QR codes from input. | 📛 |

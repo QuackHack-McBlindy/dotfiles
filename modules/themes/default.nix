@@ -20,6 +20,12 @@ in {
         else v;
     };
 
+    wallpaper = mkOption {
+      type = types.path;
+      default = ./../../home/.background-image.png;
+      description = "Path to wallpaper";
+    };
+
     styles = mkOption {
       type = types.path;
       readOnly = true;

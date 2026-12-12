@@ -1,0 +1,13 @@
+# dotfiles/packages/hypr_magnifier/Cargo.toml ⮞ https://github.com/quackhack-mcblindy/dotfiles
+#  » ★ QuackHack-McBLindy.com ★ «
+[package]
+name = "hypr-magnifier"
+version = "0.2.0"
+edition = "2021"
+
+[[bin]]
+name = "hypr-magnifier"
+path = "src/bin/hypr-magnifier.rs"
+
+[dependencies]
+anyhow = "1"
