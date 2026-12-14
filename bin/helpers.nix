@@ -58,9 +58,13 @@ in
       [[ "$blink" == "true" ]] && blink_code="$BLINK"
       local level_num="''${DT_LEVEL_MAP[$level]:-0}"
       (( level_num < DT_LOG_LEVEL_NUM )) && return
-      local max_size=1048576 # 1MB
       # 🦆 says ⮞ rorate logs
-      if [[ -f "$log_path" && $(stat -c%s "$log_path") -gt $max_size ]]; then mv "$log_path" "$log_path.old"; fi
+      local log_file="''${DT_LOG_PATH}/''${DT_LOG_FILE}"
+      mkdir -p "$(dirname "$log_file")"
+      local max_size=1048576 # 1MB
+      if [[ -f "$log_file" ]] && (( $(stat -c%s "$log_file") > max_size )); then
+        : > "$log_file"
+      fi
       # 🦆 says ⮞ format output
       local output="''${color}''${BOLD}''${blink_code}[🦆📜] [''${timestamp}] ''${symbol}''${level}''${symbol} ⮞ ''${message}''${RESET}"
       echo -e "$output"

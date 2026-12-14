@@ -116,8 +116,7 @@ in {
         };
       };
 
-      # 🦆 duck say ⮞ Required for dconf theming
-      programs.dconf.enable = true;
+
     }
 
     (mkIf (cfg.iconTheme != {}) {

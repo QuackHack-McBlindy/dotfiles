@@ -184,12 +184,24 @@ in {
         echo "$CONFIG_DATA" | ${pkgs.jq}/bin/jq -r "$1"
       }
 
+      get_tvs() {
+        nix eval --json /home/pungkula/dotfiles#nixosConfigurations.desktop.config.house.tv | jq '[.[] | select(type == "object" and has("channels"))] | length'
+      }
+
+      get_channels() {
+        nix eval --json /home/pungkula/dotfiles#nixosConfigurations.desktop.config.house.tv | jq '([.[] | select(type == "object" and has("channels")) | .channels | length] | add) ([.[] | select(type == "object" and has("channels"))] | length)'
+      }
+
+      tvs_count=$(get_tvs)
+      channels_count=$(get_channels)
+
       # 🦆 says ⮞ debug logging: scripts counter, voice scripts, regex patterns, phrases
       dt_info "Scripts: $(get_config_value '.scriptCount')"
       dt_info "Voice script: $(get_config_value '[.scripts[] | select(.voiceReady)] | length')"
       dt_info "Generated regex patterns: $(get_config_value '.voiceStats.generatedPatterns')"
       dt_info "Understandable phrases: $(get_config_value '.voiceStats.understandsPhrases')"
-
+      dt_info "TVs: $tvs_count"
+      dt_info "Channels: $channels_count"
 
       # 🦆 says ⮞ create temp files
       TEMP_README=$(mktemp)
@@ -323,7 +335,8 @@ in {
           -e "s|🖥️_Hosts-[0-9]*-2563eb|🖥️_Hosts-$(get_config_value '.hosts')-2563eb|g" \
           -e "s|📦_Packages-[0-9]*-f97316|📦_Packages-$(get_config_value '.packages')-f97316|g" \
           -e "s|🔒_Secrets-[0-9]*-dc2626|🔒_Secrets-$(get_config_value '.secrets')-dc2626|g" \
-          -e "s|📺_Channels-[0-9]*-0891b2|📺_Channels-$(get_config_value '.smartHome.totalChannels')-0891b2|g" \
+          -e "s|📺_Channels-[0-9]*-0891b2|📺_Channels-''${channels_count}-0891b2|g" \
+          -e "s|📺_TVs-[0-9]*-0891b2|📺_TVs-''${tvs_count}-0891b2|g" \
           -e "s|📝_Posts-[0-9]*-[a-fA-F0-9]*|📝_Posts-$total_posts-7c3aed|g" \
           "$file" > "$temp_file" && mv "$temp_file" "$file"
       }

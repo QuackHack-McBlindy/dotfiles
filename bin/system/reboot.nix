@@ -24,9 +24,14 @@
             done
             echo "$host has now rebooted!"
           }
-          ssh "$host" 'sudo reboot -f'
-          sleep 1
-          wait_for_host $host
+          if [[ "$host" == "${config.this.host.hostname}" ]]; then
+            hypr-magnifier set-zoom 1
+            sudo reboot -f
+          else
+            ssh "$host" 'sudo reboot -f'
+            sleep 1
+            wait_for_host "$host"
+          fi
         '';
         voice = {
           enabled = true;
@@ -46,4 +51,5 @@
           };
         };
       };
+
     };}

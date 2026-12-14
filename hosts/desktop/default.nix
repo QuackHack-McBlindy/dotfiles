@@ -81,7 +81,7 @@
             # 🦆 duck say ⮞ modulez
             modules   = {
                 hardware   = [ "cpu/intel" "audio" ];
-                system     = [ "nix" "pkgs" "crossEnv" "gtk" ];
+                system     = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
                 networking = [ "default" "pool" "wg-client" ];
                 services   = [
                   # default services

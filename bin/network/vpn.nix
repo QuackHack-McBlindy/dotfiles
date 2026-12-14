@@ -12,13 +12,10 @@ in {
   yo.scripts.vpn = {
     description =  "Toggle WireGuard sate/config.";
     category = "🌐 Networking";
-#    helpFooter = ''
-
-#    '';
     parameters = [
       { name = "mode"; description = "up/down"; type = "string"; default = "up";
         values = [ "up" "down" ]; }
-      { name = "type"; description = "home/hide"; optional = false; default = "away";
+      { name = "type"; description = "home/hide"; optional = false; default = "hide";
         values = [ "home" "hide" ]; }
     ];
     code = ''
@@ -28,16 +25,27 @@ in {
       CONFIG="/home/wgUser/$TYPE.conf"
 
 
+      STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/wireguard"
+      STATE_FILE="$STATE_DIR/state.json"
+
       case "$MODE" in
         up)
           sudo ${wgQuick} up "$CONFIG"
-          curl icanhazip.com
           ;;
         down)
           sudo ${wgQuick} down "$CONFIG"
-          curl icanhazip.com
           ;;
       esac
+
+
+      mkdir -p "$STATE_DIR"
+      if ip link show type wireguard 2>/dev/null | grep -q wireguard; then
+        printf '{"text":"","alt":"up","tooltip":"VPN Connected (%s)"}\n' "$TYPE" > "$STATE_FILE"
+      else
+        printf '{"text":"","alt":"down","tooltip":"VPN Disconnected"}\n' > "$STATE_FILE"
+      fi
+
+      curl icanhazip.com
     '';
 
   };}

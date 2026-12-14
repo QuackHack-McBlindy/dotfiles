@@ -48,22 +48,23 @@ __Here lives all home machines/phone config files,__<br>
 __from Hyprland rice & a wicked wild automated house, fully reproducible,__<br>
 __crafted as a tiny Nix flake__<br>
 __Glued together by a Nix-flavoured command line utility,__<br>
-__easiy expanded and used to deploy, doc, and duck around__<br>
+__easily expanded and used to deploy, doc, and duck around__<br>
 
 
 ## **What Makes This Configuration Unique?**
 
 **I manage my own homes.**<br>
 **I like writing my own stuff.**<br>
-**Customized to the max, to maintain all of the below - with no need foreither monitor or keyboard.**<br>
+**Customized to the max, to maintain all of the below - with no need for either monitor or keyboard.**<br>
 
 
 
 | | |
 |---|---|
-| ❌ Home Manager | No ducking way — I just auto-symlink `./home` **--->** `/home` |
+| ❌ Desktop Environment | Reduced distractions equals increased productivity |
+| ❌ Home Manager | No ducking way - I just auto-symlink `home` **--->** `/home` |
 | 💬 Grammar & Regex | Compiled at build-time from `./bin` **<---** |
-| ❌ Home Assistant | Quack no - 19/19 home automations written using the compiled grammar |
+| ❌ Home Assistant | Python & YAML? Quack no! - home automations written using that compiled grammar (Nix) |
 
 
 **This flake holds**
@@ -72,9 +73,8 @@ __easiy expanded and used to deploy, doc, and duck around__<br>
 | **Category** | **Contents** |
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🌐 **Network** | [![WireGuard](https://img.shields.io/badge/🌐_WG-dc2626?style=plastic)](modules/networking/wg-server.nix) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-395-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
-| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-1-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-34-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-401-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels--0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
 | 🎉 **???** | [![Pokémon](https://img.shields.io/badge/🔴_Pokémon-5204-e63946?style=plastic)](https://github.com/QuackHack-McBlindy/pokenix) [![Ducks](https://img.shields.io/badge/🦆_Ducks-4594-eab308?style=plastic)](bin/) | [![Posts](https://img.shields.io/badge/📝_Posts-9-7c3aed?style=flat-square)](modules/posts) |
@@ -91,10 +91,47 @@ _"What makes this configuration common?_" <br>
 | | | |
 |---|---|---|
 | 🔒 | [sops-nix](https://github.com/Mic92/sops-nix) | awesome secret keepin' |
-| 🔍 | [magnixify](https://github.com/QuackHack-McBlindy/magnixify-gnome-shell-extension) | makes me see screen |
 | 🗣️ | [yo](https://github.com/QuackHack-McBlindy/yo) | holds my scripts and grammar, runs the voice pipeline |
 | 🦆 | [zigduck](https://github.com/QuackHack-McBlindy/zigduck) | automates my house |
 | 🔴 | [PokéNix](https://github.com/QuackHack-McBlindy/pokenix) | builds & deploys [my Pokémon collection](https://quackhack-mcblindy.github.io/pokenix/) |
+
+<br>
+
+## **Desktop**
+
+I don't use a desktop environment *per se*, but I do sometimes use a monitor. <br>
+Each window has it's own magnification level configured. *(blind)* <br>
+
+
+<br>
+
+### **Stack**
+
+| Layer | Usage |
+|---|---|
+| Display Protocol | Wayland |
+| Login Manager | greetd |
+| Compositor / WM | Hyprland |
+| Bar / Panel | Waybar |
+| Terminal Emulator | Ghostty |
+| Shell | Bash |
+| Launcher | Hyprlauncher |
+| File Manager | Thunar |
+| Editor | Nano |
+| Networking | NetworkManager WireGuard Protocol |
+| Lock Screen | Hyprlock |
+| Wallpaper | Hyprpaper |
+
+
+<br>
+
+### **Keybindings**
+
+I like to bind my keys to things.<br>
+To view all keybindings, see [home/hyprland/keybindings.lua](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/home/hyprland/keybinds.lua).<br>
+
+
+The Nix part of my Hyprland configuration is at [modules/programs/hyprland.nix](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/modules/programs/hyprland.nix).<br>
 
 <br>
 
@@ -187,7 +224,7 @@ Define each hosts data at `config.this.host`.
     networking = [ "default" "pool" "wg-client" ];
     programs = [ "default" "hypr" "thunar" "firefox" "vesktop" "matrix" ];
     services = [ "ssh" "default" "yo-client" "backup" "cache" "keyd" "duckdns" "tor" ];
-    system = [ "nix" "pkgs" "crossEnv" "gtk" ];
+    system = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
     virtualisation = [ "docker" "vm" ]
   };
   openTCP = [
@@ -1202,8 +1239,8 @@ in { # 🦆 duck say ⮞ house config
             scrape_url = "https://tv-tabla.se/tabla/tv4_sport_live_4/";
           };
         };
-      };  
-        
+      };
+
       arris = {
         enable       = true;
         isDefault    = true;
@@ -1564,15 +1601,13 @@ I like my flakes tiny & ny modules dynamically loaded,
         nixpkgs.url                     = "github:nixos/nixpkgs/nixos-unstable";
         sops-nix.url                    = "github:Mic92/sops-nix";
         sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+        hyprscreenshot.url   = "github:hyprwm/hyprscreenshot";
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
-        yo-gnome.url         = "github:quackhack-mcblindy/yo-gnome-shell-extension";
-        zigduck.url          = "github:QuackHack-McBlindy/zigduck";
-        zigduck-gnome.url    = "github:quackhack-mcblindy/zigduck-gnome-shell-extension";  
-        #zigduck.url          = "path:/home/pungkula/zigduck";
+        #zigduck.url          = "github:QuackHack-McBlindy/zigduck";
+        zigduck.url          = "path:/home/pungkula/zigduck";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
-        magnixify.url        = "github:QuackHack-McBlindy/magnixify-gnome-shell-extension";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
         installer.url        = "github:QuackHack-McBlindy/auto-installer-nixos";
         # 🦆 ⮞ mobile specific inputs

@@ -1,0 +1,10 @@
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  border: none;
+  border-radius: 0;
+}
+window#waybar { background-color: #1e1e2e; color: #cdd6f4; }
+#workspaces button { padding: 0 8px; color: #cdd6f4; }
+#workspaces button.active { background-color: #89b4fa; color: #1e1e2e; }
+#clock, #battery, #network, #cpu, #memory, #pulseaudio, #tray, #custom-vpn { padding: 0 10px; }

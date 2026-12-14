@@ -59,7 +59,7 @@ in {
 
             modules   = {
                 hardware       = [ "cpu/intel" "audio" ];
-                system         = [ "nix" "pkgs" ];
+                system         = [ "nix" "pkgs" "xdg" ];
                 networking     = [ "default" ];
                 services       = [
                     # default services

@@ -7,7 +7,7 @@ font-family = FiraCode Nerd Font
 font-feature = -liga
 font-feature = -dlig
 font-feature = -calt
-font-size = 42
+font-size = 32
 foreground = #66FF66
 keybind = ctrl+a=select_all
 keybind = ctrl+c=copy_to_clipboard

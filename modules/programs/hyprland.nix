@@ -4,23 +4,40 @@
 { # 🦆 duck say ⮞ Hyprland / Hyprpaper / Hyprlock / Hypridle and so on...
   config,
   lib,
+  inputs,
   pkgs,
   ...
 }: let
-
 in {
-
   config = lib.mkIf (lib.elem "hypr" config.this.host.modules.programs) {
-    security.pam.services.hyprlock = {};
 
+    environment.systemPackages = [
+      pkgs.hyprland
+      pkgs.hyprland-guiutils
+      pkgs.hyprpaper         # wallpaper
+      pkgs.hyprmag           # magnifier
+      pkgs.hyprnotify        # dbus
+      pkgs.hyprsunset        # blue light filter
+      pkgs.hyprpicker        # color picker
+      pkgs.hyprdim
+      pkgs.hyprshade
+      pkgs.hyprlauncher      # launcher
+      inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default
+      pkgs.wlogout
+      pkgs.wl-clipboard
+      config.this.theme.cursorTheme.package
+      config.this.theme.iconTheme.package
+    ] ++ config.this.theme.fonts.packages;
 
-    # cioy lua files into etc
+    # copy lua files into etc
     environment.etc =
       let
         lua = [
           ./../../home/hyprland/animations.lua
           ./../../home/hyprland/keybinds.lua
           ./../../home/hyprland/settings.lua
+          ./../../home/hyprland/rules.lua
+          ./../../home/hyprland/gaps.lua
         ];
       in
       builtins.listToAttrs (
@@ -80,15 +97,15 @@ in {
           general {
               disable_loading_bar = true
               grace = 300
-              hide_cursor = true
+              hide_cursor = false
               no_fade_in = false
           }
 
           background {
               monitor =
               path = ${./../../home/.background-image.png}
-              blur_passes = 3
-              blur_size = 8
+              blur_passes = 1
+              blur_size = 3
           }
 
           image {
@@ -123,7 +140,7 @@ in {
               color = rgba(202, 211, 245, 0.75)
               font_size = 32
               font_family = sans-serif
-              position = 0, 30
+              position = 0, 10
               halign = center
               valign = center
           }
@@ -168,17 +185,7 @@ in {
     };
 
 
-    environment.systemPackages = [
-      pkgs.hyprland
-      pkgs.hyprland-guiutils
-      pkgs.hyprpaper
-      pkgs.wlogout
-      pkgs.wl-clipboard
-      pkgs.waybar
-      pkgs.vicinae
-      config.this.theme.cursorTheme.package
-      config.this.theme.iconTheme.package
-    ] ++ config.this.theme.fonts.packages;
+    security.pam.services.hyprlock = {};
 
 
     programs = {
@@ -224,10 +231,7 @@ in {
         };
 
       hypridle.enable = true;
-
       dbus.implementation = lib.mkForce "dbus";
-
-
     };
 
 
@@ -241,72 +245,6 @@ in {
       serviceConfig = {
         ExecStart  = "${lib.getExe pkgs.hyprpaper} --config /etc/xdg/hypr/hyprpaper.conf";
         Restart    = "on-failure";
-        RestartSec = 2;
-      };
-    };
-
-    # dynamic magnification for tilling
-    systemd.user.services.hypr-magnifier-toggle = {
-      description = "Hyprland magnifier toggle based on tiling layout";
-      wantedBy = [ "graphical-session.target" ];
-      partOf   = [ "graphical-session.target" ];
-      after    = [ "graphical-session.target" ];
-
-      path = with pkgs; [
-        hyprland
-        jq
-        socat
-        coreutils
-      ];
-
-      serviceConfig = {
-        Type      = "simple";
-        ExecStart = "${pkgs.writeShellScript "hypr-magnifier-toggle" ''
-          set -u
-
-          SOCKET="''${XDG_RUNTIME_DIR}/hypr/''${HYPRLAND_INSTANCE_SIGNATURE}/.socket2.sock"
-
-          on_tiling_view()    { ${pkgs.hypr_magnifier}/bin/hypr-magnifier set-zoom 1; }
-          on_no_tiling_view() { ${pkgs.hypr_magnifier}/bin/hypr-magnifier set-zoom 3; }
-
-          tiling_view_state() {
-              local ws_id
-              ws_id=$(hyprctl activeworkspace -j | jq -r '.id') || return 1
-              hyprctl clients -j | jq -r --argjson ws "$ws_id" '
-                  [ .[]
-                    | select(.workspace.id == $ws
-                             and .mapped == true
-                             and (.hidden  | not)
-                             and (.floating| not))
-                  ] as $tiled
-                  | if (($tiled | length) > 1)
-                       and ($tiled | any(.fullscreen != 0) | not)
-                    then "1" else "0" end
-              '
-          }
-
-          prev=""
-          sync_state() {
-              local cur
-              cur=$(tiling_view_state) || return
-              [ "$cur" = "$prev" ] && return
-              if [ "$cur" = "1" ]; then on_tiling_view; else on_no_tiling_view; fi
-              prev="$cur"
-          }
-
-          sync_state
-
-          while IFS= read -r line; do
-              case "''${line%%>>*}" in
-                  openwindow|closewindow|fullscreen|workspace|\
-                  movewindow|movewindowv2|changefloatingmode|\
-                  createworkspace|destroyworkspace)
-                      sync_state
-                      ;;
-              esac
-          done < <(socat -u UNIX-CONNECT:"$SOCKET" STDOUT)
-        ''}";
-        Restart    = "always";
         RestartSec = 2;
       };
     };

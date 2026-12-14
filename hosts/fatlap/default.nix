@@ -53,24 +53,17 @@
             wgip = "10.0.0.3";
 
             boot = {
+                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
                 loader.systemd-boot.enable = true;
+                loader.efi.canTouchEfiVariables = true;
+                binfmt.emulatedSystems = [ "aarch64-linux" ];
                 initrd = {
-                    kernelModules = [
-                        "kvm-intel"
-                        "virtio_balloon"
-                        "virtio_console"
-                        "virtio_rng"
-                    ];
-                    availableKernelModules = [
-                      "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sr_mod"
-                    ];
+                    availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
                 };
-                kernelPackages = pkgs.linuxPackages_6_1;
             };
-
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
-                system = [ "nix" "pkgs" "crossEnv" "gtk" ];
+                system = [ "nix" "pkgs" "xdg" "gtk" ];
                 networking = [ "wireless" "pool" "wg-client" ];
                 services = [ "ssh" "keyd" "yo-client" ];
                 programs = [ "default" "hypr" "ghostty" "thunar" "firefox" "vesktop" ];

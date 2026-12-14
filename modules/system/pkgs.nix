@@ -13,8 +13,8 @@
         environment.systemPackages = lib.mkMerge [
         # 🦆 says⮞ ONLY INSTALLED ON DESKTOP
             (lib.mkIf (config.networking.hostName == "desktop") [
-                inputs.zigduck-gnome.packages.${pkgs.system}.default
-                inputs.magnixify.packages.${pkgs.system}.default
+                #inputs.zigduck-gnome.packages.${pkgs.system}.default
+                #inputs.magnixify.packages.${pkgs.system}.default
                 pkgs.hypr_magnifier
                 pkgs.intel-vaapi-driver
                 pkgs.libva-utils
@@ -39,8 +39,9 @@
             ])
         # 🦆 says⮞ FATLAP
             (lib.mkIf (config.networking.hostName == "fatlap") [
-                inputs.zigduck-gnome.packages.${pkgs.system}.default
-                inputs.magnixify.packages.${pkgs.system}.default
+                pkgs.hello
+                #inputs.zigduck-gnome.packages.${pkgs.system}.default
+                #inputs.magnixify.packages.${pkgs.system}.default
             ])
         # 🦆 says⮞ NASTY
             (lib.mkIf (config.networking.hostName == "nasty") [ pkgs.hello ])
@@ -51,6 +52,7 @@
 
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [
+                pkgs.networkmanager
                 pkgs.npth
                 pkgs.nix-output-monitor
 
@@ -108,7 +110,6 @@
                 pkgs.wireguard-tools
                 pkgs.nixos-anywhere
                 pkgs.nix-serve
-                pkgs.dconf
                 pkgs.nvme-cli
                 pkgs.health-rs
                 pkgs.nix-index
@@ -116,7 +117,6 @@
                 pkgs.lsd
                 pkgs.gedit
                 pkgs.firefox-esr
-                pkgs.vscodium
                 pkgs.transmission_4-qt
                 pkgs.file
                 #pkgs.libsForQt5.qt5.qtwayland
@@ -143,14 +143,13 @@
                 pkgs.gedit
                 pkgs.gthumb
                 pkgs.ghostty
-                #pkgs.brave
+                pkgs.brave
                 # TODO: REMOVE when brave is secure
-                pkgs.google-chrome
+                #pkgs.google-chrome
                 pkgs.systemctl-tui
                 pkgs.cheat
                 pkgs.pkg-config
                 pkgs.fzf
-                pkgs.xclip
                 pkgs.jq
                 pkgs.atuin
                 pkgs.direnv

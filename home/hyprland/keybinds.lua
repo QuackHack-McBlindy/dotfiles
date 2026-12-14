@@ -10,7 +10,6 @@
 --===============================--
 
 -- HELPERS
-
 local function toggle(program)
 	local prog = program:sub(1, 14)
 	return "pkill " .. prog .. " || uwsm app -- " .. program
@@ -20,8 +19,15 @@ local function runOnce(program)
 	return "pgrep " .. program .. " || uwsm app -- " .. program
 end
 
+--─────────────────────────────────
+-- ZOOM / MAGNIFY
+local function zoom(level)
+    level = math.max(1, math.min(10, level))
+    hl.config({ cursor = { zoom_factor = level } })
+end
 
-
+--─────────────────────────────────
+-- OPEN OR FOCUS
 local function openOrFocus(class, command)
     local function matches(win)
         local target = class:lower()
@@ -54,6 +60,17 @@ local function openOrFocus(class, command)
 end
 
 
+--─────────────────────────────────
+-- OPEN OR FOCUS AND NAVIGATE
+local function thunarNavigate(path)
+    openOrFocus("thunar", "")
+    hl.exec_cmd("dbus-send --session --dest=org.xfce.Thunar --type=method_call " ..
+                "/org/xfce/FileManager org.xfce.FileManager.DisplayFolder string:" .. path)
+end
+
+
+--─────────────────────────────────
+-- OPEN OR MAXIMIZE
 local function openOrMaximize(class, command)
     local function matches(win)
         local target = class:lower()
@@ -96,102 +113,310 @@ end
 
 
 
-
 --===============================--
 -- MOUSE MOVEMENTS
 --===============================--
 
-hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-hl.bind(mod .. " + ALT + mouse:272", hl.dsp.window.resize(), { mouse = true })
-hl.bind(mod .. " + mouse:274", hl.dsp.window.fullscreen(), { click = true })
+-- DRAG WINDOW [SUPER + MOUSE 1]
+hl.bind(
+    mod .. " + mouse:272",
+    function()
+        zoom(1)
+        hl.dispatch(hl.dsp.window.drag())
+    end,
+    { mouse = true }
+)
+
+-- RESIZE WINDOW
+hl.bind(
+    mod .. " + mouse:273",
+    hl.dsp.window.resize(),
+    { mouse = true }
+)
+
+hl.bind(
+    mod .. " + ALT + mouse:272",
+    hl.dsp.window.resize(),
+    { mouse = true }
+)
+
+-- FULLSCREEN [SUPER + MOUSE 3]
+hl.bind(
+    mod .. " + mouse:274",
+    hl.dsp.window.fullscreen(),
+    { click = true }
+)
 
 
 --===============================--
 -- COMPOSITORS COMMANDS
 --===============================--
-hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("pkill Hyprland"))
-hl.bind(mod .. " + Q", hl.dsp.window.close())
-hl.bind("CTRL + Q",         hl.dsp.window.close())
-hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
-hl.bind(mod .. " + G", hl.dsp.exec_cmd("uwsm app -- ghostty"))
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("uwsm app -- firefox-esr"))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd("uwsm app -- gnome-text-editor"))
-hl.bind(mod .. " + SHIFT + N", hl.dsp.group.next())
-hl.bind(mod .. " + SHIFT + P", hl.dsp.group.prev())
-hl.bind(mod .. " + R", hl.dsp.layout("togglesplit"))
-hl.bind(mod .. " + T", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mod .. " + P", hl.dsp.window.pseudo())
+-- KILL HYPRLAND [SUPER + SHIFT + E]
+hl.bind(
+    mod .. " + SHIFT + E",
+    hl.dsp.exec_cmd("pkill Hyprland")
+)
+
+-- CLOSE WINDOW [SUPER + Q]
+hl.bind(
+    mod .. " + Q",
+    hl.dsp.window.close()
+)
+
+-- CLOSE WINDOW [CTRL + Q]
+hl.bind(
+    "CTRL + Q",
+    hl.dsp.window.close()
+)
+
+-- FULLSCREEN [SUPER + F]
+hl.bind(
+    mod .. " + F",
+    hl.dsp.window.fullscreen()
+)
+
+-- NEW TERMINAL [SUPER + G]
+hl.bind(
+    mod .. " + G",
+    function()
+        zoom(1)
+        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))
+    end
+)
+
+-- NEW TERMINAL [SUPER + §]
+hl.bind(
+    mod .. " + section",
+    function()
+        zoom(1)
+        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))
+    end
+)
+
+-- NEW BROWSER [SUPER + W]
+hl.bind(
+    mod .. " + W",
+    function()
+        zoom(3)
+        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- firefox-esr"))
+    end
+)
+
+-- NEW EDITOR [SUPER + E]
+hl.bind(
+    mod .. " + E",
+    function()
+        zoom(1)
+        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- gnome-text-editor"))
+    end
+)
+
+hl.bind(
+    mod .. " + SHIFT + N",
+    hl.dsp.group.next()
+)
+
+hl.bind(
+    mod .. " + SHIFT + P",
+    hl.dsp.group.prev()
+)
+
+hl.bind(
+    mod .. " + R",
+    hl.dsp.layout("togglesplit")
+)
+
+hl.bind(
+    mod .. " + T",
+    hl.dsp.window.float({ action = "toggle" })
+)
+
+hl.bind(
+    mod .. " + P",
+    hl.dsp.window.pseudo()
+)
 
 
 --===============================--
--- NAXUNUZE APP WINDOW IF RUNNING ELSE OPEN THE APP
+-- FULLSCREEN AN APP IF RUNNING ELSE OPEN THE APP
 --===============================--
 
--- FIREFOX
+-- FIREFOX [CTRL + W]
 hl.bind("CTRL + W", function()
     openOrMaximize("firefox", "firefox-esr")
+    zoom(4)
 end)
 
 --===============================--
 -- OPEN OR FOCUS
 --===============================--
 
--- TERMIANL
+-- TERMIANL [CTRL + G]
 hl.bind("CTRL + G", function()
     openOrFocus("com.mitchellh.ghostty", "ghostty")
+    zoom(1)
 end)
 
+-- TERMINAL [§]
+hl.bind("section", function()
+    openOrFocus("com.mitchellh.ghostty", "ghostty")
+    zoom(1)
+end)
+
+--─────────────────────────────────
 -- EDITOR
 hl.bind("CTRL + E", function()
-    openOrFocus("gnome-text-editor", "gnome-text-editor")
+    openOrFocus("org.gnome.TextEditor", "gnome-text-editor")
+    zoom(4)
 end)
 
+--─────────────────────────────────
+-- ZIGDUCK [CTRL + SHIFT + Z]
+hl.bind("CTRL + SHIFT + Z", function()
+    openOrFocus("zigduck-qt", "zigduck-qt")
+    zoom(1)
+end)
+
+--─────────────────────────────────
 -- THUNAR: DOTFILES
-hl.bind("CTRL + SHIFT + D", hl.dsp.exec_cmd("uwsm app -- thunar $HOME/dotfiles"))
+hl.bind("CTRL + SHIFT + D", function()
+    openOrFocus("thunar", "thunar $HOME/dotfiles")
+    zoom(3)
+end)
 
 -- THUNAR: HOME
-hl.bind("CTRL + H",         hl.dsp.exec_cmd("uwsm app -- thunar $HOME"))
-
+hl.bind("CTRL + H", function()
+    openOrFocus("thunar", "thunar $HOME")
+    zoom(3)
+end)
 
 
 --===============================--
 -- UTILITY
 --===============================--
 
--- MAGNIFIER: ZOOM IN/OUT
-hl.bind("KP_Add",      hl.dsp.exec_cmd("hypr-magnifier zoom-in"),  { repeating = true })
-hl.bind("KP_Subtract", hl.dsp.exec_cmd("hypr-magnifier zoom-out"), { repeating = true })
+-- MAGNIFIER ZOOM IN [NUM +]
+hl.bind(
+    "KP_Add",
+    hl.dsp.exec_cmd("hypr-magnifier zoom-in"),
+    { repeating = true }
+)
 
--- MAGNIFIER: ON/OFF
-hl.bind(mod .. " + KP_Add",      hl.dsp.exec_cmd("hypr-magnifier set-		zoom 3"), { repeating = true })
-hl.bind(mod .. " + KP_Subtract", hl.dsp.exec_cmd("hypr-magnifier set-zoom 1"), { repeating = true })
+-- MAGNIFIER ZOOM OUT [NUM -]
+hl.bind(
+    "KP_Subtract",
+    hl.dsp.exec_cmd("hypr-magnifier zoom-out"),
+    { repeating = true }
+)
 
-hl.bind(mod .. " + Escape", hl.dsp.exec_cmd(toggle("wlogout") .. " -p layer-shell"))
-hl.bind(mod .. " + L", hl.dsp.exec_cmd("hypr-magnifier set-zoom 1; hyprlock"))
-hl.bind(mod .. " + I", hl.dsp.exec_cmd("hypr-magnifier set-zoom 1; hyprlock"))
-hl.bind(mod .. " + O", hl.dsp.exec_cmd(runOnce("wl-ocr")))
-hl.bind("XF86Favorites", hl.dsp.exec_cmd(runOnce("wl-ocr")))
-hl.bind("XF86Calculator", hl.dsp.exec_cmd(toggle("gnome-calculator")))
-hl.bind(mod .. " + U", hl.dsp.exec_cmd("XDG_CURRENT_DESKTOP=gnome " .. runOnce("gnome-control-center")))
+-- MAGNIFIER ON [SUPER + NUM+]
+hl.bind(
+    mod .. " + KP_Add",
+    function()
+        zoom(4)
+    end,
+    { repeating = true }
+)
 
+-- MAGNIFIER OFF [SUPER + NUM-]
+hl.bind(
+    mod .. " + KP_Subtract",
+    function()
+        zoom(1)
+    end,
+    { repeating = true }
+)
+
+--─────────────────────────────────
+-- LOGOUT [SUPER + ESC]
+hl.bind(
+    mod .. " + Escape",
+    hl.dsp.exec_cmd(toggle("wlogout") .. " -p layer-shell")
+)
+
+-- LOCK SCREEM [SUPER + L]
+hl.bind(
+    mod .. " + L",
+    hl.dsp.exec_cmd("hypr-magnifier set-zoom 1; hyprlock")
+)
+
+-- LOCK SCREEN [SUPER + I]
+hl.bind(
+    mod .. " + I",
+    hl.dsp.exec_cmd("hypr-magnifier set-zoom 1; hyprlock")
+)
+
+--─────────────────────────────────
+-- OCR [SUPER + O]
+hl.bind(
+    mod .. " + O",
+    hl.dsp.exec_cmd(runOnce("wl-ocr"))
+)
+
+hl.bind(
+    "XF86Favorites",
+    hl.dsp.exec_cmd(runOnce("wl-ocr"))
+)
+
+-- CALCULATOR [CALC]
+hl.bind(
+    "XF86Calculator",
+    hl.dsp.exec_cmd(toggle("gnome-calculator"))
+)
+
+-- GNOME CONTROL CENTER [SUPER + U]
+hl.bind(
+    mod .. " + U",
+    hl.dsp.exec_cmd("XDG_CURRENT_DESKTOP=gnome " .. runOnce("gnome-control-center"))
+)
+
+--─────────────────────────────────
 -- MOVE FOCUS
-hl.bind(mod .. " + left", hl.dsp.focus({ direction = "l" }))
-hl.bind(mod .. " + right", hl.dsp.focus({ direction = "r" }))
-hl.bind(mod .. " + up", hl.dsp.focus({ direction = "u" }))
-hl.bind(mod .. " + down", hl.dsp.focus({ direction = "d" }))
+hl.bind(
+    mod .. " + left",
+    hl.dsp.focus({ direction = "l" })
+)
+
+hl.bind(
+    mod .. " + right",
+    hl.dsp.focus({ direction = "r" })
+)
+
+hl.bind(
+    mod .. " + up",
+    hl.dsp.focus({ direction = "u" })
+)
+
+hl.bind(
+    mod .. " + down",
+    hl.dsp.focus({ direction = "d" })
+)
 
 --===============================--
 -- SCREENSHOT / SCREENRECORD
 --===============================--
 
-local area_screenshot = runOnce("hyprscreenshot")
+local screenshot = runOnce("hyprscreenshot")
 local record = runOnce("gpu-screen-recorder-gtk")
 
-hl.bind("Print", hl.dsp.exec_cmd(area_screenshot))
-hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd(area_screenshot))
-hl.bind("ALT + Print", hl.dsp.exec_cmd(record))
-hl.bind(mod .. " + SHIFT + ALT + R", hl.dsp.exec_cmd(record))
+-- SCREENSHOT [PRINT]
+hl.bind(
+    "Print",
+    hl.dsp.exec_cmd(screenshot)
+)
+
+-- SCREENSHOT [SUPER + SHIFT + R]
+hl.bind(
+    mod .. " + SHIFT + R",
+    hl.dsp.exec_cmd(screenshot)
+)
+
+--─────────────────────────────────
+-- RECORD SCREEN [ALT + PRINT]
+hl.bind(
+    "ALT + Print",
+    hl.dsp.exec_cmd(record)
+)
 
 
 --===============================--
@@ -201,33 +426,73 @@ local function cycle_windows(direction)
     return hl.dsp.exec_cmd("hyprctl dispatch " .. direction)
 end
 
-hl.bind(mod .. " + Tab", cycle_windows("cyclenext"), { repeating = true })
-hl.bind("ALT + Tab", cycle_windows("cyclenext"), { repeating = true })
-hl.bind("CTRL + Tab", cycle_windows("cyclenext"), { repeating = true })
-hl.bind("CTRL + SHIFT + Tab", cycle_windows("cycleprev"), { repeating = true })
+hl.bind(
+    mod .. " + Tab",
+    cycle_windows("cyclenext"),
+    { repeating = true }
+)
+
+hl.bind(
+    "ALT + Tab",
+    cycle_windows("cyclenext"),
+    { repeating = true }
+)
+
+hl.bind(
+    "CTRL + SHIFT + Tab",
+    cycle_windows("cycleprev"),
+    { repeating = true }
+)
 
 
 --===============================--
 -- CYCLE WORKSPACES
 --===============================--
-hl.bind(mod .. " + bracketleft", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(mod .. " + bracketright", hl.dsp.focus({ workspace = "m+1" }))
+hl.bind(
+    mod .. " + bracketleft",
+    hl.dsp.focus({ workspace = "m-1" })
+)
+
+hl.bind(
+    mod .. " + bracketright",
+    hl.dsp.focus({ workspace = "m+1" })
+)
 
 --===============================--
 -- CYCLE MONITORS
 --===============================--
-hl.bind(mod .. " + SHIFT + bracketleft", hl.dsp.focus({ monitor = "l" }))
-hl.bind(mod .. " + SHIFT + bracketright", hl.dsp.focus({ monitor = "r" }))
+hl.bind(
+    mod .. " + SHIFT + bracketleft",
+    hl.dsp.focus({ monitor = "l" })
+)
 
--- FOCUSED WORKSPACE -> left/right monitors
-hl.bind(mod .. " + SHIFT + ALT + bracketleft", hl.dsp.workspace.move({ monitor = "l" }))
-hl.bind(mod .. " + SHIFT + ALT + bracketright", hl.dsp.workspace.move({ monitor = "r" }))
+hl.bind(
+    mod .. " + SHIFT + bracketright",
+    hl.dsp.focus({ monitor = "r" })
+)
+
+-- FOCUSED WORKSPACE --> left/right monitors
+hl.bind(
+    mod .. " + SHIFT + ALT + bracketleft",
+    hl.dsp.workspace.move({ monitor = "l" })
+)
+
+hl.bind(
+    mod .. " + SHIFT + ALT + bracketright",
+    hl.dsp.workspace.move({ monitor = "r" })
+)
 
 -- WORKSPACES 1-10
 for i = 1, 10 do
 	local key = i % 10
-	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind(
+		mod .. " + " .. key,
+		hl.dsp.focus({ workspace = i })
+	)
+	hl.bind(
+		mod .. " + SHIFT + " .. key,
+		hl.dsp.window.move({ workspace = i })
+	)
 end
 
 
@@ -238,28 +503,58 @@ end
 hl.bind(mod .. " + Space", function()
 	local ws = hl.get_active_workspace()
 	if not ws.has_fullscreen then
-		hl.dispatch(hl.dsp.exec_cmd("vicinae toggle"))
+		hl.dispatch(hl.dsp.exec_cmd("hyprlauncher"))
 	end
 end, { release = true })
 
 --===============================--
 -- MEDIA
 --===============================--
-
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
-
--- VOLUME
+-- PLAY/PAUSE
 hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%+"),
-	{ locked = true, repeating = true }
+    "XF86AudioPlay",
+    hl.dsp.exec_cmd("playerctl play-pause"),
+    { locked = true }
 )
+
+-- PREVIOUS TRACK
 hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
-	{ locked = true, repeating = true }
+    "XF86AudioPrev",
+    hl.dsp.exec_cmd("playerctl previous"),
+    { locked = true }
+)
+
+-- NEXT TRACK
+hl.bind(
+    "XF86AudioNext",
+    hl.dsp.exec_cmd("playerctl next"),
+    { locked = true }
+)
+
+-- MUTE
+hl.bind(
+    "XF86AudioMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+    { locked = true }
+)
+
+-- MIC MUTE
+hl.bind(
+    "XF86AudioMicMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+    { locked = true }
+)
+
+-- VOLUME UP
+hl.bind(
+    "XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%+"),
+    { locked = true, repeating = true }
+)
+
+-- VOLUME DOWN
+hl.bind(
+    "XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
+    { locked = true, repeating = true }
 )

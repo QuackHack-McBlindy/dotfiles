@@ -39,6 +39,8 @@
             ip        = "192.168.1.211";
             wgip      = "10.0.0.1";
 
+            openTCP   = [ 53 3005 ];
+
             boot = {
                 kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
                 loader.systemd-boot.enable = true;
@@ -51,7 +53,7 @@
 
             modules   = {
                 hardware       = [ "cpu/intel" "audio" ];
-                system         = [ "nix" "crossEnv" "pkgs" ];
+                system         = [ "nix" "xdg" "pkgs" ];
                 networking     = [ "default" "dns" "pool" "wg-server" ];
                 services       = [ "ssh" "yo" "yo-client" "default" "zigduck" "pairdrop" ];
                 programs       = [ "default" ];

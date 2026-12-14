@@ -60,7 +60,7 @@
       };
       "shield" = {
         enable  = false;
-        room    = "other";
+        room    = "bedroom";
         icon    = icons.intercom;
         ip      = "192.168.1.224";
       };
@@ -68,7 +68,7 @@
         enable  = false;
         room    = "other";
         icon    = icons.intercom;
-        ip      = "192.168.1.223";
+        ip      = "192.168.1.152";
       };
 
       # 🦆 ⮞ ★ ESP32-S3-WATCH-rs ★ » https://github.com/QuackHack-McBlindy/ESP32-S3-WATCH-rs

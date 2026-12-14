@@ -23,24 +23,25 @@ hl.env("GRIMBLAST_NO_CURSOR", "0")
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprctl setcursor " .. cursorName .. " " .. cursorSize)
-	hl.exec_cmd("hypr-magnifier reset")
+	hl.exec_cmd("waybar")
+	-- hl.exec_cmd("hyprsunset -t 8500")
 	hl.exec_cmd("hyprlock --config /etc/xdg/hypr/hyprlock.conf")
 end)
-
 
 
 --===============================--
 -- CONFIG
 --===============================--
 
+
 hl.config({
 	general = {
-		gaps_in = gaps_in,
-		gaps_out = gaps_out,
-		border_size = 1,
+		gaps_in = 8,
+		gaps_out = 20,
+		border_size = 2,
 		col = {
-			active_border = dark_active_border,
-			inactive_border = dark_inactive_border,
+			active_border   = "rgb(cba6f7)",
+			inactive_border = "rgba(585b70aa)",
 		},
 		allow_tearing = true,
 		resize_on_border = true,
@@ -49,25 +50,31 @@ hl.config({
 	decoration = {
 		rounding = rounding,
 		rounding_power = rounding_power,
+
+		active_opacity     = 1.0,
+		inactive_opacity   = 0.68,
+		fullscreen_opacity = 1.0,
+
 		dim_inactive = true,
-		dim_strength = 0.1,
+		dim_strength = 0.25,
+
 		blur = {
 			enabled = true,
 			brightness = 1.0,
 			contrast = 1.0,
-			noise = 0.01,
+			noise = 0.02,
 			vibrancy = 0.2,
 			vibrancy_darkness = 0.5,
-			passes = 4,
-			size = 7,
+			passes = 6,
+			size = 9,
 			popups = true,
 			popups_ignorealpha = 0.2,
 		},
 		shadow = {
 			enabled = true,
 			color = "rgba(00000055)",
-			offset = { 0, 15 },
-			range = 100,
+			offset = { 0, 10 },
+			range = 30,
 			render_power = 2,
 			scale = 0.97,
 		},
@@ -108,6 +115,10 @@ hl.config({
 		tablet = {
 			output = "current",
 		},
+	},
+
+	cursor = {
+		zoom_factor = 1,
 	},
 
 	dwindle = {

@@ -11,5 +11,7 @@
 
 require("variables")
 require("settings")
+require("rules")
+require("gaps")
 require("animations")
 require("keybinds")

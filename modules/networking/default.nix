@@ -107,7 +107,7 @@
                 "${devices.ESP32-S3-BOX-3.ip}" = [ "box.lan" "box.local" "box" ];
                 "${devices.watch.ip}"          = [ "watch.lan" "watch.local" "watch" ];
                 "${devices.shield.ip}"         = [ "shield.lan" "shield.local" "shield" ];
-                #"$devices.arris.ip}"          = [ "arris.lan" "arris.local" "arris" ];
+                "${devices.arris.ip}"          = [ "arris.lan" "arris.local" "arris" ];
                 "${devices.hue-bridge.ip}"     = [ "hue-bridge.lan" "hue-bridge.local" "hue-bridge" ];
                 "${devices.hue-sync.ip}"       = [ "hue-sync.lan" "hue-sync.local" "hue-sync" ];
             };
