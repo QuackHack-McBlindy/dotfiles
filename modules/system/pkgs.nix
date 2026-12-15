@@ -16,6 +16,7 @@
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
                 pkgs.hypr_magnifier
+                pkgs.fastfetch
                 pkgs.intel-vaapi-driver
                 pkgs.libva-utils
                 pkgs.socat
@@ -55,7 +56,7 @@
                 pkgs.networkmanager
                 pkgs.npth
                 pkgs.nix-output-monitor
-
+                pkgs.procps
                 pkgs.kagi
                 pkgs.sunshine
                 pkgs.qrencode

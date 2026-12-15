@@ -144,6 +144,153 @@
   else ""; # 🦆 duck say ⮞ no match? empty string
 
 
+  keybindsFiles = [
+    ./../../home/hyprland/keybinds.lua
+  ];
+
+  keybindsInputs = map (f:
+    pkgs.writeText (builtins.baseNameOf f) (builtins.readFile f)
+  ) keybindsFiles;
+
+    keybindsMarkdown = pkgs.runCommand "hyprland-keybinds.md" {
+    nativeBuildInputs = [ pkgs.lua ];
+  } ''
+    cat > parser.lua <<'LUA_EOF'
+    local bindings = {}
+
+    local function fmt_val(v)
+      if type(v) == "string" then return string.format("%q", v) end
+      if type(v) == "number" or type(v) == "boolean" then return tostring(v) end
+      if type(v) == "table" then
+        local ks = {}; for k in pairs(v) do ks[#ks+1] = k end
+        table.sort(ks, function(a,b) return tostring(a) < tostring(b) end)
+        local ps = {}
+        for _, k in ipairs(ks) do ps[#ps+1] = tostring(k).." = "..fmt_val(v[k]) end
+        return "{ "..table.concat(ps, ", ").." }"
+      end
+      return "?"
+    end
+
+    local function fmt_dsp(d)
+      local a = d.__hl_args or {}
+      local parts = {}
+      if a.arg  ~= nil then parts[#parts+1] = fmt_val(a.arg)  end
+      if a.opts ~= nil then parts[#parts+1] = fmt_val(a.opts) end
+      return "`"..d.__hl_kind.."("..table.concat(parts, ", ")..")`"
+    end
+
+    local function fn_summary(fn)
+      local info = debug.getinfo(fn, "S")
+      if not info or not info.source then return "_fn_" end
+      local src = info.source:gsub("^@", "")
+      if src:sub(1, 1) == "=" then return "_fn_" end
+
+      local f = io.open(src, "r")
+      if not f then return "_fn_" end
+      local lines = {}
+      for line in f:lines() do lines[#lines+1] = line end
+      f:close()
+
+      local lo, hi = info.linedefined, info.lastlinedefined
+      if not lines[lo] then return "_fn_" end
+      if not hi or hi < lo then hi = lo end
+
+      local a, b = lines[lo]:find("function%s*%b()")
+      if not a then return "_fn_" end
+      local first_part = lines[lo]:sub(b + 1)
+
+      local parts = { first_part }
+      for i = lo + 1, hi do
+        parts[#parts+1] = lines[i] or ""
+      end
+      local body = table.concat(parts, "\n")
+
+      local last_end
+      local i = 1
+      while true do
+        local ea, eb = body:find("%f[%w]end%f[%W]", i)
+        if not ea then break end
+        last_end = ea
+        i = eb + 1
+      end
+      if last_end then body = body:sub(1, last_end - 1) end
+
+      body = body:gsub("%s+", " ")
+      body = body:gsub("^%s+", ""):gsub("%s+$", "")
+
+      if body == "" then return "`_empty_`" end
+      if #body > 120 then body = body:sub(1, 117) .. "..." end
+      return "`" .. body .. "`"
+    end
+
+    local function fmt_action(a)
+      if type(a) == "function" then return fn_summary(a) end
+      if type(a) == "table" and a.__hl_kind then return fmt_dsp(a) end
+      if type(a) == "string" then return "`"..a.."`" end
+      return tostring(a)
+    end
+
+    local function fmt_opts(o)
+      if not o or next(o) == nil then return "" end
+      local ks = {}; for k in pairs(o) do ks[#ks+1] = k end
+      table.sort(ks, function(a,b) return tostring(a) < tostring(b) end)
+      local ps = {}
+      for _, k in ipairs(ks) do
+        local v = o[k]; if type(v) == "string" then v = "`"..v.."`" end
+        ps[#ps+1] = tostring(k).."="..tostring(v)
+      end
+      return table.concat(ps, ", ")
+    end
+
+    local function dsp_call(name)
+      return function(a)
+        if type(a) == "table" then return { __hl_kind = name, __hl_args = { opts = a } } end
+        if a ~= nil            then return { __hl_kind = name, __hl_args = { arg  = a } } end
+        return { __hl_kind = name, __hl_args = {} }
+      end
+    end
+
+    local function dsp_ns(ns)
+      return setmetatable({}, { __index = function(_, k) return dsp_call(ns.."."..k) end })
+    end
+
+    local fake_sub = { remove = function() end }
+
+    _G.hl = {
+      bind = function(key, action, opts)
+        bindings[#bindings+1] = { key = key, action = action, opts = opts or {} }
+      end,
+      dispatch = function() end,
+      exec_cmd = function() end,
+      config   = function() end,
+      on = function() return fake_sub end,
+      get_windows          = function() return {} end,
+      get_active_workspace = function() return { has_fullscreen = false } end,
+      dsp = {
+        focus     = dsp_call("focus"),
+        layout    = dsp_call("layout"),
+        exec_cmd  = dsp_call("exec_cmd"),
+        window    = dsp_ns("window"),
+        workspace = dsp_ns("workspace"),
+        group     = dsp_ns("group"),
+      },
+    }
+    setmetatable(_G.hl, { __index = function() return function() return nil end end })
+    _G.mod = "SUPER"
+
+    for _, path in ipairs(arg) do dofile(path) end
+
+    io.write("| Key | Action | Options |\n")
+    io.write("|-----|--------|---------|\n")
+    for _, b in ipairs(bindings) do
+      io.write(string.format("| `%s` | %s | %s |\n",
+        tostring(b.key), fmt_action(b.action), fmt_opts(b.opts)))
+    end
+    LUA_EOF
+
+    lua parser.lua ${lib.escapeShellArgs (map toString keybindsInputs)} > $out
+  '';
+
 in {
 
   environment.etc = {
@@ -189,7 +336,8 @@ in {
       }
 
       get_channels() {
-        nix eval --json /home/pungkula/dotfiles#nixosConfigurations.desktop.config.house.tv | jq '([.[] | select(type == "object" and has("channels")) | .channels | length] | add) ([.[] | select(type == "object" and has("channels"))] | length)'
+        nix eval --json /home/pungkula/dotfiles#nixosConfigurations.desktop.config.house.tv |
+jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | length) | add) / length)'
       }
 
       tvs_count=$(get_tvs)
@@ -433,6 +581,12 @@ For specific command help:
 EOF
             ;;
 
+          KEYBINDS)
+            {
+              echo
+              cat "${keybindsMarkdown}"
+            } > "$temp_file"
+            ;;
 
           TREE)
             local flake_path="${config.this.user.me.dotfilesDir}"
@@ -583,7 +737,7 @@ EOF
 
       dt_info "Updating sections..."
 
-      for section in YO_DOCS USER HOST THEME DEVICES_SCENES SMARTHOME TREE FLAKE CONTACT; do
+      for section in YO_DOCS KEYBINDS USER HOST THEME DEVICES_SCENES SMARTHOME TREE FLAKE CONTACT; do
         dt_debug "Updating section: $section..."
         content_file=$(generate_section "$section")
         if [ -f "$content_file" ]; then

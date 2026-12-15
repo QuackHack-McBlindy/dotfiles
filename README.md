@@ -45,12 +45,28 @@ _This is a <abbr title="Magically automated with duck-powered quackery">automagi
 
 
 __Here lives all home machines/phone config files,__<br>
-__from Hyprland rice & a wicked wild automated house, fully reproducible,__<br>
-__crafted as a tiny Nix flake__<br>
+__from Hyprland rice and a wicked wild automated house,__<br>
+__fully reproducible, crafted as a tiny Nix flake.__<br>
 __Glued together by a Nix-flavoured command line utility,__<br>
 __easily expanded and used to deploy, doc, and duck around__<br>
 
+<br>
 
+## Table of Contents
+
+- [What Makes This Configuration Unique?](#unique)
+- [Desktop](#desktop)
+- [Flake](#flake)
+- [Quick Start](#installation)
+- [yo CLI](#yo)
+- [Contact](#contact)
+- [Sponsor](#sponsor)
+
+
+
+<br>
+
+<a id="toc-unique"></a>
 ## **What Makes This Configuration Unique?**
 
 **I manage my own homes.**<br>
@@ -66,15 +82,17 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 | 💬 Grammar & Regex | Compiled at build-time from `./bin` **<---** |
 | ❌ Home Assistant | Python & YAML? Quack no! - home automations written using that compiled grammar (Nix) |
 
+<br>
 
-**This flake holds**
+**This flake holds**<br>
+
 
 <!-- BADGES_START -->
 | **Category** | **Contents** |
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-401-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
-| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels--0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-404-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
 | 🎉 **???** | [![Pokémon](https://img.shields.io/badge/🔴_Pokémon-5204-e63946?style=plastic)](https://github.com/QuackHack-McBlindy/pokenix) [![Ducks](https://img.shields.io/badge/🦆_Ducks-4594-eab308?style=plastic)](bin/) | [![Posts](https://img.shields.io/badge/📝_Posts-9-7c3aed?style=flat-square)](modules/posts) |
@@ -88,7 +106,7 @@ _"What makes this configuration common?_" <br>
 
 **honorable mentions in my flake inputs:**
 
-| | | |
+| | Input | Description |
 |---|---|---|
 | 🔒 | [sops-nix](https://github.com/Mic92/sops-nix) | awesome secret keepin' |
 | 🗣️ | [yo](https://github.com/QuackHack-McBlindy/yo) | holds my scripts and grammar, runs the voice pipeline |
@@ -97,20 +115,139 @@ _"What makes this configuration common?_" <br>
 
 <br>
 
+<a id="toc-desktop"></a>
 ## **Desktop**
 
 I don't use a desktop environment *per se*, but I do sometimes use a monitor. <br>
-Each window has it's own magnification level configured. *(blind)* <br>
+Each window has it's own magnification level configured, that's applied as the window is focused. *(🦯🦆)* <br>
 
+<div align="center">
+  <img src="home/.config/Screenshots/locked.png" alt="Hyprlock" width="%50">
+</div><br>
+
+<div align="center">
+  <img src="home/.config/Screenshots/desktop.png" alt="Hyprland" width="%50">
+</div><br>
+
+
+
+My Hyprland Lua configuration files can be found at [home/hyprland](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/home/hyprland).<br>
+
+The Nix part of the Hyprland configuration is at [modules/programs/hyprland.nix](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/modules/programs/hyprland.nix).<br>
 
 <br>
 
-### **Stack**
 
-| Layer | Usage |
+### **Keybindings**
+
+For obvious reasons I prefer keyboard over mouse usage.<br><br>
+
+<details><summary><strong>
+View all keybindings
+</strong></summary>
+
+<br>
+
+<!-- KEYBINDS_START -->
+
+| Key | Action | Options |
+|-----|--------|---------|
+| `SUPER + mouse:272` | `zoom(1) hl.dispatch(hl.dsp.window.drag())` | mouse=true |
+| `SUPER + mouse:273` | `window.resize()` | mouse=true |
+| `SUPER + ALT + mouse:272` | `window.resize()` | mouse=true |
+| `SUPER + mouse:274` | `window.fullscreen()` | click=true |
+| `SUPER + SHIFT + E` | `exec_cmd("pkill Hyprland")` |  |
+| `SUPER + Q` | `window.close()` |  |
+| `CTRL + Q` | `window.close()` |  |
+| `SUPER + F` | `window.fullscreen()` |  |
+| `SUPER + G` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))` |  |
+| `SUPER + section` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))` |  |
+| `SUPER + W` | `zoom(3) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- firefox-esr"))` |  |
+| `SUPER + E` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- gnome-text-editor"))` |  |
+| `SUPER + SHIFT + N` | `group.next()` |  |
+| `SUPER + SHIFT + P` | `group.prev()` |  |
+| `SUPER + R` | `layout("togglesplit")` |  |
+| `SUPER + T` | `window.float({ action = "toggle" })` |  |
+| `SUPER + P` | `window.pseudo()` |  |
+| `CTRL + W` | `openOrMaximize("firefox", "firefox-esr") zoom(4)` |  |
+| `CTRL + G` | `openOrFocus("com.mitchellh.ghostty", "ghostty") zoom(1)` |  |
+| `section` | `openOrFocus("com.mitchellh.ghostty", "ghostty") zoom(1)` |  |
+| `CTRL + E` | `openOrFocus("org.gnome.TextEditor", "gnome-text-editor") zoom(4)` |  |
+| `CTRL + SHIFT + Z` | `openOrFocus("zigduck-qt", "zigduck-qt") zoom(1)` |  |
+| `CTRL + SHIFT + D` | `openOrFocus("thunar", "thunar $HOME/dotfiles") zoom(3)` |  |
+| `CTRL + H` | `openOrFocus("thunar", "thunar $HOME") zoom(3)` |  |
+| `SUPER + M` | `openOrFocus("element-desktop", "element") zoom(2)` |  |
+| `SUPER + D` | `openOrFocus("vesktop", "vesktop") zoom(2)` |  |
+| `KP_Add` | `exec_cmd("hypr-magnifier zoom-in")` | repeating=true |
+| `KP_Subtract` | `exec_cmd("hypr-magnifier zoom-out")` | repeating=true |
+| `SUPER + KP_Add` | `zoom(4)` | repeating=true |
+| `SUPER + KP_Subtract` | `zoom(1)` | repeating=true |
+| `SUPER + Escape` | `exec_cmd("pkill wlogout || uwsm app -- wlogout -p layer-shell")` |  |
+| `SUPER + L` | `exec_cmd("hypr-magnifier set-zoom 1; hyprlock")` |  |
+| `SUPER + I` | `exec_cmd("hypr-magnifier set-zoom 1; hyprlock")` |  |
+| `SUPER + O` | `exec_cmd("pgrep wl-ocr || uwsm app -- wl-ocr")` |  |
+| `XF86Favorites` | `exec_cmd("pgrep wl-ocr || uwsm app -- wl-ocr")` |  |
+| `XF86Calculator` | `exec_cmd("pkill gnome-calculator || uwsm app -- gnome-calculator")` |  |
+| `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome pgrep -f gnome-control-center || uwsm app -- nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
+| `SUPER + left` | `focus({ direction = "l" })` |  |
+| `SUPER + right` | `focus({ direction = "r" })` |  |
+| `SUPER + up` | `focus({ direction = "u" })` |  |
+| `SUPER + down` | `focus({ direction = "d" })` |  |
+| `Print` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` | locked=true |
+| `SUPER + SHIFT + R` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` |  |
+| `ALT + Print` | `exec_cmd("pgrep gpu-screen-recorder-gtk || uwsm app -- gpu-screen-recorder-gtk")` |  |
+| `SUPER + Tab` | `exec_cmd("hyprctl dispatch cyclenext")` | repeating=true |
+| `ALT + Tab` | `exec_cmd("hyprctl dispatch cyclenext")` | repeating=true |
+| `CTRL + SHIFT + Tab` | `exec_cmd("hyprctl dispatch cycleprev")` | repeating=true |
+| `SUPER + bracketleft` | `focus({ workspace = "m-1" })` |  |
+| `SUPER + bracketright` | `focus({ workspace = "m+1" })` |  |
+| `SUPER + SHIFT + bracketleft` | `focus({ monitor = "l" })` |  |
+| `SUPER + SHIFT + bracketright` | `focus({ monitor = "r" })` |  |
+| `SUPER + SHIFT + ALT + bracketleft` | `workspace.move({ monitor = "l" })` |  |
+| `SUPER + SHIFT + ALT + bracketright` | `workspace.move({ monitor = "r" })` |  |
+| `SUPER + 1` | `focus({ workspace = 1 })` |  |
+| `SUPER + SHIFT + 1` | `window.move({ workspace = 1 })` |  |
+| `SUPER + 2` | `focus({ workspace = 2 })` |  |
+| `SUPER + SHIFT + 2` | `window.move({ workspace = 2 })` |  |
+| `SUPER + 3` | `focus({ workspace = 3 })` |  |
+| `SUPER + SHIFT + 3` | `window.move({ workspace = 3 })` |  |
+| `SUPER + 4` | `focus({ workspace = 4 })` |  |
+| `SUPER + SHIFT + 4` | `window.move({ workspace = 4 })` |  |
+| `SUPER + 5` | `focus({ workspace = 5 })` |  |
+| `SUPER + SHIFT + 5` | `window.move({ workspace = 5 })` |  |
+| `SUPER + 6` | `focus({ workspace = 6 })` |  |
+| `SUPER + SHIFT + 6` | `window.move({ workspace = 6 })` |  |
+| `SUPER + 7` | `focus({ workspace = 7 })` |  |
+| `SUPER + SHIFT + 7` | `window.move({ workspace = 7 })` |  |
+| `SUPER + 8` | `focus({ workspace = 8 })` |  |
+| `SUPER + SHIFT + 8` | `window.move({ workspace = 8 })` |  |
+| `SUPER + 9` | `focus({ workspace = 9 })` |  |
+| `SUPER + SHIFT + 9` | `window.move({ workspace = 9 })` |  |
+| `SUPER + 0` | `focus({ workspace = 10 })` |  |
+| `SUPER + SHIFT + 0` | `window.move({ workspace = 10 })` |  |
+| `SUPER + Space` | `local ws = hl.get_active_workspace() if not ws.has_fullscreen then hl.dispatch(hl.dsp.exec_cmd("hyprlauncher")) end` | release=true |
+| `XF86AudioPlay` | `exec_cmd("playerctl play-pause")` | locked=true |
+| `XF86AudioPrev` | `exec_cmd("playerctl previous")` | locked=true |
+| `XF86AudioNext` | `exec_cmd("playerctl next")` | locked=true |
+| `XF86AudioMute` | `exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")` | locked=true |
+| `XF86AudioMicMute` | `exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")` | locked=true |
+| `XF86AudioRaiseVolume` | `exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%+")` | locked=true, repeating=true |
+| `XF86AudioLowerVolume` | `exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-")` | locked=true, repeating=true |
+
+<!-- KEYBINDS_END -->
+
+<br>
+
+</details>
+
+<br>
+
+### **The Stack**
+
+| Layer | Use |
 |---|---|
 | Display Protocol | Wayland |
-| Login Manager | greetd |
+| Login Manager | Greetd |
 | Compositor / WM | Hyprland |
 | Bar / Panel | Waybar |
 | Terminal Emulator | Ghostty |
@@ -118,24 +255,14 @@ Each window has it's own magnification level configured. *(blind)* <br>
 | Launcher | Hyprlauncher |
 | File Manager | Thunar |
 | Editor | Nano |
-| Networking | NetworkManager WireGuard Protocol |
+| Networking | NetworkManager & WireGuard |
 | Lock Screen | Hyprlock |
 | Wallpaper | Hyprpaper |
 
 
 <br>
 
-### **Keybindings**
-
-I like to bind my keys to things.<br>
-To view all keybindings, see [home/hyprland/keybindings.lua](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/home/hyprland/keybinds.lua).<br>
-
-
-The Nix part of my Hyprland configuration is at [modules/programs/hyprland.nix](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/modules/programs/hyprland.nix).<br>
-
-<br>
-
-
+<a id="toc-flake"></a>
 ## ❄️ **Flake**
 
 <details><summary><strong>
@@ -1697,7 +1824,9 @@ git+file:///home/pungkula/dotfiles
 
 </details>
 
+<br>
 
+<a id="toc-installation"></a>
 ## **🛟 Quick Start**
 
 **Build automated, offline USB NixOS installer**
@@ -1731,7 +1860,7 @@ $ yo deploy laptop
 <br>
 
 
-
+<a id="toc-yo"></a>
 <!-- YO_DOCS_START -->
 ## 🚀 **yo CLI 🦆**
 The yo CLI is a framework designed to execute scripts defined in the ./bin directory.
@@ -1902,8 +2031,8 @@ For specific command help:
 <br>
 
 
-
-## 💬 **Comments?**
+<a id="toc-contact"></a>
+## **Contact**
 
 **Nix Talk? Or just say tiny flake sucks?**<br>
 **That's cool!**<br>
@@ -1924,7 +2053,8 @@ For specific command help:
 > **I just can't see.** 🧑‍🦯
 <br>
 
-## **☕**
+<a id="toc-sponsor"></a>
+## **Sponsor**
 
 [![Sponsors](https://img.shields.io/github/sponsors/QuackHack-McBlindy?logo=githubsponsors&label=Sponsor&style=flat&labelColor=ff1493&logoColor=fff&color=rgba(234,74,170,0.5) "")](https://github.com/sponsors/QuackHack-McBlindy) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Sponsor?style=flat&logo=buymeacoffee&logoColor=fff&labelColor=ff1493&color=ff1493)](https://buymeacoffee.com/quackhackmcblindy)
 > 🦆🧑‍🦯 says ⮞ Hi! I'm QuackHack-McBlindy!<br>

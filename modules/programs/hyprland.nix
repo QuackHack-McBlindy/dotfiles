@@ -8,10 +8,29 @@
   pkgs,
   ...
 }: let
-in {
-  config = lib.mkIf (lib.elem "hypr" config.this.host.modules.programs) {
+  luaFiles = [
+    ./../../home/hyprland/animations.lua
+    ./../../home/hyprland/keybinds.lua
+    ./../../home/hyprland/settings.lua
+    ./../../home/hyprland/rules.lua
+    ./../../home/hyprland/gaps.lua
+    ./../../home/hyprland/hyprland.lua
+  ];
 
+  # if luaCheck don't pass - system rebuild will fail
+  luaCheck = pkgs.runCommand "lua-syntax-check" {
+    nativeBuildInputs = [ pkgs.lua ];
+  } ''
+    for f in ${lib.concatMapStringsSep " " (f: "${f}") luaFiles}; do
+      luac -p "$f"
+    done
+    mkdir -p $out/share/lua-syntax-check
+    echo "all files validated" > $out/share/lua-syntax-check/ok
+  '';
+in {
+ config = lib.mkIf (lib.elem "hypr" config.this.host.modules.programs) {
     environment.systemPackages = [
+      luaCheck
       pkgs.hyprland
       pkgs.hyprland-guiutils
       pkgs.hyprpaper         # wallpaper
@@ -31,31 +50,22 @@ in {
 
     # copy lua files into etc
     environment.etc =
-      let
-        lua = [
-          ./../../home/hyprland/animations.lua
-          ./../../home/hyprland/keybinds.lua
-          ./../../home/hyprland/settings.lua
-          ./../../home/hyprland/rules.lua
-          ./../../home/hyprland/gaps.lua
-        ];
-      in
-      builtins.listToAttrs (
-        map (e: {
-          name = "xdg/hypr/${lib.baseNameOf e}";
-          value = { source = e; };
-        }) lua
-      ) // {
+      builtins.listToAttrs (map (e: {
+        name = "xdg/hypr/${lib.baseNameOf e}";
+        value.source = e;
+      }) luaFiles) // {
 
         # point to nix generated lua files
         "xdg/hypr/hyprland.lua".text = ''
           package.path = "/etc/xdg/hypr/?.lua;/etc/xdg/hypr/?/init.lua;" .. package.path
         '' + builtins.readFile ./../../home/hyprland/hyprland.lua;
 
+        # just in case Hyprland would try to use .conf
         "xdg/hypr/hyprland.conf".text = ''
           source = /etc/xdg/hypr/hyprland.lua
         '';
 
+        # one lua file with desired Nix injected variables
         "xdg/hypr/variables.lua".text = ''
           cursorName = "${config.this.theme.cursorTheme.name}"
           cursorSize = "${toString config.this.theme.cursorTheme.size}"
@@ -91,7 +101,6 @@ in {
           screencopy_perms = {"${config.programs.hyprland.portalPackage}/libexec/.xdg-desktop-portal-hyprland-wrapped", "${lib.getExe pkgs.grim}", "${lib.getExe pkgs.wl-screenrec}"}
         '';
 
-
         # Hyprlock
         "xdg/hypr/hyprlock.conf".text = ''
           general {
@@ -104,8 +113,8 @@ in {
           background {
               monitor =
               path = ${./../../home/.background-image.png}
-              blur_passes = 1
-              blur_size = 3
+              blur_passes = 2
+              blur_size = 5
           }
 
           image {
@@ -120,7 +129,6 @@ in {
               valign = center
               shadow_passes = 3
           }
-
 
           label {
               monitor =
@@ -145,7 +153,6 @@ in {
               valign = center
           }
 
-
           input-field {
               size = 250, 50
               position = 0, -150
@@ -161,7 +168,6 @@ in {
           }
         '';
 
-
         # Hyprpaper
         "xdg/hypr/hyprpaper.conf".text = ''
           wallpaper {
@@ -172,6 +178,26 @@ in {
           splash = false
         '';
 
+        # Hypridle
+        "xdg/hypr/hypridle.conf".text = ''
+          general {
+              lock_cmd = pidof hyprlock || hyprlock
+              before_sleep_cmd = loginctl lock-session
+              after_sleep_cmd = hyprctl dispatch dpms on
+          }
+
+          listener {
+              timeout = 600
+              on-timeout = loginctl lock-session
+              on-resume = hyprctl dispatch dpms on
+          }
+
+          listener {
+              timeout = 1200
+              on-timeout = hyprctl dispatch dpms off
+              on-resume = hyprctl dispatch dpms on
+          }
+        '';
       };
 
 
@@ -184,9 +210,7 @@ in {
       HYPRCURSOR_SIZE     = toString config.this.theme.cursorTheme.size;
     };
 
-
     security.pam.services.hyprlock = {};
-
 
     programs = {
       hyprland = {
@@ -206,8 +230,9 @@ in {
     };
 
 
-    # skip login prompt go straight to hyprlock
+    # services
     services = {
+      # skip greetd login - go straight to hyprlock
       greetd =
         let
           session = {

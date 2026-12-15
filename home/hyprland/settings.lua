@@ -24,7 +24,8 @@ hl.env("GRIMBLAST_NO_CURSOR", "0")
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprctl setcursor " .. cursorName .. " " .. cursorSize)
 	hl.exec_cmd("waybar")
-	-- hl.exec_cmd("hyprsunset -t 8500")
+	hl.exec_cmd("hyprsunset -t 8500")
+	hl.exec_cmd("hypridle --config /etc/xdg/hypr/hypridle.conf")
 	hl.exec_cmd("hyprlock --config /etc/xdg/hypr/hyprlock.conf")
 end)
 
@@ -40,8 +41,8 @@ hl.config({
 		gaps_out = 20,
 		border_size = 2,
 		col = {
-			active_border   = "rgb(cba6f7)",
-			inactive_border = "rgba(585b70aa)",
+			active_border   = "rgb(2e5e3e)",
+                        inactive_border = "rgba(1e3328aa)",
 		},
 		allow_tearing = true,
 		resize_on_border = true,
@@ -52,31 +53,39 @@ hl.config({
 		rounding_power = rounding_power,
 
 		active_opacity     = 1.0,
-		inactive_opacity   = 0.68,
+		inactive_opacity   = 0.65,
 		fullscreen_opacity = 1.0,
 
-		dim_inactive = true,
-		dim_strength = 0.25,
+		-- dim_inactive = true,
+		-- dim_strength = 0.25,
 
-		blur = {
-			enabled = true,
-			brightness = 1.0,
-			contrast = 1.0,
-			noise = 0.02,
-			vibrancy = 0.2,
-			vibrancy_darkness = 0.5,
-			passes = 6,
-			size = 9,
-			popups = true,
-			popups_ignorealpha = 0.2,
-		},
+		-- blur = {
+		--	enabled = true,
+		--	brightness = 1.0,
+		--	contrast = 1.0,
+		--	noise = 0.02,
+		--	vibrancy = 0.2,
+		--	vibrancy_darkness = 0.5,
+		--	passes = 6,
+		--	size = 9,
+		--	popups = true,
+		--	popups_ignorealpha = 0.2,
+		--},
+
+                glow = {
+                        enabled = true,
+                        color = "rgba(2e5e3eaa)",
+                        range = 20,
+                        render_power = 3,
+                },
+
 		shadow = {
-			enabled = true,
-			color = "rgba(00000055)",
-			offset = { 0, 10 },
-			range = 30,
-			render_power = 2,
-			scale = 0.97,
+                        enabled = true,
+                        color = "rgba(00000055)",
+                        offset = { 0, 10 },
+                        range = 30,
+                        render_power = 2,
+                        scale = 0.97,
 		},
 	},
 

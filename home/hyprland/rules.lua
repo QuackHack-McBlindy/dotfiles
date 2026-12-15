@@ -50,10 +50,47 @@ hl.layer_rule({
 -- WINDOW RULES
 --===============================--
 
+-- MAX 4 WINDOWS PER WORKSPACE
+local MAX_TILED = 4
+
+hl.on("window.open", function(w)
+    if w.floating then return end
+
+    local ws = w.workspace
+    if not ws then return end
+
+    local function tiledCount(workspace)
+        local count = 0
+        for _, win in ipairs(hl.get_windows({ workspace = workspace })) do
+            if not win.floating then
+                count = count + 1
+            end
+        end
+        return count
+    end
+
+    if tiledCount(ws.id) <= MAX_TILED then return end
+
+    local target = ws.id + 1
+    while true do
+        local nextWs = hl.get_workspace(target)
+        if not nextWs or tiledCount(target) < MAX_TILED then
+            break
+        end
+        target = target + 1
+    end
+
+    hl.dispatch(hl.dsp.window.move({
+        window = w,
+        workspace = target
+    }))
+end)
+
+
+--─────────────────────────────────
 -- FIREFOX
 hl.window_rule({
     match = { class = "^(firefox|firefox-esr)$" },
-    opacity = "1.0 0.80",
     scroll_touchpad = 0.1,
 })
 
@@ -61,10 +98,10 @@ hl.window_rule({
 --─────────────────────────────────
 -- ZIGDUCK
 hl.window_rule({
-    match = { class = "^(com.quackhack-mcblindy.zigduck)$" },
+    match = { title = "Zigduck" },
     float = true,
     size = "400 880",
-    move = "1500, 50",
+    move = "1500 50",
 })
 
 --─────────────────────────────────
@@ -82,12 +119,25 @@ hl.window_rule({
 })
 
 --─────────────────────────────────
+-- ELEMENT
+hl.window_rule({
+    match = { class = "^(element-desktop)$" },
+    workspace = "6",
+})
+
+--─────────────────────────────────
+-- VESKTOP
+hl.window_rule({
+    match = { class = "^(vesktop)$" },
+    workspace = "7",
+})
+
+--─────────────────────────────────
 -- GNOME CALC
 hl.window_rule({
     match = { class = "^(org.gnome.Calculator)$" },
     float = true,
     size = "360 490",
-    opacity = "0.9 0.85",
 })
 
 

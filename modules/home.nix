@@ -84,6 +84,12 @@ in {
       description = "Files to create directly at flake root.";
     };
 
+    fil = mkOption {
+      type = types.attrsOf (types.either types.lines types.path);
+      default = {};
+      description = "Files to create directly under $HOME (string content or a store path to copy).";
+    };
+
     file = mkOption {
       type = types.attrsOf (types.either types.lines types.path);
       default = {};
@@ -125,6 +131,8 @@ in {
   };
 
   config = mkMerge [
+
+
 
     {
       system.activationScripts.simpleFiles = {
@@ -174,6 +182,7 @@ in {
 
     }
 
+
     {
       file."README.md" = ''
         # 🦆🧑‍🦯 **QuackHack-McBLindy'z ⮞ home directory yay** 🦆🧑‍🦯
@@ -205,6 +214,45 @@ in {
 
       '';
     }
+
+    (mkIf (config.fil != {}) {
+      systemd.services.home-fil = {
+        description = "🦆 duck say ⮞ Create fil files directly under $HOME";
+        wantedBy = [ "multi-user.target" ];
+        # $HOME is on the root fs in most setups; bump if yours is separate
+        after = [ "local-fs.target" ];
+        path = with pkgs; [ coreutils bash ];
+
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          # runs as root so we can chown into the user's uid
+        };
+
+        script = concatStringsSep "\n" (mapAttrsToList (relPath: content:
+          let
+            username = config.this.user.me.name;
+            userHome = config.users.users.${username}.home;
+            fullPath = "${userHome}/${relPath}";
+            dir      = dirOf fullPath;
+
+            isStore = builtins.isPath content || builtins.getContext content != {};
+            src     = if isStore
+                      then toString content
+                      else toString (pkgs.writeText "fil-${sanitize relPath}" content);
+            mode    = if isStore then "644" else "600";
+          in ''
+            mkdir -p "${dir}"
+            rm -f "${fullPath}"
+            cp -f "${src}" "${fullPath}"
+            chown "${username}:users" "${fullPath}"
+            chmod ${mode} "${fullPath}"
+            echo "🦆 duck say ⮞ Created fil: ${fullPath}"
+          ''
+        ) config.fil);
+      };
+    })
+
 
     (mkIf (config.this.home != null) {
       system.activationScripts.home-mirror = {

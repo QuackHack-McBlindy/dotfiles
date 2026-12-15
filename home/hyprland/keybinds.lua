@@ -9,10 +9,15 @@
 -- KEYBINDINGS
 --===============================--
 
+-- TO CHECK KEY NAMES USE: nix-shell -p wev --run 'wev'
+
+
+--===============================--
 -- HELPERS
+--===============================--
+
 local function toggle(program)
-	local prog = program:sub(1, 14)
-	return "pkill " .. prog .. " || uwsm app -- " .. program
+	return "pkill " .. program .. " || uwsm app -- " .. program
 end
 
 local function runOnce(program)
@@ -290,6 +295,26 @@ hl.bind("CTRL + H", function()
     zoom(3)
 end)
 
+--─────────────────────────────────
+-- ELEMENT [SUPER + M]
+hl.bind(
+    mod .. " + M",
+    function()
+        openOrFocus("element-desktop", "element")
+        zoom(2)
+    end
+)
+
+--─────────────────────────────────
+-- VESKTOP [SUPER + D]
+hl.bind(
+    mod .. " + D",
+    function()
+        openOrFocus("vesktop", "vesktop")
+        zoom(2)
+    end
+)
+
 
 --===============================--
 -- UTILITY
@@ -367,7 +392,11 @@ hl.bind(
 -- GNOME CONTROL CENTER [SUPER + U]
 hl.bind(
     mod .. " + U",
-    hl.dsp.exec_cmd("XDG_CURRENT_DESKTOP=gnome " .. runOnce("gnome-control-center"))
+    hl.dsp.exec_cmd(
+        "XDG_CURRENT_DESKTOP=gnome " ..
+        "pgrep -f gnome-control-center || " ..
+        "uwsm app -- nix-shell -p gnome-control-center --run 'gnome-control-center'"
+    )
 )
 
 --─────────────────────────────────
@@ -402,7 +431,8 @@ local record = runOnce("gpu-screen-recorder-gtk")
 -- SCREENSHOT [PRINT]
 hl.bind(
     "Print",
-    hl.dsp.exec_cmd(screenshot)
+    hl.dsp.exec_cmd(screenshot),
+    { locked = true }
 )
 
 -- SCREENSHOT [SUPER + SHIFT + R]
@@ -457,6 +487,7 @@ hl.bind(
     mod .. " + bracketright",
     hl.dsp.focus({ workspace = "m+1" })
 )
+
 
 --===============================--
 -- CYCLE MONITORS
