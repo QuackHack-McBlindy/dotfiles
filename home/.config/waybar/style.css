@@ -4,7 +4,20 @@
   border: none;
   border-radius: 0;
 }
-window#waybar { background-color: #1e1e2e; color: #cdd6f4; }
+
+window#waybar {
+  background-color: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #1f4d2e;
+
+  box-shadow:
+    0 0 3px 1px rgba(53, 216, 117, 1.0),
+    0 0 8px 3px rgba(53, 216, 117, 0.95),
+    0 0 16px 5px rgba(40, 180, 90, 0.75),
+    0 0 28px 8px rgba(31, 140, 70, 0.55),
+    inset 0 0 8px rgba(53, 216, 117, 0.25);
+}
+
 #workspaces button { padding: 0 8px; color: #cdd6f4; }
 #workspaces button.active { background-color: #89b4fa; color: #1e1e2e; }
 #clock, #battery, #network, #cpu, #memory, #pulseaudio, #tray, #custom-vpn { padding: 0 10px; }

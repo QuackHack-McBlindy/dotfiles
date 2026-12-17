@@ -55,6 +55,7 @@
             [
                 pkgs.networkmanager
                 pkgs.npth
+                pkgs.mpv
                 pkgs.nix-output-monitor
                 pkgs.procps
                 pkgs.kagi

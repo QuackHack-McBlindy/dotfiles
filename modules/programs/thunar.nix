@@ -24,8 +24,9 @@
             <property name="last-icon-view-zoom-level" type="string" value="THUNAR_ZOOM_LEVEL_75_PERCENT"/>
             <property name="last-separator-position" type="int" value="182"/>
             <property name="misc-single-click" type="bool" value="false"/>
+            <property name="misc-file-highlight" type="bool" value="false"/>
             <property name="last-details-view-zoom-level" type="string" value="THUNAR_ZOOM_LEVEL_38_PERCENT"/>
-            <property name="last-details-view-column-widths" type="string" value="50,50,136,50,50,116,50,50,229,50,50,80,50,789"/>
+            <property name="last-details-view-column-widths" type="string" value="50,50,136,50,50,116,50,50,229,50,50,72,50,785"/>
             <property name="last-window-maximized" type="bool" value="true"/>
             <property name="last-window-width" type="int" value="717"/>
             <property name="last-window-height" type="int" value="526"/>
@@ -34,6 +35,7 @@
             <property name="last-menubar-visible" type="bool" value="false"/>
             <property name="last-sort-column" type="string" value="THUNAR_COLUMN_NAME"/>
             <property name="last-sort-order" type="string" value="GTK_SORT_ASCENDING"/>
+            <property name="misc-highlighting-enabled" type="bool" value="false"/>
           </channel>
         '';
 

@@ -25,7 +25,7 @@
             fonts         = {
                 system    = "Fira Sans";
                 monospace = "Fira Code";
-                packages  = [ pkgs.fira-code ];
+                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code ];
             };
         };
 

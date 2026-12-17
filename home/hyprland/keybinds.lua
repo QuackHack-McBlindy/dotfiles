@@ -488,6 +488,18 @@ hl.bind(
     hl.dsp.focus({ workspace = "m+1" })
 )
 
+--─────────────────────────────────
+-- MOUSE WHEEL CYCLE
+hl.bind(
+    mod .. " + mouse_up",
+    hl.dsp.focus({ workspace = "m-1" })
+)
+
+hl.bind(
+    mod .. " + mouse_down",
+    hl.dsp.focus({ workspace = "m+1" })
+)
+
 
 --===============================--
 -- CYCLE MONITORS

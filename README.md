@@ -80,7 +80,7 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 | ❌ Desktop Environment | Reduced distractions equals increased productivity |
 | ❌ Home Manager | No ducking way - I just auto-symlink `home` **--->** `/home` |
 | 💬 Grammar & Regex | Compiled at build-time from `./bin` **<---** |
-| ❌ Home Assistant | Python & YAML? Quack no! - home automations written using that compiled grammar (Nix) |
+| ❌ Home Assistant | Python & YAML?! Yuck, Quack no! - I like Nix & Rust (Zigduck) |
 
 <br>
 
@@ -91,7 +91,7 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 | **Category** | **Contents** |
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-404-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-405-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -123,7 +123,7 @@ Each window has it's own magnification level configured, that's applied as the w
 
 <div align="center">
   <img src="home/.config/Screenshots/locked.png" alt="Hyprlock" width="%50">
-</div><br>
+</div><br><br>
 
 <div align="center">
   <img src="home/.config/Screenshots/desktop.png" alt="Hyprland" width="%50">
@@ -201,6 +201,8 @@ View all keybindings
 | `CTRL + SHIFT + Tab` | `exec_cmd("hyprctl dispatch cycleprev")` | repeating=true |
 | `SUPER + bracketleft` | `focus({ workspace = "m-1" })` |  |
 | `SUPER + bracketright` | `focus({ workspace = "m+1" })` |  |
+| `SUPER + mouse_up` | `focus({ workspace = "m-1" })` |  |
+| `SUPER + mouse_down` | `focus({ workspace = "m+1" })` |  |
 | `SUPER + SHIFT + bracketleft` | `focus({ monitor = "l" })` |  |
 | `SUPER + SHIFT + bracketright` | `focus({ monitor = "r" })` |  |
 | `SUPER + SHIFT + ALT + bracketleft` | `workspace.move({ monitor = "l" })` |  |
@@ -253,6 +255,7 @@ View all keybindings
 | Terminal Emulator | Ghostty |
 | Shell | Bash |
 | Launcher | Hyprlauncher |
+| Notifications | Mako |
 | File Manager | Thunar |
 | Editor | Nano |
 | Networking | NetworkManager & WireGuard |
@@ -263,7 +266,7 @@ View all keybindings
 <br>
 
 <a id="toc-flake"></a>
-## ❄️ **Flake**
+## **Flake**
 
 <details><summary><strong>
 Define yourself at `config.this.user.me`.
@@ -389,7 +392,7 @@ Define any optional theme configuration at `config.this.theme`.
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/1kavszab79773pm7rq2s1xigraqil8iw-fira-code-6.2" ];
+    packages = [ "/nix/store/abhjww07jgb2anvswdig23vgsjggslxz-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/1kavszab79773pm7rq2s1xigraqil8iw-fira-code-6.2" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -402,7 +405,7 @@ Define any optional theme configuration at `config.this.theme`.
     package = "/nix/store/l49vlyfa47c0dvbwc5g0b208k56p6kik-papirus-icon-theme-20260801"
   };
   name = "gtk.css";
-  styles = "/nix/store/r2gc0s8siyk86cmjaw1p5isafi5mvpxi-gtk.css";
+  styles = "/nix/store/8z37dvqhbfcp408h3ca8k44rga1c0vrk-gtk.css";
   wallpaper = "/nix/store/wx278z55xzk9wx5c0rr31ijmz1mxcikc-.background-image.png"
 }
 ```
@@ -1826,18 +1829,18 @@ git+file:///home/pungkula/dotfiles
 
 <br>
 
-<a id="toc-installation"></a>
-## **🛟 Quick Start**
 
-**Build automated, offline USB NixOS installer**
+## **Quick Start**
+
+**Build automated, offline USB installer**
 
 ```bash
-$ sudo bash usb-installer.sh \
+nix run github:QuackHack-McBlindy/nixos-anytime -- \
   --user "pungkula" \
-  --host "laptop" \
-  --ssid "IfYouDontHaveEthernet" \
-  --wifipass "CanBeOmitted" \
-  --publickey "ssh-ed25519 AAAAC3FoRSsHCoNnEcTiOn..." # so you can SSH into the fresh machine
+  --host <hostname> \
+  --flake "github:QuackHack-McBlindy/dotfiles" \
+  --secret-path "/var/lib/sops-nix/age.age" \
+  --secret-file "/var/lib/sops-nix/age.age"
 ```
 
 <br>
@@ -1847,20 +1850,11 @@ $ sudo bash usb-installer.sh \
 $ sudo dd if="$(readlink -f ./result/iso/*.iso)" of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
-Plug in flash drive into laptop and boot. Let it work and wait until it powers down.
-Remove flash drive, boot it up again and deploy configuration from your main machine:
-
-```bash
-# 🦆🔓 First deploy? Get your Yubikey: PIN+Touch unlocks host specific AGE key for sops-nix
-$ yo deploy laptop
-```
-
-**Any builds after first deployment will use local cached binaries for enhanced build time.**
 
 <br>
 
 
-<a id="toc-yo"></a>
+
 <!-- YO_DOCS_START -->
 ## 🚀 **yo CLI 🦆**
 The yo CLI is a framework designed to execute scripts defined in the ./bin directory.
@@ -2031,7 +2025,7 @@ For specific command help:
 <br>
 
 
-<a id="toc-contact"></a>
+
 ## **Contact**
 
 **Nix Talk? Or just say tiny flake sucks?**<br>
@@ -2053,7 +2047,7 @@ For specific command help:
 > **I just can't see.** 🧑‍🦯
 <br>
 
-<a id="toc-sponsor"></a>
+
 ## **Sponsor**
 
 [![Sponsors](https://img.shields.io/github/sponsors/QuackHack-McBlindy?logo=githubsponsors&label=Sponsor&style=flat&labelColor=ff1493&logoColor=fff&color=rgba(234,74,170,0.5) "")](https://github.com/sponsors/QuackHack-McBlindy) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Sponsor?style=flat&logo=buymeacoffee&logoColor=fff&labelColor=ff1493&color=ff1493)](https://buymeacoffee.com/quackhackmcblindy)

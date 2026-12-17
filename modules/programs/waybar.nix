@@ -34,16 +34,23 @@ in {
       };
 
       "custom/vpn" = {
-        exec = ''sh -c 'cat "''${XDG_STATE_HOME:-$HOME/.local/state}/wireguard/state.json" 2>/dev/null || echo "{\"text\":\"\",\"alt\":\"down\",\"tooltip\":\"VPN Disconnected\"}"' '';
-        return-type  = "json";
-        format       = "{icon}";
-        format-icons = {
-          up   = "󰦝";
-          down = "󰦞";
-        };
-        on-click = ''sh -c 'if ip link show type wireguard 2>/dev/null | grep -q wireguard; then yo vpn down hide; else yo vpn up hide; fi' '';
-        tooltip  = true;
-        interval = 5;
+        exec = "${pkgs.writeShellScript "waybar-vpn-state" ''
+          ip=${pkgs.iproute2}/bin/ip
+
+          ifaces=$($ip -o link show type wireguard 2>/dev/null | awk -F': ' '{print $2}')
+
+          if [ -n "$ifaces" ]; then
+            first=$(printf '%s\n' "$ifaces" | head -n1)
+            printf '{"text":"󰦝","alt":"up","tooltip":"VPN Connected (%s)"}\n' "$first"
+          else
+            printf '%s\n' '{"text":"󰦞","alt":"down","tooltip":"VPN Disconnected"}'
+          fi
+        ''}";
+        return-type = "json";
+        format      = "{}";
+        on-click    = "yo vpn";
+        tooltip     = true;
+        interval    = 5;
       };
 
       clock = {
@@ -53,15 +60,16 @@ in {
       };
 
       network = {
-        format-wifi         = "🌐 {essid}";
-        format-ethernet     = "🌐";
-        format-disconnected = "Offline";
+        format-wifi         = "󰤨 {essid}";
+        format-ethernet     = "󰈀";
+        format-disconnected = "󰤭 Offline";
         on-click            = "nm-connection-editor";
       };
 
       pulseaudio = {
-        format         = "🔊 {volume}%";
-        format-muted   = "🔇";
+        format       = "{icon} {volume}%";
+        format-muted = "󰝟";
+        format-icons = [ "󰕿" "󰖀" "󰕾" ];
         on-scroll-up   = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
         on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
         on-click       = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
@@ -75,7 +83,20 @@ in {
         border: none;
         border-radius: 0;
       }
-      window#waybar { background-color: #1e1e2e; color: #cdd6f4; }
+
+      window#waybar {
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        border: 1px solid #1f4d2e;
+
+        box-shadow:
+          0 0 3px 1px rgba(53, 216, 117, 1.0),
+          0 0 8px 3px rgba(53, 216, 117, 0.95),
+          0 0 16px 5px rgba(40, 180, 90, 0.75),
+          0 0 28px 8px rgba(31, 140, 70, 0.55),
+          inset 0 0 8px rgba(53, 216, 117, 0.25);
+      }
+
       #workspaces button { padding: 0 8px; color: #cdd6f4; }
       #workspaces button.active { background-color: #89b4fa; color: #1e1e2e; }
       #clock, #battery, #network, #cpu, #memory, #pulseaudio, #tray, #custom-vpn { padding: 0 10px; }

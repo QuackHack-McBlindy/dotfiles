@@ -78,18 +78,6 @@ let
 in {
 
   options = {
-    flakeFile = mkOption {
-      type = types.attrsOf (types.either types.lines types.path);
-      default = {};
-      description = "Files to create directly at flake root.";
-    };
-
-    fil = mkOption {
-      type = types.attrsOf (types.either types.lines types.path);
-      default = {};
-      description = "Files to create directly under $HOME (string content or a store path to copy).";
-    };
-
     file = mkOption {
       type = types.attrsOf (types.either types.lines types.path);
       default = {};
@@ -108,21 +96,6 @@ in {
       description = "Files/directories to symlink under ${homeBase} (paths or store paths)";
     };
 
-    git.subRepo = mkOption {
-      type = types.attrsOf (types.submodule {
-        options = {
-          url = mkOption { type = types.str; };
-          rev = mkOption { type = types.str; };
-          submodules = mkOption {
-            type = types.bool;
-            default = true;
-            description = "Whether to init/update submodules recursively";
-          };
-        };
-      });
-      default = {};
-      description = "${pkgs.git}/bin/git repositories with submodules to clone into home directory";
-    };
 
     this.home = mkOption {
       type = types.path;
@@ -132,8 +105,6 @@ in {
 
   config = mkMerge [
 
-
-
     {
       system.activationScripts.simpleFiles = {
         text = concatStringsSep "\n" (mapAttrsToList (path: content:
@@ -142,7 +113,7 @@ in {
             dir      = dirOf fullPath;
             username = config.this.user.me.name;
 
-            isStore = builtins.isPath content || builtins.getContext content != {};
+            isStore = builtins.isPath content;
             src     = if isStore
                       then toString content
                       else toString (pkgs.writeText "file-${sanitize path}" content);
@@ -183,76 +154,6 @@ in {
     }
 
 
-    {
-      file."README.md" = ''
-        # 🦆🧑‍🦯 **QuackHack-McBLindy'z ⮞ home directory yay** 🦆🧑‍🦯
-
-        > [!CAUTION]
-        > **THIS IS NOT HOME-MANAGER!**
-        > **Ducks don't use home-manager.** 🦆
-
-        **Why?** I don't like it.
-
-        **🦆 duck say ⮞ quack - diz iz my directory**
-        **🦆 duck say ⮞ quack - my home my rulez**
-        **🦆 duck say ⮞ i create filez**
-
-        ```nix
-          file."ducks.md" = "🦆 duck say ⮞ like diz yay";
-        ```
-
-        **🦆 duck say ⮞ i symlink pathz**
-
-        ```nix
-          link".config/myapp" = pkgs.somePackage;
-        ```
-
-
-        ## 🦆 ⭐ 🦆 ⭐ 🦆 ⭐
-
-        [![Star History](total-stars.svg)](https://github.com/QuackHack-McBlindy/)
-
-      '';
-    }
-
-    (mkIf (config.fil != {}) {
-      systemd.services.home-fil = {
-        description = "🦆 duck say ⮞ Create fil files directly under $HOME";
-        wantedBy = [ "multi-user.target" ];
-        # $HOME is on the root fs in most setups; bump if yours is separate
-        after = [ "local-fs.target" ];
-        path = with pkgs; [ coreutils bash ];
-
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-          # runs as root so we can chown into the user's uid
-        };
-
-        script = concatStringsSep "\n" (mapAttrsToList (relPath: content:
-          let
-            username = config.this.user.me.name;
-            userHome = config.users.users.${username}.home;
-            fullPath = "${userHome}/${relPath}";
-            dir      = dirOf fullPath;
-
-            isStore = builtins.isPath content || builtins.getContext content != {};
-            src     = if isStore
-                      then toString content
-                      else toString (pkgs.writeText "fil-${sanitize relPath}" content);
-            mode    = if isStore then "644" else "600";
-          in ''
-            mkdir -p "${dir}"
-            rm -f "${fullPath}"
-            cp -f "${src}" "${fullPath}"
-            chown "${username}:users" "${fullPath}"
-            chmod ${mode} "${fullPath}"
-            echo "🦆 duck say ⮞ Created fil: ${fullPath}"
-          ''
-        ) config.fil);
-      };
-    })
-
 
     (mkIf (config.this.home != null) {
       system.activationScripts.home-mirror = {
@@ -288,40 +189,6 @@ in {
         deps = [ "users" ];
       };
 
-      environment.systemPackages = with pkgs; [ git openssh ];
-
-      system.activationScripts.submodule-mirror = {
-        deps = [ "home-mirror" ];
-        text = let
-          userName = config.this.user.me.name;
-          userHome = config.users.users.${userName}.home;
-          gitBin = "${pkgs.git}/bin";
-          sshBin = "${pkgs.openssh}/bin";
-          mkRepoScript = name: spec: ''
-            echo "🦆 Managing submodule repo: ${name} -> ${spec.url}"
-            target="${userHome}/${name}"
-
-            # 🦆 Run as user with proper PATH and SSH command
-            ${pkgs.sudo}/bin/sudo -u ${userName} ${pkgs.bash}/bin/bash -c "\
-              export PATH=${gitBin}:${sshBin}:\$PATH
-              export GIT_SSH_COMMAND=${sshBin}/ssh
-              set -e
-              target='$target'
-              if [[ ! -d \"\$target/.git\" ]]; then
-                echo 'Cloning ${spec.url} (with submodules)...'
-                ${gitBin}/git clone --recursive '${spec.url}' \"\$target\"
-              else
-                echo 'Updating ${spec.url}...'
-                (cd \"\$target\" && ${gitBin}/git fetch --all)
-              fi
-              (cd \"\$target\" && ${gitBin}/git checkout -f '${spec.rev}')
-              if [[ '${boolToString spec.submodules}' == 'true' ]]; then
-                (cd \"\$target\" && ${gitBin}/git submodule update --init --recursive --force)
-              fi
-            "
-          '';
-        in concatStringsSep "\n" (mapAttrsToList mkRepoScript config.git.subRepo);
-      };
 
       # 🦆 say ⮞ Set user variiables quack
       environment.variables = {

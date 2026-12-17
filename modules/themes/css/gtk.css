@@ -12,6 +12,10 @@
 @define-color bg_raised   #2a2a2a;  /* buttons, menus, headerbars      */
 @define-color bg_hover    #333333;  /* hovered surfaces                */
 
+@define-color select_green  #183d2b;
+@define-color select_glow   #35d875;
+@define-color select_text   #eaffef;
+
 @define-color fg          #dcdcdc;  /* primary text                    */
 @define-color fg_dim      #8a8a8a;  /* secondary / insensitive text    */
 
@@ -38,8 +42,8 @@ iconview {
 
 selection,
 *:selected {
-  background-color: @accent;
-  color: @accent_fg;
+  background-color: transparent;
+  color: @select_text;
 }
 
 *:disabled {
@@ -223,8 +227,9 @@ list row:hover {
 
 treeview.view:selected,
 list row:selected {
-  background-color: @accent;
-  color: @accent_fg;
+  background-color: @select_green;
+  color: @select_text;
+  box-shadow: inset 0 0 0 1px @select_glow;
 }
 
 treeview.view header button {
@@ -392,4 +397,106 @@ messagedialog {
 
 .thunar thunariconview {
   font-size: 36pt;
+}
+
+/* =========================================================================
+   Green selection glow
+   -------------------------------------------------------------------------
+   The glow is built from INSET box-shadows + an inset radial gradient so it
+   is painted *inside* the selection rectangle. Outer box-shadows get clipped
+   by GTK's icon-view cell painting, which is why a big outer glow only ever
+   showed up along the top edge.
+   ========================================================================= */
+
+/* ---------- Generic selected surfaces (lists, trees, sidebars) -------- */
+.view:selected,
+iconview:selected,
+treeview.view:selected,
+list row:selected,
+.sidebar row:selected,
+.sidebar.view:selected,
+placessidebar row:selected {
+  background-color: @select_green;
+  color: @select_text;
+
+  box-shadow:
+    inset 0 0 0 1px #35d875,
+    inset 0 0 0 2px #286b45,
+    0 0 4px 1px #35d875,
+    0 0 9px 2px alpha(#35d875, 0.65);
+}
+
+/* Hover over already-selected items in generic views */
+.view:selected:hover,
+treeview.view:selected:hover,
+list row:selected:hover,
+.sidebar row:selected:hover {
+  background-color: #204b34;
+  box-shadow: inset 0 0 0 1px #367d52;
+}
+
+/* ---------- Thunar icon view: kill the focus indicator --------------- */
+/*  GTK draws a cell focus rectangle using focus-line-width, NOT the CSS
+    `outline` property. Zeroing it here makes the focused state render
+    identically to the backdrop state, so the glow is visible immediately
+    on click without needing to unfocus the window.                        */
+.thunar iconview.view {
+  -GtkWidget-focus-line-width: 0;
+  -GtkWidget-focus-padding: 0;
+  outline: none;
+}
+
+/* ---------- Thunar selected file cells (all states) ------------------ */
+.thunar iconview.view:selected,
+.thunar iconview.view.cell:selected,
+.thunar iconview.view:selected:focus,
+.thunar iconview.view.cell:selected:focus,
+.thunar iconview.view:selected:backdrop,
+.thunar iconview.view.cell:selected:backdrop {
+  background-color: @select_green;
+
+  /* radial gradient fills the cell so the glow reaches all four edges */
+  background-image: radial-gradient(
+    circle at center,
+    rgba(53, 216, 117, 0.00) 42%,
+    rgba(53, 216, 117, 0.18) 66%,
+    rgba(53, 216, 117, 0.65) 100%
+  );
+  background-repeat: no-repeat;
+
+  color: @select_text;
+  outline: none;
+
+  /* inset shadows: nothing gets clipped, glow shows top/bottom/left/right */
+  box-shadow:
+    inset 0 0 0 1px #45f58a,
+    inset 0 0 0 2px #286b45,
+    inset 0 0 10px 3px #35d875,
+    inset 0 0 24px 8px rgba(53, 216, 117, 0.65) !important;
+}
+
+/* Selected file labels */
+.thunar iconview.view:selected label,
+.thunar iconview.view.cell:selected label {
+  background-color: transparent;
+  color: @select_text;
+}
+
+/* Hover on an already-selected file — push the glow harder */
+.thunar iconview.view:selected:hover,
+.thunar iconview.view.cell:selected:hover {
+  background-color: #204b34;
+  background-image: radial-gradient(
+    circle at center,
+    rgba(69, 245, 138, 0.00) 38%,
+    rgba(69, 245, 138, 0.25) 62%,
+    rgba(69, 245, 138, 0.85) 100%
+  );
+  outline: none;
+
+  box-shadow:
+    inset 0 0 0 1px #65ffa0,
+    inset 0 0 0 2px #35d875,
+    inset 0 0 14px 4px #45f58a,
+    inset 0 0 30px 10px rgba(69, 245, 138, 0.80) !important;
 }
