@@ -9,7 +9,7 @@
 -- KEYBINDINGS
 --===============================--
 
--- TO CHECK KEY NAMES USE: nix-shell -p wev --run 'wev'
+-- TO CHECK KEY NAMES USE: nix-shell -p wev --run 'wev | grep --line-buffered -oP "sym: \K\S+"'
 
 
 --===============================--
@@ -310,10 +310,21 @@ hl.bind(
 hl.bind(
     mod .. " + D",
     function()
-        openOrFocus("vesktop", "vesktop")
+        openOrMaximize("vesktop", "vesktop")
         zoom(2)
     end
 )
+
+--─────────────────────────────────
+-- KEEPASS [SUPER + KP9]
+hl.bind(
+    mod .. " + KP_Prior",
+    function()
+        openOrFocus("KeePass2", "keepass")
+        zoom(1)
+    end
+)
+
 
 
 --===============================--
@@ -399,26 +410,19 @@ hl.bind(
     )
 )
 
---─────────────────────────────────
--- MOVE FOCUS
-hl.bind(
-    mod .. " + left",
-    hl.dsp.focus({ direction = "l" })
-)
-
+--===============================--
+-- MOVE WINDOW FROM WORKSPACE
+--===============================--
+-- NEXT WORKSPACE [SUPER + RIGHT]
 hl.bind(
     mod .. " + right",
-    hl.dsp.focus({ direction = "r" })
+    hl.dsp.window.move({ workspace = "m+1" })
 )
 
+-- PREVIOUS WORKSPACE [SUPER + LEFT]
 hl.bind(
-    mod .. " + up",
-    hl.dsp.focus({ direction = "u" })
-)
-
-hl.bind(
-    mod .. " + down",
-    hl.dsp.focus({ direction = "d" })
+    mod .. " + left",
+    hl.dsp.window.move({ workspace = "m-1" })
 )
 
 --===============================--

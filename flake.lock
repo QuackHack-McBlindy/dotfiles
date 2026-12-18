@@ -663,11 +663,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -1025,8 +1025,8 @@
         "yo": "yo_2"
       },
       "locked": {
-        "lastModified": 1797260182,
-        "narHash": "sha256-eh20AlGRfp1NKhJlY+8j6+5yA+hc5xdE701cIGBRqPA=",
+        "lastModified": 1797556445,
+        "narHash": "sha256-VPuyYlHz74esgZe4uDW6T6EckHz82PwKmOT1M16P1vs=",
         "path": "/home/pungkula/zigduck",
         "type": "path"
       },

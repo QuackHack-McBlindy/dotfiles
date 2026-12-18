@@ -16,10 +16,13 @@ home/.config/Yubico
 home/sketchbook/dump
 home/.local/share/piper
 
+modules/home
+moudles/home/
+
 modules/networking/caddy.nix.save
-borg_settings.txt
+
 packages/yo-rs/models/stt
-baseurl
+
 key/
 **/keys.txt
 **/key.txt

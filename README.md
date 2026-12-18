@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/license-MIT-black?style=plastic-square&logo=opensourceinitiative&logoColor=white)
 ![NixOS](https://img.shields.io/badge/NixOS-27.05-blue?style=flat-square&logo=NixOS&logoColor=white)
 ![Nix](https://img.shields.io/badge/Nix-2.35.6-blue?style=flat-square&logo=nixos&logoColor=white)
-![Linux Kernel](https://img.shields.io/badge/Linux-6.18.67-red?style=flat-square&logo=linux&logoColor=white)
+![Linux Kernel](https://img.shields.io/badge/Linux-6.18.68-red?style=flat-square&logo=linux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-00a8cc?style=flat-square&logo=hyprland&logoColor=white)
 ![Bash](https://img.shields.io/badge/bash-5.3.20-red?style=flat-square&logo=gnubash&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-%23FFD43B?style=flat-square&logo=python&logoColor=white)
@@ -91,7 +91,7 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 | **Category** | **Contents** |
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-405-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-408-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -177,7 +177,8 @@ View all keybindings
 | `CTRL + SHIFT + D` | `openOrFocus("thunar", "thunar $HOME/dotfiles") zoom(3)` |  |
 | `CTRL + H` | `openOrFocus("thunar", "thunar $HOME") zoom(3)` |  |
 | `SUPER + M` | `openOrFocus("element-desktop", "element") zoom(2)` |  |
-| `SUPER + D` | `openOrFocus("vesktop", "vesktop") zoom(2)` |  |
+| `SUPER + D` | `openOrMaximize("vesktop", "vesktop") zoom(2)` |  |
+| `SUPER + KP_Prior` | `openOrFocus("KeePass2", "keepass") zoom(1)` |  |
 | `KP_Add` | `exec_cmd("hypr-magnifier zoom-in")` | repeating=true |
 | `KP_Subtract` | `exec_cmd("hypr-magnifier zoom-out")` | repeating=true |
 | `SUPER + KP_Add` | `zoom(4)` | repeating=true |
@@ -189,10 +190,8 @@ View all keybindings
 | `XF86Favorites` | `exec_cmd("pgrep wl-ocr || uwsm app -- wl-ocr")` |  |
 | `XF86Calculator` | `exec_cmd("pkill gnome-calculator || uwsm app -- gnome-calculator")` |  |
 | `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome pgrep -f gnome-control-center || uwsm app -- nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
-| `SUPER + left` | `focus({ direction = "l" })` |  |
-| `SUPER + right` | `focus({ direction = "r" })` |  |
-| `SUPER + up` | `focus({ direction = "u" })` |  |
-| `SUPER + down` | `focus({ direction = "d" })` |  |
+| `SUPER + right` | `window.move({ workspace = "m+1" })` |  |
+| `SUPER + left` | `window.move({ workspace = "m-1" })` |  |
 | `Print` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` | locked=true |
 | `SUPER + SHIFT + R` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` |  |
 | `ALT + Print` | `exec_cmd("pgrep gpu-screen-recorder-gtk || uwsm app -- gpu-screen-recorder-gtk")` |  |
@@ -386,13 +385,13 @@ Define any optional theme configuration at `config.this.theme`.
 {
   cursorTheme =   {
     name = "Bibata-Modern-Classic-Hyprcursor";
-    package = "/nix/store/1f7mszv55r14nmaajkzmkrdm132q68d6-bibata-cursors-2.0.7";
+    package = "/nix/store/mjas3jgnmni8pngv956qwwfmz8i9v6ri-bibata-cursors-2.0.7";
     size = 16
   };
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/abhjww07jgb2anvswdig23vgsjggslxz-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/1kavszab79773pm7rq2s1xigraqil8iw-fira-code-6.2" ];
+    packages = [ "/nix/store/xv97j8x9a444cjpm3f5rciwjypglq9ji-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/a7v2yf8iiz24gladbplqa7aqwxj8wfc6-fira-code-6.2" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -402,7 +401,7 @@ Define any optional theme configuration at `config.this.theme`.
   };
   iconTheme =   {
     name = "Papirus-Dark";
-    package = "/nix/store/l49vlyfa47c0dvbwc5g0b208k56p6kik-papirus-icon-theme-20260801"
+    package = "/nix/store/hg967pv7icjpk7q59dlp8fi0wh4c23qd-papirus-icon-theme-20260801"
   };
   name = "gtk.css";
   styles = "/nix/store/8z37dvqhbfcp408h3ca8k44rga1c0vrk-gtk.css";

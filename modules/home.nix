@@ -1,4 +1,6 @@
-{
+# dotfiles/modules/home.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+#  » ★ QuackHack-McBLindy.com ★ «
+{ # 🦆 ⮞ /home/ management
   config,
   lib,
   pkgs,
@@ -73,10 +75,7 @@ let
       echo "🦆 duck say ⮞ Linked: $rel_path"
     done
   '';
-
-
 in {
-
   options = {
     file = mkOption {
       type = types.attrsOf (types.either types.lines types.path);
@@ -96,7 +95,6 @@ in {
       description = "Files/directories to symlink under ${homeBase} (paths or store paths)";
     };
 
-
     this.home = mkOption {
       type = types.path;
       description = "Directory to mirror to home directory";
@@ -104,7 +102,6 @@ in {
   };
 
   config = mkMerge [
-
     {
       system.activationScripts.simpleFiles = {
         text = concatStringsSep "\n" (mapAttrsToList (path: content:
@@ -152,8 +149,6 @@ in {
       };
 
     }
-
-
 
     (mkIf (config.this.home != null) {
       system.activationScripts.home-mirror = {

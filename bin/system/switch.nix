@@ -38,63 +38,127 @@ in {
 
 
           fetch_nix_error_log() {
-            local error_location
+            local error_location drv_path build_text
+
+            build_text=$(
+              ${pkgs.python3}/bin/python3 -c '
+          import sys, json
+          for line in sys.stdin:
+              s = line.strip()
+              if not s:
+                  continue
+              if s.startswith("@nix "):
+                  s = s[5:]
+              try:
+                  obj = json.loads(s)
+              except (json.JSONDecodeError, ValueError):
+                  print(line, end="")
+                  continue
+              if isinstance(obj, dict):
+                  if "msg" in obj:
+                      print(obj["msg"], end="")
+                  elif "text" in obj:
+                      print(obj["text"], end="")
+              else:
+                  print(line, end="")
+          ' <<< "$BUILD_OUTPUT"
+            )
+
 
             error_location=$(
-              grep -oE 'at «path:[^»]+»/[^:]+:[0-9]+:[0-9]+:' \
-                <<< "$BUILD_OUTPUT" \
-                | head -n1 \
-                | sed -E 's/^at «path:[^»]+»//; s/:$//'
+              grep -oE 'at «path:[^»]+»/[^:]+:[0-9]+:[0-9]+' <<< "$build_text" \
+                | head -n1 | sed -E 's/^at «path:[^»]+»//'
             )
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE '\-\->[[:space:]]+[^[:space:]]+:[0-9]+:[0-9]+' <<< "$build_text" \
+                  | head -n1 | sed -E 's/^-->[[:space:]]+//'
+              )
+            fi
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE "[^[:space:]\"']+\.lua:[0-9]+(:[0-9]+)?" <<< "$build_text" \
+                  | head -n1
+              )
+            fi
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE 'File "[^"]+", line [0-9]+' <<< "$build_text" \
+                  | head -n1 | sed -E 's/File "([^"]+)", line ([0-9]+)/\1:\2/'
+              )
+            fi
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE "[^[:space:]\"']+\.[A-Za-z0-9]+: line [0-9]+" <<< "$build_text" \
+                  | head -n1 | sed -E 's/: line /:/'
+              )
+            fi
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE "/[^[:space:]\"']+\.[A-Za-z0-9]+:[0-9]+(:[0-9]+)?" <<< "$build_text" \
+                  | head -n1
+              )
+            fi
+
+
+            if [[ -z "$error_location" ]]; then
+              local exts='nix|lua|py|rs|sh|bash|zsh|fish|json|yaml|yml|toml|md|c|cc|cpp|h|hpp|go|js|ts|jsx|tsx|html|css|scss|sass|xml|ini|cfg|conf|vim|el|rb|pl|php|java|kt|swift|sql|diff|patch|service|desktop'
+              error_location=$(
+                grep -oE "[^[:space:]\"']+\.($exts):[0-9]+(:[0-9]+)?" <<< "$build_text" \
+                  | head -n1
+              )
+            fi
+
+            if [[ -z "$error_location" ]]; then
+              error_location=$(
+                grep -oE "/[^[:space:]\"']+:[0-9]+" <<< "$build_text" | head -n1
+              )
+            fi
+
+
+            drv_path=$(
+              grep -oE "Cannot build '/nix/store/[^']+\.drv'" <<< "$build_text" \
+                | head -n1 | sed -E "s/^Cannot build '//; s/'$//"
+            )
+
+            if [[ -z "$drv_path" ]]; then
+              drv_path=$(
+                grep -oE "builder for '/nix/store/[^']+\.drv'" <<< "$build_text" \
+                  | head -n1 | sed -E "s/^builder for '//; s/'$//"
+              )
+            fi
+
+            if [[ -z "$drv_path" ]]; then
+              drv_path=$(
+                grep -oE '/nix/store/[a-z0-9]{32}-[A-Za-z0-9._+-]+\.drv' <<< "$build_text" \
+                  | head -n1
+              )
+            fi
 
             if [[ -n "$error_location" ]]; then
               echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
               say_duck "🦆 ERROR LOCATION ❌🦆❌"
               echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-
-              echo "📍 $error_location"
+              echo "$error_location"
               echo
             else
               echo "🦆 Could not locate error source."
             fi
 
-            local drv_path
-
-            drv_path=$(grep -oE "Cannot build '/nix/store/[^']+\.drv'" \
-              <<< "$BUILD_OUTPUT" \
-              | head -n1 \
-              | sed "s/^Cannot build '//; s/'$//")
-
             if [[ -n "$drv_path" ]]; then
               echo "🦆 Failed derivation: $drv_path"
               echo
-              nix log "$drv_path" 2>&1 | tail -n 100
-            fi
-          }
-
-
-
-          fetch_nix_error_log2() {
-            local drv_path
-
-            drv_path=$(grep -oE "Cannot build '/nix/store/[^']+\.drv'" \
-              <<< "$BUILD_OUTPUT" \
-              | head -n1 \
-              | sed "s/^Cannot build '//; s/'$//")
-
-            if [[ -n "$drv_path" ]]; then
-              echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-              say_duck "BUILD ERROR LOG ❌🦆❌🦆❌🦆❌"
-              echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-
-              echo "🦆 Failed derivation: $drv_path"
-              echo
-
               nix log "$drv_path" 2>&1 | tail -n 100
             else
               echo "🦆 Could not locate failed derivation."
             fi
           }
+
 
           FAIL_COUNT_FILE="/tmp/nixos_rebuild_fail_count"
 

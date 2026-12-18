@@ -16,6 +16,9 @@
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
                 pkgs.hypr_magnifier
+                pkgs.neovim
+                pkgs.vim
+                pkgs.emacs-gtk
                 pkgs.fastfetch
                 pkgs.intel-vaapi-driver
                 pkgs.libva-utils
@@ -54,6 +57,7 @@
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [
                 pkgs.networkmanager
+
                 pkgs.npth
                 pkgs.mpv
                 pkgs.nix-output-monitor
