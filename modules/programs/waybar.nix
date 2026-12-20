@@ -80,6 +80,10 @@
 
     environment.systemPackages = [
       pkgs.waybar
+      pkgs.waybar
+      pkgs.wofi
+      pkgs.fd
+      pkgs.xdg-utils
     ];
 
     file.".config/waybar/config" = builtins.toJSON {
@@ -88,9 +92,25 @@
       height   = 32;
       spacing  = 8;
 
-      modules-left   = [ "hyprland/workspaces" ];
-      modules-center = [ "custom/mako-history" ];
-      modules-right  = [ "custom/weather" "custom/duckpuck" "custom/zigduck" "custom/vpn" "network" "custom/mic" "pulseaudio" "clock" ];
+      modules-left   = [
+        "hyprland/workspaces"
+        "custom/launcher"
+        "custom/search"
+      ];
+      modules-center = [
+        "custom/mako-history"
+      ];
+      modules-right  = [
+        "custom/weather"
+        "custom/duckpuck"
+        "custom/zigduck"
+        "custom/vpn"
+        "network"
+        "custom/mic"
+        "pulseaudio"
+        "clock"
+      ];
+
 
       # 🦆 says ⮞ WORKSPACES
       "hyprland/workspaces" = {
@@ -98,6 +118,39 @@
         all-outputs    = true;
         format         = "{name}";
         on-click       = "activate";
+      };
+
+
+      # 🦆 says ⮞ LAUNCHER
+      "custom/launcher" = {
+        exec        = "echo '󰀻'";
+        format      = "{}";
+        on-click    = "${pkgs.wofi}/bin/wofi --show drun";
+        tooltip     = true;
+      };
+
+
+      # 🦆 says ⮞ SEARCH $HOME (looks like a field, opens wofi dmenu on click)
+      "custom/search" = {
+        exec        = "echo '󰍉 Search HOME...'";
+        format      = "{}";
+        on-click    = "${pkgs.writeShellScript "waybar-search" ''
+          result=$(${pkgs.fd}/bin/fd \
+            --type f \
+            --hidden \
+            --exclude .git \
+            --exclude node_modules \
+            --exclude .cache \
+            --absolute-path \
+            --max-depth 6 \
+            . "$HOME" 2>/dev/null | \
+            ${pkgs.wofi}/bin/wofi --dmenu \
+              --prompt "Search HOME..." \
+              --width 900 \
+              --insensitive)
+          [ -n "$result" ] && ${pkgs.xdg-utils}/bin/xdg-open "$result"
+        ''}";
+        tooltip     = true;
       };
 
 
@@ -331,6 +384,29 @@
       #custom-weather:hover {
         background-color: rgba(137, 220, 235, 0.2);
       }
+
+      #custom-launcher {
+        padding: 0 10px;
+        color: #89b4fa;
+        font-size: 15px;
+      }
+      #custom-launcher:hover {
+        background-color: rgba(137, 180, 250, 0.2);
+      }
+
+      #custom-search {
+        padding: 0 12px;
+        margin: 4px 8px;
+        background-color: rgba(137, 220, 235, 0.12);
+        border: 1px solid rgba(137, 220, 235, 0.30);
+        border-radius: 4px;
+        color: #89dceb;
+        min-width: 140px;
+      }
+      #custom-search:hover {
+        background-color: rgba(137, 220, 235, 0.25);
+      }
+
     '';
 
   };}

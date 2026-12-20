@@ -73,3 +73,25 @@ window#waybar {
 #custom-weather:hover {
   background-color: rgba(137, 220, 235, 0.2);
 }
+
+#custom-launcher {
+  padding: 0 10px;
+  color: #89b4fa;
+  font-size: 15px;
+}
+#custom-launcher:hover {
+  background-color: rgba(137, 180, 250, 0.2);
+}
+
+#custom-search {
+  padding: 0 12px;
+  margin: 4px 8px;
+  background-color: rgba(137, 220, 235, 0.12);
+  border: 1px solid rgba(137, 220, 235, 0.30);
+  border-radius: 4px;
+  color: #89dceb;
+  min-width: 140px;
+}
+#custom-search:hover {
+  background-color: rgba(137, 220, 235, 0.25);
+}
