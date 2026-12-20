@@ -10,13 +10,6 @@
     nixpkgs.config.allowInsecurePredicate = pkg:
       builtins.elem (lib.getName pkg) [ "broadcom-sta" ];
 
-    boot.blacklistedKernelModules = [
-      "b43"
-      "bcma"
-      "ssb"
-      "brcmfmac"
-      "brcmsmac"
-    ];
 
 
     this = { # 🦆 duck say ⮞ this defines everythang
@@ -64,6 +57,7 @@
             ip = "192.168.1.254";
             wgip = "10.0.0.3";
 
+
             boot = {
                 kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
                 loader.systemd-boot.enable = true;
@@ -72,10 +66,8 @@
                 initrd = {
                     availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
                 };
-         #       extraModulePackages = [
-         #           config.boot.kernelPackages.broadcom_sta
-         #       ];
             };
+
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
                 system = [ "nix" "pkgs" "xdg" "gtk" ];
