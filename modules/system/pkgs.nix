@@ -15,7 +15,8 @@
             (lib.mkIf (config.networking.hostName == "desktop") [
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
-                pkgs.hypr_magnifier
+                pkgs.duckPUCK
+
                 pkgs.neovim
                 pkgs.vim
                 pkgs.emacs-gtk
@@ -47,17 +48,27 @@
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
             ])
+
+        # 🦆 says⮞ FATLAP
+            (lib.mkIf (config.networking.hostName == "laptop") [
+              pkgs.duckPUCK
+
+            ])
+
         # 🦆 says⮞ NASTY
             (lib.mkIf (config.networking.hostName == "nasty") [ pkgs.hello ])
+
         # 🦆 says⮞ laptop
             (lib.mkIf (config.networking.hostName == "laptop") [ pkgs.hello ])
-        # 🦆 says⮞ homie
+
+
+        # 🦆 says⮞ HOMIE
             (lib.mkIf (config.networking.hostName == "homie") [ pkgs.pairdrop ])
 
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [
                 pkgs.networkmanager
-
+                pkgs.hypr_magnifier
                 pkgs.npth
                 pkgs.mpv
                 pkgs.nix-output-monitor

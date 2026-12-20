@@ -8,6 +8,7 @@
   ...
 } : let
   wgQuick = "${pkgs.wireguard-tools}/bin/wg-quick";
+  ip = "${pkgs.iproute2}/bin/ip";
 in {
   yo.scripts.vpn = {
     description =  "Toggle WireGuard sate/config.";
@@ -26,27 +27,26 @@ in {
       CONFIG="/home/wgUser/$TYPE.conf"
 
 
-      STATE_DIR="''${XDG_STATE_HOME:-$HOME/.local/state}/wireguard"
-      STATE_FILE="$STATE_DIR/state.json"
-      mkdir -p "$STATE_DIR"
-
-
       case "$MODE" in
         up)
           sudo ${wgQuick} up "$CONFIG"
-          printf '%s\n' '{"text":"󰦝","alt":"up","tooltip":"VPN Connected"}' > "$STATE_FILE"
           ;;
         down)
-          sudo ${wgQuick} down "$CONFIG"
-          printf '%s\n' '{"text":"󰦞","alt":"down","tooltip":"VPN Disconnected"}' > "$STATE_FILE"
+          if pgrep -fi transmission >/dev/null; then
+            notify-send "Transmission running!"
+          else
+            sudo ${wgQuick} down "$CONFIG"
+          fi
           ;;
         toggle)
-          if [ "$(${pkgs.jq}/bin/jq -r '.alt' "$STATE_FILE" 2>/dev/null)" = "up" ]; then
-            sudo ${wgQuick} down "$CONFIG" &&
-            printf '%s\n' '{"text":"󰦞","alt":"down","tooltip":"VPN Disconnected"}' > "$STATE_FILE"
+          if ${ip} -o link show type wireguard 2>/dev/null | grep -q .; then
+            if pgrep -fi transmission >/dev/null; then
+              notify-send "Transmission running!"
+            else
+              sudo ${wgQuick} down "$CONFIG"
+            fi
           else
-            sudo ${wgQuick} up "$CONFIG" &&
-            printf '%s\n' '{"text":"󰦝","alt":"up","tooltip":"VPN Connected"}' > "$STATE_FILE"
+            sudo ${wgQuick} up "$CONFIG"
           fi
           ;;
       esac

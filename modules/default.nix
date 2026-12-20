@@ -22,6 +22,7 @@
       lib.lists.flatten (lib.attrsets.mapAttrsToList processEntry entries);
 in {
     imports = [
+      ./../options
       ./security.nix
       ./this.nix
       ./myHouse.nix

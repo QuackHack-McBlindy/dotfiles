@@ -195,35 +195,91 @@ cat > "$OUTPUT" <<SVG
      aria-label="Total GitHub stars over time">
 
   <defs>
-    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#080b14"/>
     </linearGradient>
+
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0077ff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0077ff" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <pattern id="grid" width="50" height="50"
+             patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50"
+            fill="none"
+            stroke="#26364f"
+            stroke-width="0.7"
+            opacity="0.4"/>
+    </pattern>
   </defs>
 
-  <rect width="100%" height="100%" rx="14" fill="#0d1117"/>
 
-  <text x="$LEFT" y="30"
-        fill="#e6edf3"
+  <rect width="100%" height="100%" rx="16"
+        fill="url(#background)"/>
+
+  <rect width="100%" height="100%" rx="16"
+        fill="url(#grid)"/>
+
+  <text x="$LEFT" y="32"
+        fill="#8ba3c7"
         font-family="sans-serif"
-        font-size="18"
-        font-weight="600">
-    🦆 ⭐ QuackHack-McBLindy Stars
+        font-size="11"
+        font-weight="600"
+        letter-spacing="2">
+    GITHUB STAR HISTORY
   </text>
 
-  <text x="$((WIDTH - RIGHT))" y="30"
-        fill="#58a6ff"
+  <text x="$LEFT" y="65"
+        fill="#ffffff"
         font-family="sans-serif"
-        font-size="18"
-        text-anchor="end"
-        font-weight="600">
-    $latest stars
+        font-size="22"
+        font-weight="700">
+    🦆 QuackHack-McBLindy
+  </text>
+
+  <text x="$((WIDTH - RIGHT))" y="29"
+        fill="#7d91ad"
+        font-family="sans-serif"
+        font-size="10"
+        text-anchor="middle"
+        letter-spacing="1.5">
+    TOTAL STARS
+  </text>
+
+  <text x="$((WIDTH / 2))" y="63"
+        fill="#00e5ff"
+        stroke="#000000"
+        stroke-width="1.8"
+        paint-order="stroke fill"
+        stroke-linejoin="round"
+        font-family="sans-serif"
+        font-size="27"
+        font-weight="700"
+        text-anchor="middle">
+    ★ $latest
   </text>
 
   <path d="$path"
         fill="none"
-        stroke="#58a6ff"
-        stroke-width="3"
+        stroke="#00c8ff"
+        stroke-width="12"
+        opacity="0.22"
+        filter="url(#softGlow)"
         stroke-linecap="round"
         stroke-linejoin="round"/>
 
@@ -231,19 +287,51 @@ cat > "$OUTPUT" <<SVG
         fill="url(#area)"
         stroke="none"/>
 
+  <path d="$path"
+        fill="none"
+        stroke="#00e5ff"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        filter="url(#glow)"/>
+
+  <path d="$path"
+        fill="none"
+        stroke="#b9f7ff"
+        stroke-width="1"
+        opacity="0.85"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <circle cx="$((WIDTH - RIGHT))"
+          cy="$(jq -r --argjson top "$TOP" --argjson ph "$PLOT_HEIGHT" --argjson max "$max_stars" '.[-1] | ($top + ($ph - (.total / $max * $ph)))' "$tmp/points.json")"
+          r="9"
+          fill="#00e5ff"
+          opacity="0.18"
+          filter="url(#softGlow)"/>
+
+  <circle cx="$((WIDTH - RIGHT))"
+          cy="$(jq -r --argjson top "$TOP" --argjson ph "$PLOT_HEIGHT" --argjson max "$max_stars" '.[-1] | ($top + ($ph - (.total / $max * $ph)))' "$tmp/points.json")"
+          r="4"
+          fill="#ffffff"
+          stroke="#00e5ff"
+          stroke-width="2"
+          filter="url(#glow)"/>
+
   <line x1="$LEFT" y1="$((HEIGHT - BOTTOM))"
         x2="$((WIDTH - RIGHT))" y2="$((HEIGHT - BOTTOM))"
-        stroke="#30363d"/>
+        stroke="#30435f"
+        stroke-width="1"/>
 
   <text x="$LEFT" y="$((HEIGHT - 25))"
-        fill="#8b949e"
+        fill="#7185a3"
         font-family="sans-serif"
         font-size="12">
     $(date -u -d "@$first_time" '+%Y-%m-%d' 2>/dev/null || date -u -r "$first_time" '+%Y-%m-%d')
   </text>
 
   <text x="$((WIDTH - RIGHT))" y="$((HEIGHT - 25))"
-        fill="#8b949e"
+        fill="#7185a3"
         font-family="sans-serif"
         font-size="12"
         text-anchor="end">
@@ -251,13 +339,24 @@ cat > "$OUTPUT" <<SVG
   </text>
 
   <text x="$LEFT" y="$((HEIGHT - 45))"
-        fill="#8b949e"
+        fill="#00e5ff"
         font-family="sans-serif"
         font-size="11">
-    $repo_count repositories
+    ● $repo_count repositories tracked
   </text>
+
+  <text x="$((WIDTH - RIGHT))" y="$((HEIGHT - 45))"
+        fill="#7185a3"
+        font-family="sans-serif"
+        font-size="11"
+        text-anchor="end">
+    LIVE STAR HISTORY
+  </text>
+
 </svg>
 SVG
+
+
 
 echo "Chart written to $OUTPUT"
 echo "Total stars: $latest"

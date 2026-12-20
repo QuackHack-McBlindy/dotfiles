@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Usage: ./fancy.sh "YourText"
+# usage: ./fancy.sh "YourText"
 
 upper_src=( {A..Z} )
 upper_dst=(

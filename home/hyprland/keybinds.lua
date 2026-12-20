@@ -5,117 +5,299 @@
 
 -- `.lua` files in this directory are imported by Nix, Hyprland is ran from `/etc/xdg/hypr`
 
---===============================--
--- KEYBINDINGS
---===============================--
-
--- TO CHECK KEY NAMES USE: nix-shell -p wev --run 'wev | grep --line-buffered -oP "sym: \K\S+"'
+-- TO CHECK KEY NAMES USE: bash bk
 
 
 --===============================--
--- HELPERS
+-- APPLICATION REGISTRYT
 --===============================--
 
-local function toggle(program)
-	return "pkill " .. program .. " || uwsm app -- " .. program
-end
 
-local function runOnce(program)
-	return "pgrep " .. program .. " || uwsm app -- " .. program
+
+apps = {
+    ghostty = {
+        class = { "com.mitchellh.ghostty" },
+        title = "hyprctl clients",
+        process = "ghostty",
+        command = "ghostty",
+    },
+
+    firefox = {
+        class = { "firefox", "firefox-esr" },
+        process = "firefox-esr",
+        command = "firefox-esr",
+    },
+
+    editor = {
+        class = { "org.gnome.TextEditor" },
+        title = "flake.nix (~ /dotfiles) - Text Editor",
+        process = "gnome-text-editor",
+        command = "gnome-text-editor",
+    },
+
+    gedit = {
+        class = { "gedit" },
+        title = "Untitled Document 1 - gedit",
+        process = "gedit",
+        command = "gedit",
+    },
+
+    thunar = {
+        class = { "thunar" },
+        title = "dotfiles - Thunar",
+        process = "thunar",
+        command = "thunar",
+    },
+
+    zigduck = {
+        class = { "zigduck-qt" },
+        title = "Zigduck",
+        process = "zigduck-qt",
+        command = "zigduck-qt",
+    },
+
+    duckpuck = {
+        class = { "duckPUCK" },
+        title = "duckPUCK",
+        process = "duckPUCK",
+        command = "duckPUCK",
+    },
+
+    element = {
+        class = { "element-desktop" },
+        title = "Element [1] | esp-rs",
+        process = "element-desktop",
+        command = "element",
+    },
+
+    vesktop = {
+        class = { "vesktop" },
+        title = "(17643) Discord | Vänner",
+        process = "vesktop",
+        command = "vesktop",
+    },
+
+    keepass = {
+        class = { "KeePass2" },
+        process = "keepass",
+        command = "keepass",
+    },
+
+    calculator = {
+        class = { "org.gnome.Calculator" },
+        process = "gnome-calculator",
+        command = "gnome-calculator",
+    },
+
+    wlogout = {
+        class = { "wlogout" },
+        process = "wlogout",
+        command = "wlogout -p layer-shell",
+    },
+    hyprscreenshot = {
+        class = { "hyprscreenshot" },
+        process = "hyprscreenshot",
+        command = "hyprscreenshot",
+    },
+}
+
+
+
+
+--===============================--
+-- APPLICATION HELPERS
+--===============================--
+
+
+
+--─────────────────────────────────
+-- GET APPLICATION
+local function app(name)
+    local application = apps[name]
+
+    assert(application, "Unknown application: " .. name)
+
+    return application
 end
 
 --─────────────────────────────────
+-- PROCESS CHECK
+function isRunning(name)
+    local application = app(name)
+
+    local result = os.execute(
+        "pgrep -x '" .. application.process .. "' >/dev/null 2>&1"
+    )
+
+    return result == true or result == 0
+end
+
+--─────────────────────────────────
+-- LAUNCH
+function launch(name)
+    local application = app(name)
+
+    hl.exec_cmd("uwsm app -- " .. application.command)
+end
+
+
+--─────────────────────────────────
+-- TOGGLE
+function toggle(name)
+    local application = app(name)
+
+    return
+        "bash -c " ..
+        "'" ..
+        "if pgrep -x '" .. application.process .. "' >/dev/null 2>&1; then " ..
+        "pkill -x '" .. application.process .. "'; " ..
+        "else uwsm app -- " .. application.command .. "; fi" ..
+        "'"
+end
+
+--─────────────────────────────────
+-- RUN ONCE
+function runOnce(name)
+    local application = app(name)
+
+    return
+        "pgrep -x '" .. application.process .. "' >/dev/null 2>&1 || " ..
+        "uwsm app -- " .. application.command
+end
+
+--===============================--
+-- WINDOW HELPERS
+--===============================--
+
+--─────────────────────────────────
+-- WINDOW MATCHING
+local function matches(win, name)
+    local application = app(name)
+
+    -- CLASS MATCHING
+    for _, class in ipairs(application.class or {}) do
+        class = class:lower()
+
+        if (win.class or ""):lower() == class
+        or (win.initial_class or ""):lower() == class then
+            return true
+        end
+    end
+
+    -- TITLE MATCHING
+    local titles = application.title or {}
+
+    if type(titles) == "string" then
+        titles = { titles }
+    end
+
+    for _, title in ipairs(titles) do
+        title = title:lower()
+
+        if (win.title or ""):lower():find(title, 1, true)
+        or (win.initial_title or ""):lower():find(title, 1, true) then
+            return true
+        end
+    end
+
+    return false
+end
+
+
+--─────────────────────────────────
+-- FOCUS WINDOW
+local function focus(win)
+    hl.dispatch(hl.dsp.focus({
+        window = "address:" .. win.address
+    }))
+end
+
+
+--─────────────────────────────────
+-- MAXIMIZE WINDOW
+local function maximize(win)
+    local selector = "address:" .. win.address
+
+    hl.dispatch(hl.dsp.focus({
+        window = selector
+    }))
+
+    hl.dispatch(hl.dsp.window.fullscreen({
+        window = selector,
+        action = "set",
+        mode = "maximized"
+    }))
+end
+
+
+--===============================--
+-- OPEN OR FOCUS
+--===============================--
+
+function openOrFocus(name)
+    -- CHECK EXISTING WINDOWS
+    for _, win in ipairs(hl.get_windows()) do
+        if matches(win, name) then
+            focus(win)
+            return
+        end
+    end
+
+    -- WAIT FOR NEW WINDOW
+    local subscription
+
+    subscription = hl.on("window.open", function(win)
+        if matches(win, name) then
+            subscription:remove()
+            focus(win)
+        end
+    end)
+
+    launch(name)
+end
+
+
+--===============================--
+-- OPEN OR MAXIMIZE
+--===============================--
+
+function openOrMaximize(name)
+    -- CHECK EXISTING WINDOWS
+    for _, win in ipairs(hl.get_windows()) do
+        if matches(win, name) then
+            maximize(win)
+            return
+        end
+    end
+
+    -- WAIT FOR NEW WINDOW
+    local subscription
+
+    subscription = hl.on("window.open", function(win)
+        if matches(win, name) then
+            subscription:remove()
+            maximize(win)
+        end
+    end)
+
+    launch(name)
+end
+
+
+
+--===============================--
+-- ZOOM
+--===============================--
+
 -- ZOOM / MAGNIFY
 local function zoom(level)
     level = math.max(1, math.min(10, level))
     hl.config({ cursor = { zoom_factor = level } })
 end
 
---─────────────────────────────────
--- OPEN OR FOCUS
-local function openOrFocus(class, command)
-    local function matches(win)
-        local target = class:lower()
-
-        return (win.class or ""):lower() == target
-            or (win.initial_class or ""):lower() == target
-    end
-
-    local function focus(win)
-        hl.dispatch(hl.dsp.focus({ window = "address:" .. win.address }))
-    end
-
-    for _, win in ipairs(hl.get_windows()) do
-        if matches(win) then
-            focus(win)
-            return
-        end
-    end
-
-    local subscription
-
-    subscription = hl.on("window.open", function(win)
-        if matches(win) then
-            subscription:remove()
-            focus(win)
-        end
-    end)
-
-    hl.exec_cmd("uwsm app -- " .. command)
-end
-
-
---─────────────────────────────────
--- OPEN OR FOCUS AND NAVIGATE
-local function thunarNavigate(path)
-    openOrFocus("thunar", "")
-    hl.exec_cmd("dbus-send --session --dest=org.xfce.Thunar --type=method_call " ..
-                "/org/xfce/FileManager org.xfce.FileManager.DisplayFolder string:" .. path)
-end
-
-
---─────────────────────────────────
--- OPEN OR MAXIMIZE
-local function openOrMaximize(class, command)
-    local function matches(win)
-        local target = class:lower()
-
-        return (win.class or ""):lower() == target
-            or (win.initial_class or ""):lower() == target
-    end
-
-    local function focusAndMaximize(win)
-        local selector = "address:" .. win.address
-
-        hl.dispatch(hl.dsp.focus({ window = selector }))
-
-        hl.dispatch(hl.dsp.window.fullscreen({
-            window = selector,
-            action = "set",
-            mode = "maximized"
-        }))
-    end
-
-
-    for _, win in ipairs(hl.get_windows()) do
-        if matches(win) then
-            focusAndMaximize(win)
-            return
-        end
-    end
-
-    local subscription
-
-    subscription = hl.on("window.open", function(win)
-        if matches(win) then
-            subscription:remove()
-            focusAndMaximize(win)
-        end
-    end)
-
-    hl.exec_cmd("uwsm app -- " .. command)
-end
-
+--===============================--
+-- KEYBINDINGS
+--===============================--
 
 
 --===============================--
@@ -185,7 +367,7 @@ hl.bind(
     mod .. " + G",
     function()
         zoom(1)
-        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))
+        _G.launch("ghostty")
     end
 )
 
@@ -194,7 +376,7 @@ hl.bind(
     mod .. " + section",
     function()
         zoom(1)
-        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))
+        launch("ghostty")
     end
 )
 
@@ -203,7 +385,7 @@ hl.bind(
     mod .. " + W",
     function()
         zoom(3)
-        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- firefox-esr"))
+        launch("firefox")
     end
 )
 
@@ -212,7 +394,7 @@ hl.bind(
     mod .. " + E",
     function()
         zoom(1)
-        hl.dispatch(hl.dsp.exec_cmd("uwsm app -- gnome-text-editor"))
+        launch("editor")
     end
 )
 
@@ -248,7 +430,7 @@ hl.bind(
 
 -- FIREFOX [CTRL + W]
 hl.bind("CTRL + W", function()
-    openOrMaximize("firefox", "firefox-esr")
+    _G.openOrMaximize("firefox")
     zoom(4)
 end)
 
@@ -258,40 +440,40 @@ end)
 
 -- TERMIANL [CTRL + G]
 hl.bind("CTRL + G", function()
-    openOrFocus("com.mitchellh.ghostty", "ghostty")
+    openOrFocus("ghostty")
     zoom(1)
 end)
 
 -- TERMINAL [§]
 hl.bind("section", function()
-    openOrFocus("com.mitchellh.ghostty", "ghostty")
+    openOrFocus("ghostty")
     zoom(1)
 end)
 
 --─────────────────────────────────
--- EDITOR
+-- EDITOR [CTRL + E]
 hl.bind("CTRL + E", function()
-    openOrFocus("org.gnome.TextEditor", "gnome-text-editor")
+    openOrFocus("editor")
     zoom(4)
 end)
 
 --─────────────────────────────────
 -- ZIGDUCK [CTRL + SHIFT + Z]
 hl.bind("CTRL + SHIFT + Z", function()
-    openOrFocus("zigduck-qt", "zigduck-qt")
+    hl.exec_cmd(toggle("zigduck"))
     zoom(1)
 end)
 
 --─────────────────────────────────
--- THUNAR: DOTFILES
+-- THUNAR: DOTFILES [CTRL + SHIFT + D]
 hl.bind("CTRL + SHIFT + D", function()
-    openOrFocus("thunar", "thunar $HOME/dotfiles")
+    openOrFocus("thunar")
     zoom(3)
 end)
 
--- THUNAR: HOME
+-- THUNAR: HOME [CTRL + H]
 hl.bind("CTRL + H", function()
-    openOrFocus("thunar", "thunar $HOME")
+    openOrFocus("thunar")
     zoom(3)
 end)
 
@@ -300,7 +482,7 @@ end)
 hl.bind(
     mod .. " + M",
     function()
-        openOrFocus("element-desktop", "element")
+        openOrFocus("element")
         zoom(2)
     end
 )
@@ -310,7 +492,7 @@ hl.bind(
 hl.bind(
     mod .. " + D",
     function()
-        openOrMaximize("vesktop", "vesktop")
+        openOrMaximize("vesktop")
         zoom(2)
     end
 )
@@ -320,7 +502,7 @@ hl.bind(
 hl.bind(
     mod .. " + KP_Prior",
     function()
-        openOrFocus("KeePass2", "keepass")
+        openOrFocus("keepass")
         zoom(1)
     end
 )
@@ -367,7 +549,9 @@ hl.bind(
 -- LOGOUT [SUPER + ESC]
 hl.bind(
     mod .. " + Escape",
-    hl.dsp.exec_cmd(toggle("wlogout") .. " -p layer-shell")
+    function()
+        hl.exec_cmd(toggle("wlogout"))
+    end
 )
 
 -- LOCK SCREEM [SUPER + L]
@@ -382,32 +566,18 @@ hl.bind(
     hl.dsp.exec_cmd("hypr-magnifier set-zoom 1; hyprlock")
 )
 
---─────────────────────────────────
--- OCR [SUPER + O]
-hl.bind(
-    mod .. " + O",
-    hl.dsp.exec_cmd(runOnce("wl-ocr"))
-)
 
-hl.bind(
-    "XF86Favorites",
-    hl.dsp.exec_cmd(runOnce("wl-ocr"))
-)
 
 -- CALCULATOR [CALC]
-hl.bind(
-    "XF86Calculator",
-    hl.dsp.exec_cmd(toggle("gnome-calculator"))
-)
+--hl.bind(
+--    "XF86Calculator",
+--    hl.dsp.exec_cmd(toggle("calculator"))
+--)
 
 -- GNOME CONTROL CENTER [SUPER + U]
 hl.bind(
     mod .. " + U",
-    hl.dsp.exec_cmd(
-        "XDG_CURRENT_DESKTOP=gnome " ..
-        "pgrep -f gnome-control-center || " ..
-        "uwsm app -- nix-shell -p gnome-control-center --run 'gnome-control-center'"
-    )
+    hl.dsp.exec_cmd("XDG_CURRENT_DESKTOP=gnome nix-shell -p gnome-control-center --run 'gnome-control-center'")
 )
 
 --===============================--
@@ -430,7 +600,6 @@ hl.bind(
 --===============================--
 
 local screenshot = runOnce("hyprscreenshot")
-local record = runOnce("gpu-screen-recorder-gtk")
 
 -- SCREENSHOT [PRINT]
 hl.bind(
@@ -443,13 +612,6 @@ hl.bind(
 hl.bind(
     mod .. " + SHIFT + R",
     hl.dsp.exec_cmd(screenshot)
-)
-
---─────────────────────────────────
--- RECORD SCREEN [ALT + PRINT]
-hl.bind(
-    "ALT + Print",
-    hl.dsp.exec_cmd(record)
 )
 
 
@@ -467,7 +629,7 @@ hl.bind(
 )
 
 hl.bind(
-    "ALT + Tab",
+    "ALT_L + Tab",
     cycle_windows("cyclenext"),
     { repeating = true }
 )
@@ -531,15 +693,15 @@ hl.bind(
 
 -- WORKSPACES 1-10
 for i = 1, 10 do
-	local key = i % 10
-	hl.bind(
-		mod .. " + " .. key,
-		hl.dsp.focus({ workspace = i })
-	)
-	hl.bind(
-		mod .. " + SHIFT + " .. key,
-		hl.dsp.window.move({ workspace = i })
-	)
+    local key = i % 10
+    hl.bind(
+        mod .. " + " .. key,
+        hl.dsp.focus({ workspace = i })
+    )
+    hl.bind(
+        mod .. " + SHIFT + " .. key,
+        hl.dsp.window.move({ workspace = i })
+    )
 end
 
 
@@ -548,10 +710,10 @@ end
 --===============================--
 
 hl.bind(mod .. " + Space", function()
-	local ws = hl.get_active_workspace()
-	if not ws.has_fullscreen then
-		hl.dispatch(hl.dsp.exec_cmd("hyprlauncher"))
-	end
+    local ws = hl.get_active_workspace()
+    if not ws.has_fullscreen then
+        hl.dispatch(hl.dsp.exec_cmd("hyprlauncher"))
+    end
 end, { release = true })
 
 --===============================--

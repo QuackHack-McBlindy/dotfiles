@@ -11,22 +11,37 @@ in {
         services.atd.enable = true;
         services.dbus.implementation = "dbus";
 
+        users.users.${config.this.user.me.name}.extraGroups = [
+         "systemd-journal"
+        ];
+
         services.fail2ban = {
           enable = true;
+
           bantime = "1h";
           maxretry = 3;
+
+          bantime-increment = {
+            enable = true;
+            multipliers = "1 2 4 8 16 32";
+            maxtime = "168h";
+            overalljails = true;
+          };
 
           jails = {
             sshd = {
               settings = {
                 port = lib.concatMapStringsSep "," toString config.services.openssh.ports;
                 filter = "sshd";
-                #logpath = "/var/log/auth.log";
+                backend = "systemd";
                 maxretry = 3;
+                findtime = "10m";
+                bantime = "1h";
               };
             };
           };
         };
+
 
         # mDNS
         services.avahi = {

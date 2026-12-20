@@ -10,8 +10,9 @@
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
-        #zigduck.url          = "github:QuackHack-McBlindy/zigduck";
-        zigduck.url          = "path:/home/pungkula/zigduck";
+        zigduck.url          = "github:QuackHack-McBlindy/zigduck?ref=dev";
+        #zigduck.url          = "path:/home/pungkula/zigduck";
+        #zigduck.url          = "github:pungkula1337anka/zigduck?ref=alarms-language-neutral";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
         installer.url        = "github:QuackHack-McBlindy/auto-installer-nixos";

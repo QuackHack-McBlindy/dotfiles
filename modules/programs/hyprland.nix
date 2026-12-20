@@ -9,11 +9,11 @@
   ...
 }: let
   luaFiles = [
-    ./../../home/hyprland/animations.lua
-    ./../../home/hyprland/keybinds.lua
     ./../../home/hyprland/settings.lua
     ./../../home/hyprland/rules.lua
     ./../../home/hyprland/gaps.lua
+    ./../../home/hyprland/animations.lua
+    ./../../home/hyprland/keybinds.lua
     ./../../home/hyprland/hyprland.lua
   ];
 
@@ -70,6 +70,7 @@ in {
         "xdg/hypr/variables.lua".text = ''
           cursorName = "${config.this.theme.cursorTheme.name}"
           cursorSize = "${toString config.this.theme.cursorTheme.size}"
+
           HOME         = "~/"
           BROWSER      = "firefox-esr"
           FILE_MANAGER = "thunar"

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="duck" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fff34b"/>
+      <stop offset="0.55" stop-color="#ffce00"/>
+      <stop offset="1" stop-color="#f79400"/>
+    </linearGradient>
+    <linearGradient id="puck" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#555963"/>
+      <stop offset="1" stop-color="#111319"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M75 310 Q75 275 256 275 Q437 275 437 310
+    L437 390 Q437 465 256 465 Q75 465 75 390Z"
+    fill="url(#puck)" stroke="#08090d" stroke-width="12"/>
+
+  <ellipse cx="256" cy="310" rx="181" ry="48"
+    fill="#30343d" stroke="#08090d" stroke-width="12"/>
+
+  <path d="M90 390 Q256 480 422 390"
+    fill="none" stroke="#626773" stroke-width="5"/>
+
+  <path d="M145 290 Q65 260 65 315 Q110 335 164 322Z"
+    fill="url(#duck)" stroke="#111" stroke-width="12"/>
+
+  <path d="M105 300
+    Q100 215 190 190
+    Q225 135 300 150
+    Q395 160 410 270
+    Q425 300 390 315
+    Q300 355 160 330Z"
+    fill="url(#duck)" stroke="#111" stroke-width="13"/>
+
+  <path d="M175 235
+    Q155 170 200 112
+    Q250 55 320 105
+    Q375 140 370 210
+    Q365 255 325 275
+    Q260 300 205 270Z"
+    fill="url(#duck)" stroke="#111" stroke-width="13"/>
+
+  <ellipse cx="245" cy="190" rx="20" ry="27" fill="#08090d"/>
+  <ellipse cx="325" cy="178" rx="17" ry="23" fill="#08090d"/>
+  <circle cx="251" cy="182" r="7" fill="white"/>
+  <circle cx="330" cy="171" r="6" fill="white"/>
+
+  <path d="M325 220 Q380 205 405 235
+    Q420 255 390 270
+    Q345 290 290 267
+    Q270 252 290 237Z"
+    fill="#ff7415" stroke="#111" stroke-width="11"/>
+
+  <path d="M290 250 Q340 275 395 245"
+    fill="none" stroke="#b83d0b" stroke-width="7"/>
+
+  <path d="M200 135 Q225 110 250 110"
+    fill="none" stroke="#fff9bd" stroke-width="9"
+    stroke-linecap="round"/>
+  <path d="M140 290 Q165 305 190 305"
+    fill="none" stroke="#fff9bd" stroke-width="8"
+    stroke-linecap="round"/>
+</svg>

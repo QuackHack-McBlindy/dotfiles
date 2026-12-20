@@ -54,7 +54,7 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 
 ## Table of Contents
 
-- [What Makes This Configuration Unique?](#unique)
+- [What Makes This Configuration Unique?](#what-makes-this-configuration-unique)
 - [Desktop](#desktop)
 - [Flake](#flake)
 - [Quick Start](#installation)
@@ -90,8 +90,8 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 <!-- BADGES_START -->
 | **Category** | **Contents** |
 |---|---|
-| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-104-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-408-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
+| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-105-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-74-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8456-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-409-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -160,43 +160,39 @@ View all keybindings
 | `SUPER + Q` | `window.close()` |  |
 | `CTRL + Q` | `window.close()` |  |
 | `SUPER + F` | `window.fullscreen()` |  |
-| `SUPER + G` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))` |  |
-| `SUPER + section` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- ghostty"))` |  |
-| `SUPER + W` | `zoom(3) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- firefox-esr"))` |  |
-| `SUPER + E` | `zoom(1) hl.dispatch(hl.dsp.exec_cmd("uwsm app -- gnome-text-editor"))` |  |
+| `SUPER + G` | `zoom(1) _G.launch("ghostty")` |  |
+| `SUPER + section` | `zoom(1) launch("ghostty")` |  |
+| `SUPER + W` | `zoom(3) launch("firefox")` |  |
+| `SUPER + E` | `zoom(1) launch("editor")` |  |
 | `SUPER + SHIFT + N` | `group.next()` |  |
 | `SUPER + SHIFT + P` | `group.prev()` |  |
 | `SUPER + R` | `layout("togglesplit")` |  |
 | `SUPER + T` | `window.float({ action = "toggle" })` |  |
 | `SUPER + P` | `window.pseudo()` |  |
-| `CTRL + W` | `openOrMaximize("firefox", "firefox-esr") zoom(4)` |  |
-| `CTRL + G` | `openOrFocus("com.mitchellh.ghostty", "ghostty") zoom(1)` |  |
-| `section` | `openOrFocus("com.mitchellh.ghostty", "ghostty") zoom(1)` |  |
-| `CTRL + E` | `openOrFocus("org.gnome.TextEditor", "gnome-text-editor") zoom(4)` |  |
-| `CTRL + SHIFT + Z` | `openOrFocus("zigduck-qt", "zigduck-qt") zoom(1)` |  |
-| `CTRL + SHIFT + D` | `openOrFocus("thunar", "thunar $HOME/dotfiles") zoom(3)` |  |
-| `CTRL + H` | `openOrFocus("thunar", "thunar $HOME") zoom(3)` |  |
-| `SUPER + M` | `openOrFocus("element-desktop", "element") zoom(2)` |  |
-| `SUPER + D` | `openOrMaximize("vesktop", "vesktop") zoom(2)` |  |
-| `SUPER + KP_Prior` | `openOrFocus("KeePass2", "keepass") zoom(1)` |  |
+| `CTRL + W` | `_G.openOrMaximize("firefox") zoom(4)` |  |
+| `CTRL + G` | `openOrFocus("ghostty") zoom(1)` |  |
+| `section` | `openOrFocus("ghostty") zoom(1)` |  |
+| `CTRL + E` | `openOrFocus("editor") zoom(4)` |  |
+| `CTRL + SHIFT + Z` | `hl.exec_cmd(toggle("zigduck")) zoom(1)` |  |
+| `CTRL + SHIFT + D` | `openOrFocus("thunar") zoom(3)` |  |
+| `CTRL + H` | `openOrFocus("thunar") zoom(3)` |  |
+| `SUPER + M` | `openOrFocus("element") zoom(2)` |  |
+| `SUPER + D` | `openOrMaximize("vesktop") zoom(2)` |  |
+| `SUPER + KP_Prior` | `openOrFocus("keepass") zoom(1)` |  |
 | `KP_Add` | `exec_cmd("hypr-magnifier zoom-in")` | repeating=true |
 | `KP_Subtract` | `exec_cmd("hypr-magnifier zoom-out")` | repeating=true |
 | `SUPER + KP_Add` | `zoom(4)` | repeating=true |
 | `SUPER + KP_Subtract` | `zoom(1)` | repeating=true |
-| `SUPER + Escape` | `exec_cmd("pkill wlogout || uwsm app -- wlogout -p layer-shell")` |  |
+| `SUPER + Escape` | `hl.exec_cmd(toggle("wlogout"))` |  |
 | `SUPER + L` | `exec_cmd("hypr-magnifier set-zoom 1; hyprlock")` |  |
 | `SUPER + I` | `exec_cmd("hypr-magnifier set-zoom 1; hyprlock")` |  |
-| `SUPER + O` | `exec_cmd("pgrep wl-ocr || uwsm app -- wl-ocr")` |  |
-| `XF86Favorites` | `exec_cmd("pgrep wl-ocr || uwsm app -- wl-ocr")` |  |
-| `XF86Calculator` | `exec_cmd("pkill gnome-calculator || uwsm app -- gnome-calculator")` |  |
-| `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome pgrep -f gnome-control-center || uwsm app -- nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
+| `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
 | `SUPER + right` | `window.move({ workspace = "m+1" })` |  |
 | `SUPER + left` | `window.move({ workspace = "m-1" })` |  |
-| `Print` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` | locked=true |
-| `SUPER + SHIFT + R` | `exec_cmd("pgrep hyprscreenshot || uwsm app -- hyprscreenshot")` |  |
-| `ALT + Print` | `exec_cmd("pgrep gpu-screen-recorder-gtk || uwsm app -- gpu-screen-recorder-gtk")` |  |
+| `Print` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` | locked=true |
+| `SUPER + SHIFT + R` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` |  |
 | `SUPER + Tab` | `exec_cmd("hyprctl dispatch cyclenext")` | repeating=true |
-| `ALT + Tab` | `exec_cmd("hyprctl dispatch cyclenext")` | repeating=true |
+| `ALT_L + Tab` | `exec_cmd("hyprctl dispatch cyclenext")` | repeating=true |
 | `CTRL + SHIFT + Tab` | `exec_cmd("hyprctl dispatch cycleprev")` | repeating=true |
 | `SUPER + bracketleft` | `focus({ workspace = "m-1" })` |  |
 | `SUPER + bracketright` | `focus({ workspace = "m+1" })` |  |
@@ -1734,8 +1730,9 @@ I like my flakes tiny & ny modules dynamically loaded,
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
-        #zigduck.url          = "github:QuackHack-McBlindy/zigduck";
-        zigduck.url          = "path:/home/pungkula/zigduck";
+        zigduck.url          = "github:QuackHack-McBlindy/zigduck?ref=dev";
+        #zigduck.url          = "path:/home/pungkula/zigduck";
+        #zigduck.url          = "github:pungkula1337anka/zigduck?ref=alarms-language-neutral";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
         installer.url        = "github:QuackHack-McBlindy/auto-installer-nixos";
@@ -1812,10 +1809,12 @@ git+file:///home/pungkula/dotfiles
 │   └───quackhack-mcpkgs: Nixpkgs overlay
 └───packages
     ├───aarch64-linux
+    │   ├───duckPUCK omitted (use '--all-systems' to show)
     │   ├───health-rs omitted (use '--all-systems' to show)
     │   ├───hypr_magnifier omitted (use '--all-systems' to show)
     │   └───kagi omitted (use '--all-systems' to show)
     └───x86_64-linux
+        ├───duckPUCK: package 'duckPUCK'
         ├───health-rs: package 'health-rs-0.1.0'
         ├───hypr_magnifier: package 'hypr-magnifier-0.1.0'
         ├───installer: package 'nixos-auto-installer-24.05.20240406.ff0dbd9-x86_64-linux.iso'
@@ -1959,6 +1958,7 @@ View All Scripts
 | [yo shareWiFi](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/network/shareWiFi.nix) [--ssidFile] [--passwordFile] |  | creates a QR code of guest WiFi and push image to iPhone | ✅ |
 | [yo speed](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/network/speed.nix)  | st | Test internet download speed | ✅ |
 | [yo vpn](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/network/vpn.nix) [--mode] [--type] |  | Toggle WireGuard sate/config. | 📛 |
+| [yo wifi](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/network/wifi.nix) [--ssid] [--password] [--passwordFile] [--scan] [--list] |  | WiFi controller via nmcli. | 📛 |
 | **🎧 Media Management** | | | |
 | [yo call-remote](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/media/call-remote.nix)  |  | Used to call the tv remote, for easy localization. | ✅ |
 | [yo hacker-news](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/media/hacker-news.nix) [--show] [--item] [--user] [--clear] [--number] | hn | Hacker news API controller | 📛 |

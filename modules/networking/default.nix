@@ -4,6 +4,7 @@
   config,
   self,
   lib,
+  pkgs,
   hosts,
   devices,
   ...
@@ -165,9 +166,39 @@
   wirelessNetworking = lib.mkIf (!config.this.installer) {
     networking.networkmanager.enable = lib.mkForce false;
 
+    environment.systemPackages = [ pkgs.iwd pkgs.iwgtk pkgs.wifitui ];
+
+    networking.networkmanager.wifi.backend = "iwd";
+
+    system.activationScripts = {
+      rfkillUnblockWlan = {
+        text = ''
+          rfkill unblock wlan
+        '';
+        deps = [];
+      };
+    };
+
     networking.wireless = {
       enable = lib.mkForce false;
-      iwd.enable = true;
+
+      iwd = {
+        enable = true;
+
+        settings = {
+          General = {
+            EnableNetworkConfiguration = true;
+          };
+
+          Network = {
+            EnableIPv6 = true;
+          };
+
+          Settings = {
+            AutoConnect = true;
+          };
+        };
+      };
     };
 
   };

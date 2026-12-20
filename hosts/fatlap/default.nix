@@ -7,6 +7,23 @@
   ...
 } : {
 
+  #  nixpkgs.config.permittedInsecurePackages = [
+#      "broadcom-sta-6.30.223.271-63-6.18.68"
+ #   ];
+
+    nixpkgs.config.allowInsecurePredicate = pkg:
+      builtins.elem (lib.getName pkg) [
+        "broadcom-sta"
+      ];
+
+    boot.extraModulePackages = [
+      config.boot.kernelPackages.broadcom_sta
+    ];
+
+
+
+
+
     this = { # 🦆 duck say ⮞ this defines everythang
         home = ./../../home; # 🦆 duck say ⮞ nix store home path
         theme = { # 🦆 duck say ⮞ themez
@@ -20,10 +37,10 @@
                 package = pkgs.bibata-cursors;
                 size = 32;
             };
-            fonts = {
-                system = "Fira Sans";
+           fonts         = {
+                system    = "Fira Sans";
                 monospace = "Fira Code";
-                packages = [ pkgs.fira-code ];
+                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code ];
             };
         };
 
@@ -53,13 +70,22 @@
             wgip = "10.0.0.3";
 
             boot = {
-                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
+                blacklistedKernelModules = [
+                  "b43"
+                  "bcma"
+                  "ssb"
+                  "brcmsmac"
+                ];
+                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" "wl" ];
                 loader.systemd-boot.enable = true;
                 loader.efi.canTouchEfiVariables = true;
                 binfmt.emulatedSystems = [ "aarch64-linux" ];
                 initrd = {
                     availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
                 };
+                extraModulePackages = [
+                    config.boot.kernelPackages.broadcom_sta
+                ];
             };
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
@@ -83,6 +109,16 @@
             };
 
         };
+    };
+
+    systemd.services.keyboard-backlight = {
+      description = "Enable keyboard backlight";
+      wantedBy = [ "multi-user.target" ];
+
+      serviceConfig = {
+        Type = "oneshot";
+        ExecStart = "/bin/sh -c 'echo 3 > /sys/class/leds/asus::kbd_backlight/brightness'";
+      };
     };
 
 

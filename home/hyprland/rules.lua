@@ -105,6 +105,16 @@ hl.window_rule({
 })
 
 --─────────────────────────────────
+-- duckPUCK
+hl.window_rule({
+    match = { title = "duckPUCK" },
+    float = true,
+    size = "625 996",
+    move = "1315 45",
+})
+
+
+--─────────────────────────────────
 -- GHOSTTY
 hl.window_rule({
     match = { class = "^(com.mitchellh.ghostty)$" },

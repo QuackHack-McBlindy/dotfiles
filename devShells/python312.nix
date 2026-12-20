@@ -19,6 +19,7 @@
     ps.pynacl
     ps.lxml
     ps.cairosvg
+    ps.pyside6
   ];
 
   myPython = pkgs.python3.withPackages pythonPackages;
