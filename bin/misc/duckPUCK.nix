@@ -170,6 +170,69 @@
               logger.error(f"Failed {url}: {e}")
               return None
 
+      def fetch_team_logos():
+          """Returns {team_key: logo_url}. SHL key = short name; HA key = team_code."""
+          logos = {}
+
+          if API_KIND == "sports-v2":
+              url = (f"{API_BASE}/sports-v2/game-schedule"
+                     f"?seasonUuid=${league.seasonUuid}"
+                     f"&seriesUuid=${league.seriesUuid}"
+                     f"&gameTypeUuid=${league.gameTypeUuid}"
+                     "&gamePlace=all&played=all")
+              try:
+                  r = requests.get(url, headers=headers, timeout=15)
+                  if r.ok:
+                      for game in r.json().get("gameInfo", []):
+                          for side in ("homeTeamInfo", "awayTeamInfo"):
+                              info = game.get(side) or {}
+                              team = ((info.get("names") or {}).get("short") or "").strip()
+                              if not team:
+                                  continue
+                              if info.get("icon"):
+                                  logos[team] = info["icon"]
+                              elif info.get("ownerInstanceId"):
+                                  oid = info["ownerInstanceId"]
+                                  logos[team] = f"https://sportality.cdn.s8y.se/team-logos/{oid}.svg"
+              except Exception as e:
+                  logger.warning(f"fetch_team_logos shl: {e}")
+
+          else:
+              data = post_json(
+                  "https://hockeyallsvenskan.se/api/all-time-teams-stats",
+                  {"league": "HA", "phase": "HA", "season": API_SEASON,
+                   "categories": "power_play", "team_side": "all",
+                   "team": "all", "against_team": "all",
+                   "all_results": "all", "game_status": "all", "decided_in": "all"},
+              )
+              if data and "data" in data:
+                  for row in data["data"]:
+                      code = row.get("team_code")
+                      if not code:
+                          continue
+                      for key in ("logos_large", "logos_icon", "logos_small",
+                                  "logo", "logo_url", "Logo", "image", "logoUrl"):
+                          if row.get(key):
+                              logos[code] = row[key]
+                              break
+
+          return logos
+
+      def match_logo(team_name, logos):
+          if not logos:
+              return None
+          if team_name in logos:
+              return logos[team_name]
+          mapped = TEAM_MAPPING.get(team_name)
+          if mapped and mapped in logos:
+              return logos[mapped]
+          first = team_name.split()[0] if team_name else ""
+          if first:
+              for name, url in logos.items():
+                  if name.split()[0] == first:
+                      return url
+          return None
+
       def fetch_powerplay_data():
           """Returns {team_key: pp_perc_string}"""
           if API_KIND == "nextjs-alltime":
@@ -213,8 +276,6 @@
               )
               if not data or "data" not in data:
                   return {}
-              # 🦆 FILL IN after verifying field path from curl
-              # likely: row.get("PenaltyKill", {}).get("PK_perc", "?")
               return {
                   row["team_code"]: row.get("PenaltyKill", {}).get("PK_perc", "?")
                   for row in data["data"]
@@ -267,6 +328,7 @@
                   "goals_against":   clean[9],
                   "goal_difference": clean[10],
                   "points":          clean[11] if len(clean) > 11 else "0",
+                  "logo_url":        None,
               })
               if len(table_data) >= 14:
                   break
@@ -277,10 +339,15 @@
           table_data = scrape_table()
           pp = fetch_powerplay_data()
           bp = fetch_boxplay_data()
+          team_logos = fetch_team_logos()
+          logger.info(f"Found {len(team_logos)} team logos from API")
+          if team_logos:
+              logger.info(f"  sample keys: {list(team_logos.keys())[:5]}")
           for team in table_data:
               key = TEAM_MAPPING.get(team["team"], team["team"])
               team["powerplay"] = pp.get(key, "?")
               team["boxplay"]   = bp.get(key, "?")
+              team["logo_url"]  = match_logo(team["team"], team_logos)
           if table_data:
               with open(table_path, "w") as f:
                   json.dump(table_data, f, ensure_ascii=False, indent=2)
@@ -1162,6 +1229,7 @@
         { name = "count";   description = "Optional number to fetch stats for"; optional = true; type = "int"; default = 3; }
         { name = "dataDir"; description = "Directory path to save data."; optional = false;
           default = "/home/" + config.this.user.me.name + "/.config/yo/${league.dataDirName}"; }
+        { name = "refreshIcons"; description = "Force re-download of team icons (ignored if cached)"; optional = true; type = "bool"; default = false; }
       ];
 
       code = ''
@@ -1261,6 +1329,54 @@
             analysis+=" Dom har haft otur i övertid med $ot_losses_text övertidsförluster."
           fi
           echo "$analysis"
+        }
+
+        download_icons() {
+          local table_file="$1"
+          local icon_dir="$dataDir/icons"
+          mkdir -p "$icon_dir"
+          local total=0
+          local downloaded=0
+          local skipped=0
+          while IFS='|' read -r team logo_url; do
+            [ -z "$logo_url" ] && continue
+            total=$((total + 1))
+
+            # 🦆 says ⮞ key by API code (stable ASCII), fall back to team name
+            local code safe_name
+            code=$(map_team_to_code "$team")
+            safe_name=$(echo "$code" | tr '[:upper:]' '[:lower:]' \
+              | sed -E 's/[^a-z0-9]+/_/g; s/^_//; s/_$//')
+
+            local ext="png"
+            case "$logo_url" in
+              *.jpg|*.jpeg) ext="jpg" ;;
+              *.svg)        ext="svg" ;;
+              *.webp)       ext="webp" ;;
+            esac
+
+            local dest="$icon_dir/''${safe_name}.''${ext}"
+
+            # 🦆 says ⮞ "just run once": skip if the icon already exists
+            if [ -f "$dest" ] && [ "$refreshIcons" != "true" ]; then
+              skipped=$((skipped + 1))
+              continue
+            fi
+
+            if curl -sL --max-time 10 "$logo_url" -o "$dest" 2>/dev/null; then
+              downloaded=$((downloaded + 1))
+              dt_debug "Downloaded icon: $team -> $dest"
+            else
+              rm -f "$dest" 2>/dev/null
+              dt_warning "Failed to download icon for: $team"
+            fi
+          done < <(jq -r '.[] | "\(.team)|\(.logo_url // "")"' "$table_file")
+
+          if [ "$downloaded" -gt 0 ] || [ "$refreshIcons" = "true" ]; then
+            dt_info "Icons: $downloaded new, $skipped cached, $total teams → $icon_dir"
+          else
+            dt_debug "Icons: all $total cached in $icon_dir"
+          fi
         }
 
         hockey_news() {
@@ -1667,6 +1783,10 @@
         fi
         dt_debug "Scraping done, files updated in $dataDir"
         table_file="$dataDir/table.json"
+
+        if [ "$refreshIcons" = true ] && [ -f "$table_file" ]; then
+          download_icons "$table_file"
+        fi
 
 
         if [ -n "$stat" ] && [ -z "$team" ] && [ "$stat" != "goalkeeper" ]; then

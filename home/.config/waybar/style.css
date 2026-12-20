@@ -64,3 +64,12 @@ window#waybar {
 #pulseaudio.muted {
   color: #f38ba8;
 }
+
+#custom-weather {
+  padding: 0 10px;
+  color: #89dceb;
+}
+
+#custom-weather:hover {
+  background-color: rgba(137, 220, 235, 0.2);
+}

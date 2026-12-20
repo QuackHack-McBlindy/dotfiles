@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import html
+import os
 import re
 import sys
 import urllib.parse
 
 from PySide6.QtCore import QProcess, QTimer, Qt
-from PySide6.QtGui import QFont
+from PySide6.QtGui import QFont, QPainter, QPixmap
+from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QApplication, QFrame, QHBoxLayout, QLabel, QMainWindow,
     QPushButton, QPlainTextEdit, QScrollArea, QTabWidget,
@@ -35,6 +37,39 @@ TEAM_META = {
 def clean_text(value: str) -> str:
     value = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", value)
     return value.replace("\r", "")
+
+
+def load_pixmap(path: str, max_w: int, max_h: int) -> QPixmap | None:
+    if not path or not os.path.exists(path):
+        return None
+
+    if path.lower().endswith(".svg"):
+        renderer = QSvgRenderer(path)
+        if not renderer.isValid():
+            return None
+        src = renderer.defaultSize()
+        if src.width() <= 0 or src.height() <= 0:
+            src.setWidth(64)
+            src.setHeight(64)
+        scale = min(max_w / src.width(), max_h / src.height())
+        w = max(1, int(src.width() * scale))
+        h = max(1, int(src.height() * scale))
+        out = QPixmap(w, h)
+        out.fill(Qt.transparent)
+        painter = QPainter(out)
+        painter.setRenderHint(QPainter.Antialiasing, True)
+        renderer.render(painter)
+        painter.end()
+        return out if not out.isNull() else None
+
+    pm = QPixmap(path)
+    if pm.isNull():
+        return None
+    return pm.scaled(
+        max_w, max_h,
+        Qt.KeepAspectRatio,
+        Qt.SmoothTransformation,
+    )
 
 
 def parse_cli(text: str):
@@ -168,6 +203,7 @@ class HockeyWindow(QMainWindow):
         self.league = "shl"
         self.process: QProcess | None = None
         self.raw = ""
+        self._icon_cache: dict[str, str] = {}
 
         self.current_rows = []
         self.sort_key = "pos"
@@ -357,6 +393,104 @@ class HockeyWindow(QMainWindow):
             self.sync_buttons()
             self.run_cli()
 
+    def normalize_name(self, name: str) -> str:
+        table = str.maketrans({
+            "å": "a", "ä": "a", "ö": "o",
+            "Å": "a", "Ä": "a", "Ö": "o",
+            "é": "e", "è": "e", "É": "e",
+            "ü": "u", "ø": "o",
+        })
+        name = str(name).translate(table).lower()
+        return re.sub(r"[^a-z0-9]+", "_", name).strip("_")
+
+    def icon_dir(self) -> str:
+        base = os.path.expanduser("~/.config/yo")
+        sub = "hockey" if self.league == "ha" else "hockey-shl"
+        return os.path.join(base, sub, "icons")
+
+    def _build_icon_cache(self) -> dict[str, str]:
+        cache: dict[str, str] = {}
+        icon_dir = self.icon_dir()
+        if os.path.isdir(icon_dir):
+            try:
+                for fn in os.listdir(icon_dir):
+                    base, _ = os.path.splitext(fn)
+                    cache[self.normalize_name(base)] = os.path.join(
+                        icon_dir, fn
+                    )
+            except OSError:
+                pass
+        return cache
+
+    def _match_icon(self, team_norm: str) -> str | None:
+        if not team_norm:
+            return None
+
+        if team_norm in self._icon_cache:
+            return self._icon_cache[team_norm]
+
+        for key, path in self._icon_cache.items():
+            if key and (
+                key.startswith(team_norm)
+                or team_norm.startswith(key)
+            ):
+                return path
+
+        for key, path in self._icon_cache.items():
+            if key and (
+                team_norm in key or key in team_norm
+            ):
+                return path
+
+        team_first = team_norm.split("_")[0]
+        if len(team_first) >= 3:
+            for key, path in self._icon_cache.items():
+                if key and key.split("_")[0] == team_first:
+                    return path
+
+        if len(team_norm) >= 4:
+            for key, path in self._icon_cache.items():
+                if len(key) >= 4 and key[:4] == team_norm[:4]:
+                    return path
+
+        return None
+
+    def find_icon(self, team: str) -> str | None:
+        if not self._icon_cache:
+            return None
+        candidates = [team]
+        short, _ = TEAM_META.get(team, (None, None))
+        if short:
+            candidates.append(short)
+        for cand in candidates:
+            hit = self._match_icon(self.normalize_name(cand))
+            if hit:
+                return hit
+        return None
+
+    def make_team_icon(self, team: str, height: int = 22,
+                       max_width: int = 30) -> QLabel:
+        badge = QLabel()
+        badge.setAlignment(Qt.AlignCenter)
+
+        path = self.find_icon(team)
+        if path:
+            pixmap = load_pixmap(path, max_width, height)
+            if pixmap is not None and not pixmap.isNull():
+                badge.setPixmap(pixmap)
+                badge.setFixedSize(pixmap.width() + 4, height + 2)
+                badge.setStyleSheet("background: transparent;")
+                return badge
+
+        short, color = TEAM_META.get(team, ("🏒", "#52657c"))
+        badge.setText(short)
+        badge.setFixedSize(max_width + 2, height + 2)
+        badge.setStyleSheet(
+            f"background:{color};color:#fff;border-radius:6px;"
+            "font-size:8px;font-weight:900;"
+        )
+        return badge
+
     def show_empty(self, message):
         self.clear_layout(self.games_content)
         self.clear_layout(self.standings_content)
@@ -453,6 +587,8 @@ class HockeyWindow(QMainWindow):
             return
 
         self.read_output(proc)
+
+        self._icon_cache = self._build_icon_cache()
 
         self.render_output(self.raw)
 
@@ -572,16 +708,7 @@ class HockeyWindow(QMainWindow):
         team_layout.setContentsMargins(0, 0, 0, 0)
         team_layout.setSpacing(5)
 
-        badge = QLabel(short)
-        badge.setAlignment(Qt.AlignCenter)
-        badge.setFixedSize(32, 24)
-        badge.setStyleSheet(
-            f"background:{color};"
-            "color:#fff;"
-            "border-radius:6px;"
-            "font-size:8px;"
-            "font-weight:900;"
-        )
+        badge = self.make_team_icon(team, height=22, max_width=30)
 
         domain = (
             "hockeyallsvenskan.se"
@@ -670,19 +797,38 @@ class HockeyWindow(QMainWindow):
         time_label.setObjectName("gameTime")
         time_label.setFixedWidth(48)
 
+        home_icon = self.make_team_icon(home, height=22, max_width=28)
+        away_icon = self.make_team_icon(away, height=22, max_width=28)
+
         home_label = QLabel(home)
         home_label.setObjectName("gameTeam")
         home_label.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
         home_label.setWordWrap(True)
 
+        away_label = QLabel(away)
+        away_label.setObjectName("gameTeam")
+        away_label.setWordWrap(True)
+
+        home_box = QWidget()
+        hb = QHBoxLayout(home_box)
+        hb.setContentsMargins(0, 0, 0, 0)
+        hb.setSpacing(6)
+        hb.addStretch(1)
+        hb.addWidget(home_label)
+        hb.addWidget(home_icon)
+
+        away_box = QWidget()
+        ab = QHBoxLayout(away_box)
+        ab.setContentsMargins(0, 0, 0, 0)
+        ab.setSpacing(6)
+        ab.addWidget(away_icon)
+        ab.addWidget(away_label)
+        ab.addStretch(1)
+
         versus = QLabel("—")
         versus.setObjectName("versus")
         versus.setFixedWidth(22)
         versus.setAlignment(Qt.AlignCenter)
-
-        away_label = QLabel(away)
-        away_label.setObjectName("gameTeam")
-        away_label.setWordWrap(True)
 
         query = urllib.parse.quote(
             f"{home} {away} {league_domain} hockey"
@@ -696,9 +842,9 @@ class HockeyWindow(QMainWindow):
         link.setFixedWidth(20)
 
         layout.addWidget(time_label)
-        layout.addWidget(home_label, 1)
+        layout.addWidget(home_box, 1)
         layout.addWidget(versus)
-        layout.addWidget(away_label, 1)
+        layout.addWidget(away_box, 1)
         layout.addWidget(link)
 
         return row
@@ -741,6 +887,8 @@ class HockeyWindow(QMainWindow):
         return row
 
     def render_output(self, raw):
+        self._icon_cache = self._build_icon_cache()
+
         league, rows, news, games, date_label = parse_cli(raw)
 
         self.current_rows = list(rows)
