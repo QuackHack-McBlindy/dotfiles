@@ -181,25 +181,6 @@
       };
 
 
-      # 🦆 says ⮞ WEATHER
-      "custom/weather" = {
-        exec = "${pkgs.writeShellScript "waybar-weather" ''
-          weather=$(${pkgs.curl}/bin/curl -fsS --max-time 10 \
-            'https://wttr.in/Ume%C3%A5?format=%c+%t' 2>/dev/null)
-
-          case "$weather" in
-            ""|*"Unknown location"*|*"rate limited"*) weather="Weather unavailable" ;;
-          esac
-
-          ${pkgs.jq}/bin/jq -nc \
-            --arg text "󰖐 $weather" \
-            --arg tooltip "Umeå weather: $weather" \
-            '{text: $text, tooltip: $tooltip}'
-        ''}";
-        return-type = "json";
-        format      = "{}";
-        interval    = 900;
-      };
 
 
       # 🦆🏒 says ⮞ DUCKPUCK
