@@ -10,6 +10,13 @@
     nixpkgs.config.allowInsecurePredicate = pkg:
       builtins.elem (lib.getName pkg) [ "broadcom-sta" ];
 
+    boot.blacklistedKernelModules = [
+      "b43"
+      "bcma"
+      "ssb"
+      "brcmfmac"
+      "brcmsmac"
+    ];
 
 
     this = { # 🦆 duck say ⮞ this defines everythang
@@ -58,7 +65,7 @@
             wgip = "10.0.0.3";
 
             boot = {
-                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
+                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" "wl" ];
                 loader.systemd-boot.enable = true;
                 loader.efi.canTouchEfiVariables = true;
                 binfmt.emulatedSystems = [ "aarch64-linux" ];

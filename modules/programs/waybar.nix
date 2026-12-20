@@ -132,21 +132,19 @@
       "custom/weather" = {
         exec = "${pkgs.writeShellScript "waybar-weather" ''
           weather=$(${pkgs.curl}/bin/curl -fsS --max-time 10 \
-            'https://wttr.in/Umea?format=%c+%t' 2>/dev/null)
+            'https://wttr.in/Ume%C3%A5?format=%c+%t' 2>/dev/null)
 
-          if [ -z "$weather" ]; then
-            weather="󰖪 Weather unavailable"
-          fi
+          case "$weather" in
+            ""|*"Unknown location"*|*"rate limited"*) weather="Weather unavailable" ;;
+          esac
 
-          ${pkgs.jq}/bin/jq -n \
+          ${pkgs.jq}/bin/jq -nc \
             --arg text "󰖐 $weather" \
             --arg tooltip "Umeå weather: $weather" \
             '{text: $text, tooltip: $tooltip}'
         ''}";
-
         return-type = "json";
         format      = "{}";
-        tooltip     = true;
         interval    = 900;
       };
 
