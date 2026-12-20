@@ -65,16 +65,16 @@
             wgip = "10.0.0.3";
 
             boot = {
-                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" "wl" ];
+                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
                 loader.systemd-boot.enable = true;
                 loader.efi.canTouchEfiVariables = true;
                 binfmt.emulatedSystems = [ "aarch64-linux" ];
                 initrd = {
                     availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
                 };
-                extraModulePackages = [
-                    config.boot.kernelPackages.broadcom_sta
-                ];
+         #       extraModulePackages = [
+         #           config.boot.kernelPackages.broadcom_sta
+         #       ];
             };
             modules = {
                 hardware = [ "cpu/intel" "audio" ];
