@@ -92,15 +92,21 @@
       height   = 32;
       spacing  = 8;
 
+
       modules-left   = [
         "hyprland/workspaces"
+        "custom/separator"
+        "custom/separator"
         "custom/launcher"
         "custom/search"
+
       ];
       modules-center = [
         "custom/mako-history"
+        "custom/weather"
       ];
       modules-right  = [
+        "custom/transport"
         "custom/weather"
         "custom/duckpuck"
         "custom/zigduck"
@@ -109,6 +115,7 @@
         "custom/mic"
         "pulseaudio"
         "clock"
+        "custom/power"
       ];
 
 
@@ -118,6 +125,22 @@
         all-outputs    = true;
         format         = "{name}";
         on-click       = "activate";
+      };
+
+
+      # 🦆 says ⮞ NEW WORKSPACE
+      "custom/new-workspace" = {
+        exec        = "echo '+'";
+        format      = "{}";
+        on-click    = "hyprctl dispatch workspace e+1";
+        tooltip     = true;
+      };
+
+      # 🦆 says ⮞ BLANK
+      "custom/separator" = {
+        exec    = "printf '│'";
+        format  = "{}";
+        tooltip = false;
       };
 
 
@@ -145,7 +168,7 @@
             --max-depth 6 \
             . "$HOME" 2>/dev/null | \
             ${pkgs.wofi}/bin/wofi --dmenu \
-              --prompt "Search HOME..." \
+              --prompt "Search.." \
               --width 900 \
               --insensitive)
           [ -n "$result" ] && ${pkgs.xdg-utils}/bin/xdg-open "$result"
@@ -181,7 +204,28 @@
       };
 
 
+      # 🦆 says ⮞ TRANSPORT
+      "custom/transport" = {
+        exec        = "echo '󰚌'";
+        format      = "{}";
+        tooltip     = true;
+      };
 
+
+      "custom/weather" = {
+        exec = "${pkgs.writeShellScript "waybar-weather" ''
+          weather=$(${pkgs.curl}/bin/curl -fsS --connect-timeout 5 --max-time 10 \
+            'https://wttr.in/Ume%C3%A5?format=%c+%t' 2>/dev/null) || weather=""
+          [ -z "$weather" ] && weather="--"
+          case "$weather" in
+            *"Unknown location"*|*"rate limited"*) weather="--" ;;
+          esac
+          printf '{"text":"󰖐 %s","tooltip":"%s"}\n' "$weather" "$weather"
+        ''}";
+        return-type = "json";
+        format      = "{}";
+        interval    = 120;
+      };
 
       # 🦆🏒 says ⮞ DUCKPUCK
       "custom/duckpuck" = {
@@ -239,11 +283,10 @@
         interval    = 5;
       };
 
-
       # 🦆 says ⮞ NETWORK CONNECTIVITY
       network = {
         format-wifi         = "󰤨 {essid}";
-        format-ethernet     = "󰈀";
+        format-ethernet     = "󰈀 Ethernet";
         format-disconnected = "󰤭 Offline";
         on-click            = "nm-connection-editor";
       };
@@ -284,6 +327,15 @@
         format         = "{:%H:%M}";
         format-alt     = "{:%d/%m/%Y}";
         tooltip-format = "{:%A, %d %B %Y}";
+      };
+
+
+      # 🦆 says ⮞ POWER
+      "custom/power" = {
+        exec        = "echo '󰐥'";
+        format      = "{}";
+        on-click    = "${pkgs.wlogout}/bin/wlogout";
+        tooltip     = true;
       };
     };
 
@@ -388,6 +440,27 @@
         background-color: rgba(137, 220, 235, 0.25);
       }
 
+      #custom-separator {
+        padding: 0 8px;
+        color: #6c7086;
+      }
+
+      #custom-transit {
+        padding: 0 8px;
+        color: #94e2d5;
+      }
+      #custom-transit:hover {
+        background-color: rgba(148, 226, 213, 0.2);
+      }
+
+      #custom-power {
+        padding: 0 10px;
+        color: #f38ba8;
+        font-size: 15px;
+      }
+      #custom-power:hover {
+        background-color: rgba(243, 139, 168, 0.25);
+      }
     '';
 
   };}

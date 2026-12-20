@@ -95,3 +95,25 @@ window#waybar {
 #custom-search:hover {
   background-color: rgba(137, 220, 235, 0.25);
 }
+
+#custom-separator {
+  padding: 0 8px;
+  color: #6c7086;
+}
+
+#custom-transit {
+  padding: 0 8px;
+  color: #94e2d5;
+}
+#custom-transit:hover {
+  background-color: rgba(148, 226, 213, 0.2);
+}
+
+#custom-power {
+  padding: 0 10px;
+  color: #f38ba8;
+  font-size: 15px;
+}
+#custom-power:hover {
+  background-color: rgba(243, 139, 168, 0.25);
+}

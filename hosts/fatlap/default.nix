@@ -7,11 +7,26 @@
   ...
 } : {
 
+    nixpkgs.config.permittedInsecurePackages = [
+      "broadcom-sta-6.30.223.271-63-6.18.68"
+    ];
+
+    boot.blacklistedKernelModules = [
+      "b43"
+      "bcma"
+      "ssb"
+      "brcmfmac"
+      "brcmsmac"
+    ];
+
+    boot.extraModulePackages = [
+      config.boot.kernelPackages.broadcom_sta
+    ];
+
    boot = {
-     kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
+     kernelModules = [ "linux_6_12_hardened.system76-io" ];
      loader.systemd-boot.enable = true;
      loader.efi.canTouchEfiVariables = true;
-     binfmt.emulatedSystems = [ "aarch64-linux" ];
      initrd = {
        availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
      };
@@ -119,5 +134,5 @@
     # this value at the release version of the first install of this system.
     # Before changing this value read the documentation for this option
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-    # system.stateVersion = "27.05"; # Did you read the comment?
+    system.stateVersion = "27.05"; # Did you read the comment?
     }
