@@ -45,6 +45,7 @@ in {
       pkgs.wlogout
       pkgs.wl-clipboard
       pkgs.mako              # notifications
+      pkgs.quickshell
       config.this.theme.cursorTheme.package
       config.this.theme.iconTheme.package
     ] ++ config.this.theme.fonts.packages;

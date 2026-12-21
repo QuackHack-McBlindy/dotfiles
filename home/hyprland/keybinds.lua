@@ -767,3 +767,17 @@ hl.bind(
     hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
     { locked = true, repeating = true }
 )
+
+-- MICROPHONE UP
+hl.bind(
+    mod .. " + XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
+    { locked = true, repeating = true }
+)
+
+-- MICROPHONE DOWN
+hl.bind(
+    mod .. " + XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
+    { locked = true, repeating = true }
+)

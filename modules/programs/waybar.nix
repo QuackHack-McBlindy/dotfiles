@@ -95,26 +95,35 @@
 
       modules-left   = [
         "hyprland/workspaces"
-        "custom/separator"
+        "custom/new-workspace"
+        "custom/blank"
+        "custom/blank"
+        "custom/blank"
         "custom/separator"
         "custom/launcher"
         "custom/search"
+        "custom/separator"
 
       ];
       modules-center = [
         "custom/mako-history"
-        "custom/weather"
       ];
       modules-right  = [
+        "custom/separator"
         "custom/transport"
         "custom/weather"
+        "custom/separator"
         "custom/duckpuck"
         "custom/zigduck"
+        "custom/separator"
         "custom/vpn"
         "network"
+        "custom/separatoor"
         "custom/mic"
         "pulseaudio"
+        "custom/separator"
         "clock"
+        "custom/separator"
         "custom/power"
       ];
 
@@ -130,19 +139,25 @@
 
       # 🦆 says ⮞ NEW WORKSPACE
       "custom/new-workspace" = {
-        exec        = "echo '+'";
+        exec        = "printf '+'";
         format      = "{}";
         on-click    = "hyprctl dispatch workspace e+1";
         tooltip     = true;
       };
 
       # 🦆 says ⮞ BLANK
+      "custom/blank" = {
+        exec    = "printf '   '";
+        format  = "{}";
+        tooltip = false;
+      };
+
+      # 🦆 says ⮞ SEPARATOR
       "custom/separator" = {
         exec    = "printf '│'";
         format  = "{}";
         tooltip = false;
       };
-
 
       # 🦆 says ⮞ LAUNCHER
       "custom/launcher" = {
@@ -153,9 +168,9 @@
       };
 
 
-      # 🦆 says ⮞ SEARCH $HOME (looks like a field, opens wofi dmenu on click)
+      # 🦆 says ⮞ SEARCH
       "custom/search" = {
-        exec        = "echo '󰍉 Search HOME...'";
+        exec        = "echo '󰍉 Search ..'";
         format      = "{}";
         on-click    = "${pkgs.writeShellScript "waybar-search" ''
           result=$(${pkgs.fd}/bin/fd \
@@ -206,7 +221,7 @@
 
       # 🦆 says ⮞ TRANSPORT
       "custom/transport" = {
-        exec        = "echo '󰚌'";
+        exec        = "printf '󰚌'";
         format      = "{}";
         tooltip     = true;
       };
@@ -332,10 +347,10 @@
 
       # 🦆 says ⮞ POWER
       "custom/power" = {
-        exec        = "echo '󰐥'";
+        exec        = "printf '󰐥'";
         format      = "{}";
         on-click    = "${pkgs.wlogout}/bin/wlogout";
-        tooltip     = true;
+        tooltip     = false;
       };
     };
 

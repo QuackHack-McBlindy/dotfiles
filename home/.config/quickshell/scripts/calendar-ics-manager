@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ics_dir="${XDG_DOCUMENTS_DIR:-$HOME/Documents}/Calendar/ICS"
+mkdir -p "$ics_dir"
+
+case "${1:-open}" in
+  import)
+    file=$(zenity --file-selection --title="Import an ICS calendar" --file-filter="iCalendar files | *.ics" 2>/dev/null) || exit 0
+    [[ -f "$file" ]] || exit 0
+    target="$ics_dir/$(basename "$file")"
+    if [[ "$file" != "$target" ]]; then
+      cp -n -- "$file" "$target" || {
+        zenity --error --text="Could not copy the calendar file." 2>/dev/null || true
+        exit 1
+      }
+    fi
+    xdg-open "$target" >/dev/null 2>&1 &
+    ;;
+  folder)
+    xdg-open "$ics_dir" >/dev/null 2>&1 &
+    ;;
+  *)
+    gnome-calendar >/dev/null 2>&1 &
+    ;;
+esac

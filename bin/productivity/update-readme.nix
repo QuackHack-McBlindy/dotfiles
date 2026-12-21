@@ -535,7 +535,7 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
             HELP_CONTENT=$(<${helpTextFile})
 
             cat << 'EOF' > "$temp_file"
-## 🚀 **yo CLI 🦆**
+## **yo CLI**
 The yo CLI is a framework designed to execute scripts defined in the ./bin directory.
 It provides a unified interface for script execution, centralizes all help commands, and automatically validates parametrs and updates the documentation.
 
@@ -560,7 +560,7 @@ $ yo do "is pinephone overheating"
 $ yo-rs
 ```
 
-### ✨ Available Commands
+### **Available Commands**
 Set default values for your parameters to have them marked [optional]
 Add \`?\` to any command to run it in DEBUG mode
 

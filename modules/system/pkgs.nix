@@ -68,6 +68,7 @@
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [
                 pkgs.networkmanager
+                pkgs.kitty
                 pkgs.hypr_magnifier
                 pkgs.npth
                 pkgs.mpv
