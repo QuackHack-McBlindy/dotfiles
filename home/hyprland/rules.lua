@@ -125,6 +125,10 @@ hl.window_rule({
     match = { title = "Qwackify" },
     float = true,
     size = "369 429",
+    --border_size = 0,
+    --no_blur = true,
+    --no_shadow = true,
+    --no_dim = true,
     move = "337 43",
 })
 

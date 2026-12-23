@@ -1,4 +1,4 @@
-# ❄️🦯🦆 **QuackHack-McBLindy NixOS dotfiles** <br>
+d# ❄️🦯🦆 **QuackHack-McBLindy NixOS dotfiles** <br>
 
 <!-- VERSIONS_START -->
 ![CI](https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/nix.yml/badge.svg)
@@ -308,35 +308,32 @@ For a more complete feature list, see the QuickShell <a href="home/.config/quick
 
 ```markdown
 📁 dotfiles/home/.config/quickshell/
-
-├── 📝 media-cava.conf
-├── 📝 media-config.json
-├── 📝 media-popup-config.json
-├── 📝 notification-config.json
-├── 📝 notification-history.json
-├── 📝 README.md
-├── 📝 shell.qml
-├── 📝 shortcut-config.json
+├── media-cava.conf
+├── shell.qml
 ├── 📁 components/
-│   ├── 📝 AudioControl.qml
-│   ├── 📝 BrightnessControl.qml
-│   ├── 📝 CalendarControl.qml
-│   ├── 📝 MediaPlayerPopup.qml
-│   ├── 📝 NetworkControl.qml
-│   ├── 📝 NotificationCenter.qml
-│   ├── 📝 OverviewLogic.js
-│   ├── 📝 SearchResults.qml
-│   ├── 📝 TransportWindow.qml
-│   ├── 📝 WeatherControl.qml
-│   ├── 📝 WeatherStatTile.qml
-│   ├── 📝 WorkspaceButton.qml
-│   └── 📝 WorkspaceOverview.qml
+│   ├── AudioControl.qml
+│   ├── BrightnessControl.qml
+│   ├── CalendarControl.qml
+│   ├── LogoutButton.qml
+│   ├── MediaPlayerPopup.qml
+│   ├── NetworkControl.qml
+│   ├── NotificationCenter.qml
+│   ├── OverviewLogic.js
+│   ├── PlaylistWindow.qml
+│   ├── SearchResults.qml
+│   ├── TransportWindow.qml
+│   ├── WeatherControl.qml
+│   ├── WeatherStatTile.qml
+│   ├── WorkspaceButton.qml
+│   └── WorkspaceOverview.qml
+├── 📁 icons/
 ├── 📁 modules/
-│   ├── 📝 DuckBar.qml
-│   └── 📝 ShortcutBar.qml
+│   ├── DuckBar.qml
+│   ├── ShortcutBar.qml
+│   └── WLoutout.qml
 └── 📁 scripts/
-    ├── 📝 calendar-ics-manager
-    └── 📝 connect-wifi.py
+    ├── calendar-ics-manager
+    └── connect-wifi.py
 ```
 
 
@@ -353,12 +350,12 @@ An Lua validation check is performed from here on every system rebuild.<br>
 
 ```markdown
 📁 dotfiles/home/hyprland/
-├── 📝  animations.lua
-├── 📝  gaps.lua
-├── 📝  hyprland.lua
-├── 📝  keybinds.lua
-├── 📝  rules.lua
-└── 📝  settings.lua
+├── animations.lua
+├── gaps.lua
+├── hyprland.lua
+├── keybinds.lua
+├── rules.lua
+└── settings.lua
 ```
 
 

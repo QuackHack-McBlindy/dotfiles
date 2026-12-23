@@ -471,15 +471,21 @@ in {
     };
   };
 
+
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
-      environment.etc."my-notifications/config.json".source =
-        jsonFormat.generate "notifications.json" jsonConfig;
+      file.".config/quickshell/media-config.json" =
+        toString (jsonFormat.generate "media-config.json" {
+          defaultPlaylist = config.qs.playlist;
+        });
+
+      file.".config/quickshell/notification-config.json" =
+        toString (jsonFormat.generate "notifications.json" jsonConfig);
     })
 
     {
-      environment.etc."my-shortcuts/config.json".source =
-        jsonFormat.generate "shortcuts.json" shortcutsConfig;
+      file.".config/quickshell/shortcut-config.json" =
+        toString (jsonFormat.generate "shortcuts.json" shortcutsConfig);
     }
 
   ];}

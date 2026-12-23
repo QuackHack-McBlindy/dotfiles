@@ -1,7 +1,7 @@
 {
   "this.home": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/home.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/home.nix"
     ],
     "description": "Directory to mirror to home directory",
     "loc": [
@@ -13,7 +13,7 @@
   },
   "this.host.boot": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -30,7 +30,7 @@
   },
   "this.host.headless": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -51,7 +51,7 @@
   },
   "this.host.hostname": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -72,7 +72,7 @@
   },
   "this.host.interface": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -93,7 +93,7 @@
   },
   "this.host.ip": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -114,7 +114,7 @@
   },
   "this.host.keys.privateKeys": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -136,7 +136,7 @@
   },
   "this.host.keys.publicKeys": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -158,7 +158,7 @@
   },
   "this.host.modules.hardware": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -180,7 +180,7 @@
   },
   "this.host.modules.networking": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -202,7 +202,7 @@
   },
   "this.host.modules.programs": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -224,7 +224,7 @@
   },
   "this.host.modules.services": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -246,7 +246,7 @@
   },
   "this.host.modules.system": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -268,7 +268,7 @@
   },
   "this.host.modules.virtualisation": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -290,7 +290,7 @@
   },
   "this.host.openTCP": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -311,7 +311,7 @@
   },
   "this.host.openUDP": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -332,7 +332,7 @@
   },
   "this.host.system": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -353,7 +353,7 @@
   },
   "this.host.wgip": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -374,7 +374,7 @@
   },
   "this.installer": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -394,7 +394,7 @@
   },
   "this.theme.cursorTheme": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -411,7 +411,7 @@
   },
   "this.theme.cursorTheme.name": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -429,7 +429,7 @@
   },
   "this.theme.cursorTheme.package": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -447,7 +447,7 @@
   },
   "this.theme.cursorTheme.size": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -465,7 +465,7 @@
   },
   "this.theme.enable": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/system/gtk.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/modules/system/gtk.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -486,7 +486,7 @@
   },
   "this.theme.fonts": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -503,7 +503,7 @@
   },
   "this.theme.fonts.monospace": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -521,7 +521,7 @@
   },
   "this.theme.fonts.packages": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -539,7 +539,7 @@
   },
   "this.theme.fonts.system": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -557,7 +557,7 @@
   },
   "this.theme.gtkSettings": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/system/gtk.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/modules/system/gtk.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -574,7 +574,7 @@
   },
   "this.theme.iconTheme": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -591,7 +591,7 @@
   },
   "this.theme.iconTheme.name": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -609,7 +609,7 @@
   },
   "this.theme.iconTheme.package": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -627,7 +627,7 @@
   },
   "this.theme.name": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -644,11 +644,11 @@
   },
   "this.theme.styles": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/themes/css/gtk.css"
+      "text": "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/modules/themes/css/gtk.css"
     },
     "description": "Resolved path to theme CSS file",
     "loc": [
@@ -661,11 +661,11 @@
   },
   "this.theme.wallpaper": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/home/.background-image.png"
+      "text": "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/home/.background-image.png"
     },
     "description": "Path to wallpaper",
     "loc": [
@@ -678,7 +678,7 @@
   },
   "this.user": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -694,7 +694,7 @@
   },
   "this.user.builder.enable": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -712,7 +712,7 @@
   },
   "this.user.builder.sshKeys": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -730,7 +730,7 @@
   },
   "this.user.enable": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -751,7 +751,7 @@
   },
   "this.user.i18n": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -772,7 +772,7 @@
   },
   "this.user.me.discord": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -794,7 +794,7 @@
   },
   "this.user.me.dotfilesDir": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -816,7 +816,7 @@
   },
   "this.user.me.email": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -838,7 +838,7 @@
   },
   "this.user.me.extraGroups": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -856,7 +856,7 @@
   },
   "this.user.me.hashedPassword": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -874,7 +874,7 @@
   },
   "this.user.me.matrix": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -896,7 +896,7 @@
   },
   "this.user.me.mobileDevices": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -914,7 +914,7 @@
   },
   "this.user.me.mobileDevices.<name>.pubkey": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "description": "WireGuard public key for the device",
     "loc": [
@@ -930,7 +930,7 @@
   },
   "this.user.me.mobileDevices.<name>.wgip": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "description": "WireGuard IP address for the device",
     "loc": [
@@ -946,7 +946,7 @@
   },
   "this.user.me.name": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -968,7 +968,7 @@
   },
   "this.user.me.repo": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -990,7 +990,7 @@
   },
   "this.user.yubikey.enable": {
     "declarations": [
-      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+      "/nix/store/v31zbpfnjszwq047b7lji5wpfp633fng-source/options/this.nix"
     ],
     "default": {
       "_type": "literalExpression",

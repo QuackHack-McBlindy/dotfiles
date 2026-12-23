@@ -1,7 +1,7 @@
 {
   "qs.idleOpacity": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -21,7 +21,7 @@
   },
   "qs.notifications.appColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -42,7 +42,7 @@
   },
   "qs.notifications.background": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -63,7 +63,7 @@
   },
   "qs.notifications.bodyColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -84,7 +84,7 @@
   },
   "qs.notifications.borderColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -105,7 +105,7 @@
   },
   "qs.notifications.enable": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -126,7 +126,7 @@
   },
   "qs.notifications.excludeTransient": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -147,7 +147,7 @@
   },
   "qs.notifications.excludedApps": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -168,7 +168,7 @@
   },
   "qs.notifications.excludedDesktopEntries": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -189,7 +189,7 @@
   },
   "qs.notifications.foreground": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -210,7 +210,7 @@
   },
   "qs.notifications.historyAppFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -231,7 +231,7 @@
   },
   "qs.notifications.historyBackground": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -252,7 +252,7 @@
   },
   "qs.notifications.historyBodyFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -273,7 +273,7 @@
   },
   "qs.notifications.historyCardBackground": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -294,7 +294,7 @@
   },
   "qs.notifications.historyCardBorder": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -315,7 +315,7 @@
   },
   "qs.notifications.historyCardPadding": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -336,7 +336,7 @@
   },
   "qs.notifications.historyCardRadius": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -357,7 +357,7 @@
   },
   "qs.notifications.historyCardSpacing": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -378,7 +378,7 @@
   },
   "qs.notifications.historyForeground": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -399,7 +399,7 @@
   },
   "qs.notifications.historyHeight": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -420,7 +420,7 @@
   },
   "qs.notifications.historyLimit": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -441,7 +441,7 @@
   },
   "qs.notifications.historyMetaFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -462,7 +462,7 @@
   },
   "qs.notifications.historyMinHeight": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -483,7 +483,7 @@
   },
   "qs.notifications.historyMinWidth": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -504,7 +504,7 @@
   },
   "qs.notifications.historyMutedColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -525,7 +525,7 @@
   },
   "qs.notifications.historyPadding": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -546,7 +546,7 @@
   },
   "qs.notifications.historySeparatorColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -567,7 +567,7 @@
   },
   "qs.notifications.historySpacing": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -588,7 +588,7 @@
   },
   "qs.notifications.historyTitleFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -609,7 +609,7 @@
   },
   "qs.notifications.historyUrgentBorder": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -630,7 +630,7 @@
   },
   "qs.notifications.historyWidth": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -651,7 +651,7 @@
   },
   "qs.notifications.mutedColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -672,7 +672,7 @@
   },
   "qs.notifications.popupAppFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -693,7 +693,7 @@
   },
   "qs.notifications.popupBodyFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -714,7 +714,7 @@
   },
   "qs.notifications.popupHeight": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -735,7 +735,7 @@
   },
   "qs.notifications.popupMetaFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -756,7 +756,7 @@
   },
   "qs.notifications.popupPadding": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -777,7 +777,7 @@
   },
   "qs.notifications.popupRadius": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -798,7 +798,7 @@
   },
   "qs.notifications.popupRight": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -819,7 +819,7 @@
   },
   "qs.notifications.popupSpacing": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -840,7 +840,7 @@
   },
   "qs.notifications.popupTitleFontSize": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -861,7 +861,7 @@
   },
   "qs.notifications.popupTop": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -882,7 +882,7 @@
   },
   "qs.notifications.popupWidth": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -903,7 +903,7 @@
   },
   "qs.notifications.soundFile": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -924,7 +924,7 @@
   },
   "qs.notifications.timeout": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -945,7 +945,7 @@
   },
   "qs.notifications.urgentBorderColor": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -966,7 +966,7 @@
   },
   "qs.playlist": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -986,7 +986,7 @@
   },
   "qs.shortcuts": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1006,7 +1006,7 @@
   },
   "qs.shortcuts.*.children": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1028,7 +1028,7 @@
   },
   "qs.shortcuts.*.command": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1050,7 +1050,7 @@
   },
   "qs.shortcuts.*.icon": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1072,7 +1072,7 @@
   },
   "qs.shortcuts.*.path": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1094,7 +1094,7 @@
   },
   "qs.shortcuts.*.text": {
     "declarations": [
-      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+      "/nix/store/lsg50bwy6hi6h1q2qqcikhhs6nvqgv0n-source/options/qs.nix"
     ],
     "description": "Display name shown for the shortcut.",
     "example": {

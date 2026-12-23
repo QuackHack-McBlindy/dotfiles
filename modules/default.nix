@@ -25,6 +25,7 @@ in {
       ./../options
       ./security.nix
       ./this.nix
+      ./qs.nix
       ./myHouse.nix
       ./pokemon.nix
       ./blog.nix
