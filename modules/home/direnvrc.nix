@@ -16,15 +16,15 @@ in {
     fi
 
     _realpath() {
-        [[ $1 = /* ]] && echo "$1" || echo "$PWD/${1#./}"
+        [[ $1 = /* ]] && echo "$1" || echo "$PWD/''${1#./}"
     }
 
     layout_python-venv() {
-        local python=${1:-python3}
+        local python=''${1:-python3}
         [[ $# -gt 0 ]] && shift
         unset PYTHONHOME
         if [[ -n $VIRTUAL_ENV ]]; then
-            VIRTUAL_ENV=$(_realpath "${VIRTUAL_ENV}")
+            VIRTUAL_ENV=$(_realpath "''${VIRTUAL_ENV}")
         else
             local python_version
             python_version=$("$python" -c "import platform; print(platform.python_version())")

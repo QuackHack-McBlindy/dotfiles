@@ -12,9 +12,66 @@
 -- APPLICATION REGISTRYT
 --===============================--
 
-
-
 apps = {
+    --─────────────────────────────────
+    -- QUICKSHELL WINDOWS
+    notifications = {
+        class = { "org.quickshell" },
+        title = "Quack Notification History",
+        process = "Quack Notification History",
+        command = "quack-notification-history",
+    },
+
+    qwackify = {
+        class = { "org.quickshell" },
+        title = "Qwackify",
+        process = "Qwackify",
+        command = "Qwackify",
+    },
+
+    playlist = {
+        class = { "org.quickshell" },
+        title = "Qwackify Playlist",
+        process = "Qwackify Playlist",
+        command = "Qwackify Playlist",
+    },
+
+    search = {
+        class = { "org.quickshell" },
+        title = "Quack Search",
+        process = "Quack Search",
+        command = "quack-search",
+    },
+
+    calendar = {
+        class = { "org.quickshell" },
+        title = "Quack Calendar",
+        process = "Quack Calendar",
+        command = "quack-calendar",
+    },
+
+    network = {
+        class = { "org.quickshell" },
+        title = "Quack Network",
+        process = "Quack Network",
+        command = "quack-network",
+    },
+
+    weather = {
+        class = { "org.quickshell" },
+        title = "Quack Weather",
+        process = "Quack Weather",
+        command = "quack-weather",
+    },
+
+    trafiklab = {
+        class = { "org.quickshell" },
+        title = "Quack TrafikLab",
+        process = "Quack TrafikLab",
+        command = "quack-trafiklab",
+    },
+
+    --─────────────────────────────────
     ghostty = {
         class = { "com.mitchellh.ghostty" },
         title = "hyprctl clients",
@@ -257,6 +314,48 @@ function openOrFocus(name)
 end
 
 
+
+
+--===============================--
+-- OPEN OR FOCUS VARIABLE
+--===============================--
+
+function openOrFocusVar(command)
+    if not command or command == "" then
+        return
+    end
+
+    local executable = command:match("^%s*([^%s]+)")
+    executable = executable:match("([^/]+)$")
+
+    -- CHECK EXISTING WINDOWS
+    for _, win in ipairs(hl.get_windows()) do
+        if (win.class or ""):lower() == executable:lower()
+        or (win.initial_class or ""):lower() == executable:lower()
+        or (win.title or ""):lower():find(executable:lower(), 1, true) then
+            focus(win)
+            return
+        end
+    end
+
+    -- WAIT FOR NEW WINDOW
+    local subscription
+
+    subscription = hl.on("window.open", function(win)
+        if (win.class or ""):lower() == executable:lower()
+        or (win.initial_class or ""):lower() == executable:lower()
+        or (win.title or ""):lower():find(executable:lower(), 1, true) then
+            subscription:remove()
+            focus(win)
+        end
+    end)
+
+    -- LAUNCH COMMAND
+    hl.exec_cmd("uwsm app -- " .. command)
+end
+
+
+
 --===============================--
 -- OPEN OR MAXIMIZE
 --===============================--
@@ -394,7 +493,7 @@ hl.bind(
     mod .. " + E",
     function()
         zoom(1)
-        launch("editor")
+        launch("gedit")
     end
 )
 
@@ -431,6 +530,7 @@ hl.bind(
 -- FIREFOX [CTRL + W]
 hl.bind("CTRL + W", function()
     _G.openOrMaximize("firefox")
+    --openOrFocusVar(os.getenv("BROWSER"))
     zoom(4)
 end)
 
@@ -450,10 +550,24 @@ hl.bind("section", function()
     zoom(1)
 end)
 
+hl.bind("CTRL + G", function()
+    openOrFocusVar(os.getenv("TERMINAL"))
+    zoom(1)
+end)
+
+
+
+-- QWACKIFY [CTRL + SHIFT + Q]
+hl.bind("CTRL + SHIFT + Q", function()
+    hl.exec_cmd("qs ipc call duckbar toggleMedia")
+    zoom(1)
+end)
+
 --─────────────────────────────────
 -- EDITOR [CTRL + E]
 hl.bind("CTRL + E", function()
-    openOrFocus("editor")
+    openOrFocus("gedit")
+    --openOrFocusVar(os.getenv("EDITOR"))
     zoom(4)
 end)
 
@@ -468,12 +582,14 @@ end)
 -- THUNAR: DOTFILES [CTRL + SHIFT + D]
 hl.bind("CTRL + SHIFT + D", function()
     openOrFocus("thunar")
+    --openOrFocusVar(os.getenv("FILE_MANAGER"))
     zoom(3)
 end)
 
 -- THUNAR: HOME [CTRL + H]
 hl.bind("CTRL + H", function()
     openOrFocus("thunar")
+    --openOrFocusVar(os.getenv("FILE_MANAGER"))
     zoom(3)
 end)
 
@@ -774,6 +890,7 @@ hl.bind(
     hl.dsp.exec_cmd("wpctl set-volume -l '1.0' @DEFAULT_AUDIO_SINK@ 6%-"),
     { locked = true, repeating = true }
 )
+
 
 -- MICROPHONE DOWN
 hl.bind(

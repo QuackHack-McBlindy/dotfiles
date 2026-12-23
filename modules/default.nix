@@ -32,6 +32,7 @@ in {
         (importModulesRecursive ./hardware)       ++
         (importModulesRecursive ./system)         ++
         (importModulesRecursive ./networking)     ++
+        (importModulesRecursive ./home)           ++
         (importModulesRecursive ./services)       ++
         (importModulesRecursive ./programs)       ++
         (importModulesRecursive ./themes)         ++

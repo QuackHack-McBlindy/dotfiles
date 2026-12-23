@@ -24,5 +24,6 @@ in {
     imports = [
       ./this.nix
       ./home.nix
+      ./qs.nix
 
     ];}

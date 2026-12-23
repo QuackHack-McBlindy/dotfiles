@@ -38,6 +38,7 @@ in {
         # 🦆 duck say ⮞ CONFIG THIS MACHINE
         host = {
             system    = "x86_64-linux";
+            headless  = true;
             hostname  = "nasty";
             interface = [ "enp3s0" ];
             ip        = "192.168.1.28";

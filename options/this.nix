@@ -184,6 +184,13 @@ in {
         description = "System hostname";
       };
 
+      headless = mkOption {
+        type = types.bool;
+        example = true;
+        default = false;
+        description = "Wether this host is a headless server";
+      };
+
       interface = mkOption {
         type = types.listOf types.str;
         example = [ "enp119s0" ];

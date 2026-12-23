@@ -1,0 +1,1113 @@
+{
+  "qs.idleOpacity": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "35"
+    },
+    "description": "Opacity percentage applied to shortcuts while idle.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "50"
+    },
+    "loc": [
+      "qs",
+      "idleOpacity"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.appColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#89dceb\""
+    },
+    "description": "Text color used for application names in notification popups.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#94e2d5\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "appColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.background": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1e1e2e\""
+    },
+    "description": "Background color of notification popups in hexadecimal format.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#181825\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.bodyColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#bac2de\""
+    },
+    "description": "Text color used for notification body content.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#a6adc8\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "bodyColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.borderColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#554b89b4\""
+    },
+    "description": "Border color applied to standard notification popups.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#585b70\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "borderColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.enable": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "description": "Whether to generate and install the notification configuration file.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "qs.notifications.excludeTransient": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "description": "Whether transient notifications should be excluded from notification handling.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "excludeTransient"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "qs.notifications.excludedApps": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "List of application names excluded from displaying notifications.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"firefox\"\n  \"discord\"\n  \"spotify\"\n]"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "excludedApps"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "qs.notifications.excludedDesktopEntries": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "List of desktop entry identifiers excluded from displaying notifications.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"org.mozilla.firefox.desktop\"\n  \"discord.desktop\"\n]"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "excludedDesktopEntries"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "qs.notifications.foreground": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#cdd6f4\""
+    },
+    "description": "Primary foreground color used for notification popup text.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#f5e0dc\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyAppFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "12"
+    },
+    "description": "Font size in pixels used for application names in notification history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "13"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyAppFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyBackground": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1e1e2e\""
+    },
+    "description": "Background color of the notification history window in hexadecimal format.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#181825\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyBackground"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyBodyFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "13"
+    },
+    "description": "Font size in pixels used for notification body text in history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "14"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyBodyFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyCardBackground": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#242436\""
+    },
+    "description": "Background color of individual notification history cards in hexadecimal format.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#313244\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyCardBackground"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyCardBorder": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#38394e\""
+    },
+    "description": "Border color applied to standard notification history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#45475a\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyCardBorder"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyCardPadding": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "12"
+    },
+    "description": "Internal padding of individual notification history cards in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "14"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyCardPadding"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyCardRadius": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "11"
+    },
+    "description": "Corner radius of individual notification history cards in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "14"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyCardRadius"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyCardSpacing": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "9"
+    },
+    "description": "Vertical spacing between notification cards in the history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "12"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyCardSpacing"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyForeground": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#cdd6f4\""
+    },
+    "description": "Primary foreground color used for text in the notification history window.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#f5e0dc\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyForeground"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyHeight": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "820"
+    },
+    "description": "Preferred height of the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "900"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyHeight"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyLimit": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "500"
+    },
+    "description": "Maximum number of notifications retained in the notification history.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "250"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyLimit"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyMetaFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "10"
+    },
+    "description": "Font size in pixels used for timestamps and secondary metadata in history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "11"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyMetaFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyMinHeight": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "420"
+    },
+    "description": "Minimum allowed height of the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "400"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyMinHeight"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyMinWidth": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "520"
+    },
+    "description": "Minimum allowed width of the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "480"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyMinWidth"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyMutedColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#6c7086\""
+    },
+    "description": "Muted text color used for secondary information in notification history.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#7f849c\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyMutedColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyPadding": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "22"
+    },
+    "description": "Internal padding of the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "24"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyPadding"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historySeparatorColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#45475a\""
+    },
+    "description": "Color of separators between sections or elements in the notification history window.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#585b70\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historySeparatorColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historySpacing": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "14"
+    },
+    "description": "Spacing between major elements in the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "16"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historySpacing"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyTitleFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "17"
+    },
+    "description": "Font size in pixels used for notification titles in history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "18"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyTitleFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.historyUrgentBorder": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#6b354b\""
+    },
+    "description": "Border color applied to urgent notification history cards.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#f38ba8\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyUrgentBorder"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.historyWidth": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "720"
+    },
+    "description": "Preferred width of the notification history window in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "800"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "historyWidth"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.mutedColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#6c7086\""
+    },
+    "description": "Muted text color used for secondary notification information.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#7f849c\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "mutedColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.popupAppFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "14"
+    },
+    "description": "Font size in pixels used for application names in notification popups.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "13"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupAppFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupBodyFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "17"
+    },
+    "description": "Font size in pixels used for notification body text.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "16"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupBodyFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupHeight": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "230"
+    },
+    "description": "Maximum height of notification popups in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "250"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupHeight"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupMetaFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "11"
+    },
+    "description": "Font size in pixels used for notification metadata and timestamps.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "10"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupMetaFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupPadding": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "24"
+    },
+    "description": "Internal padding of notification popups in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "20"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupPadding"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupRadius": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "18"
+    },
+    "description": "Corner radius of notification popups in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "12"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupRadius"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupRight": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "24"
+    },
+    "description": "Distance in pixels between the notification popup and the right edge of the screen.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "32"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupRight"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupSpacing": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "12"
+    },
+    "description": "Spacing between elements inside notification popups in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "16"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupSpacing"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupTitleFontSize": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "24"
+    },
+    "description": "Font size in pixels used for notification titles.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "22"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupTitleFontSize"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupTop": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "48"
+    },
+    "description": "Distance in pixels between the notification popup and the top edge of the screen.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "32"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupTop"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.popupWidth": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "560"
+    },
+    "description": "Width of notification popups in pixels.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "600"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "popupWidth"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.soundFile": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"/home/pungkula/dotfiles/modules/themes/sounds/quack.mp3\""
+    },
+    "description": "Path to the audio file played when a notification is received.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"/home/myUser/.config/sounds/notification.mp3\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "soundFile"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.notifications.timeout": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "9000"
+    },
+    "description": "Duration in milliseconds before a notification popup automatically disappears.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "5000"
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "timeout"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "qs.notifications.urgentBorderColor": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#f38ba8\""
+    },
+    "description": "Border color used to visually distinguish urgent notifications.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"#eba0ac\""
+    },
+    "loc": [
+      "qs",
+      "notifications",
+      "urgentBorderColor"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.playlist": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"/Pool/favourites.m3u\""
+    },
+    "description": "Path to the M3U playlist automatically loaded by the media player.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"/home/myUser/Music/playlists/favourites.m3u\""
+    },
+    "loc": [
+      "qs",
+      "playlist"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.shortcuts": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "List of application shortcuts and nested folders, including their display names, icons, commands, and associated paths.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  {\n    children = [ ];\n    command = \"firefox\";\n    icon = \"firefox\";\n    path = null;\n    text = \"Browser\";\n  }\n  {\n    children = [ ];\n    command = null;\n    icon = \"folder\";\n    path = \"/home/myUser/Files\";\n    text = \"Files\";\n  }\n]"
+    },
+    "loc": [
+      "qs",
+      "shortcuts"
+    ],
+    "readOnly": false,
+    "type": "list of (submodule)"
+  },
+  "qs.shortcuts.*.children": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Nested shortcuts used to create hierarchical shortcut folders and submenus.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  {\n    children = [ ];\n    command = null;\n    icon = \"folder-download\";\n    path = \"/home/myUser/Downloads\";\n    text = \"Downloads\";\n  }\n]"
+    },
+    "loc": [
+      "qs",
+      "shortcuts",
+      "*",
+      "children"
+    ],
+    "readOnly": false,
+    "type": "list of attribute set of anything"
+  },
+  "qs.shortcuts.*.command": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "null"
+    },
+    "description": "Optional shell command executed when the shortcut is activated.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"firefox\""
+    },
+    "loc": [
+      "qs",
+      "shortcuts",
+      "*",
+      "command"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "qs.shortcuts.*.icon": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"\""
+    },
+    "description": "Icon name or path displayed alongside the shortcut.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"firefox\""
+    },
+    "loc": [
+      "qs",
+      "shortcuts",
+      "*",
+      "icon"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "qs.shortcuts.*.path": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "null"
+    },
+    "description": "Optional filesystem path associated with the shortcut.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"/home/myUser/Downloads\""
+    },
+    "loc": [
+      "qs",
+      "shortcuts",
+      "*",
+      "path"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "qs.shortcuts.*.text": {
+    "declarations": [
+      "/nix/store/ym07sfpib1qqaxnpqzgkq8dyhb1k2g7r-source/options/qs.nix"
+    ],
+    "description": "Display name shown for the shortcut.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"Web Browser\""
+    },
+    "loc": [
+      "qs",
+      "shortcuts",
+      "*",
+      "text"
+    ],
+    "readOnly": false,
+    "type": "string"
+  }
+}

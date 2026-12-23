@@ -19,7 +19,7 @@ in {
         hide = "firejail --net=tornet bash";
         mp3 = "find /Pool/Music -type f -name '*.mp3' | fzf | xargs mpg123";
         psx = "ps aux | fzf --preview 'echo {} | awk '\\''{print $2}'\\'' | xargs -I {} ps --pid {}'";
-        "ls --code" = "nix-shell -p eza --run 'eza --code'";
+        "lsc" = "nix-shell -p eza --run 'eza --code'";
         ls = "lsd --tree --depth 1";
         ls2 = "lsd --tree --depth 2";
         ls3 = "lsd --tree --depth 3";
@@ -37,6 +37,7 @@ in {
         dcu = "docker compose up";
         dcd = "docker compose down";
         pyweb = "python -m http.server 8000";
+        matrix = "nix-shell -p cmatrix --run 'cmatrix'";
       };
 
       interactiveShellInit = ''

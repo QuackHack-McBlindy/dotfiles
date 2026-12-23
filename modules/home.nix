@@ -82,25 +82,34 @@ in {
       system.activationScripts.simpleFiles = {
         text = concatStringsSep "\n" (mapAttrsToList (path: content:
           let
-            fullPath = "${homeBase}/${path}";
+            fullPath = "${config.users.users.${config.this.user.me.name}.home}/${path}";
             dir      = dirOf fullPath;
             username = config.this.user.me.name;
 
-            isStore = builtins.isPath content;
-            src     = if isStore
-                      then toString content
-                      else toString (pkgs.writeText "file-${sanitize path}" content);
-            mode    = if isStore then "644" else "600";
+            isStore =
+              builtins.isPath content
+              || builtins.getContext content != {};
+
+            src =
+              if isStore
+              then toString content
+              else toString (pkgs.writeText "file-${sanitize path}" content);
+
+            mode = if isStore then "644" else "600";
           in ''
-            mkdir -p "${dir}"
-            rm -f "${fullPath}"
-            cp -f "${src}" "${fullPath}"
-            chown "${username}:users" "${fullPath}"
-            chmod ${mode} "${fullPath}"
-            echo "🦆 duck say ⮞ Created file: ${fullPath}"
+            ${pkgs.coreutils}/bin/mkdir -p "${dir}"
+            ${pkgs.coreutils}/bin/install \
+              -o "${username}" \
+              -g "users" \
+              -m "${mode}" \
+              "${src}" \
+              "${fullPath}"
+
+            ${pkgs.coreutils}/bin/echo "🦆 duck say ⮞ Created file: ${fullPath}"
           ''
         ) config.file);
-        deps = [];
+
+        deps = [ "users" ];
       };
 
 
@@ -164,8 +173,10 @@ in {
       # 🦆 say ⮞ Set user variiables quack
       environment.variables = {
         BROWSER = "firefox-esr";
-        EDITOR = "nano";
+        EDITOR = "gedit";
         TERMINAL = "ghostty";
+        FILE_MANAGER = "thunar";
+
         QT_QPA_PLATFORMTHEME = "gtk4";
         QT_SCALE_FACTOR = "1";
         MOZ_ENABLE_WAYLAND = "1";

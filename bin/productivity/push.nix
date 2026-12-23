@@ -84,10 +84,37 @@
             exit 1
           fi
 
+
           TAG_NAME="$HOSTNAME-generation-$GEN_NUMBER"
 
           COMMIT_MSG="Autocommit: Generation $GEN_NUMBER"
           cd "$DOTFILES_DIR"
+
+          # 🦆 says ⮞ Run pre-commit hooks
+          echo -e "\033[1;34m🔧 Running pre-commit hooks...\033[0m"
+
+          echo -e "\033[1;34m📋 Updating script options...\033[0m"
+          bash "$flake/hooks/get-options.sh" || {
+            echo -e "\033[1;31m❌ Failed to update script options!\033[0m"
+            play_fail
+            exit 1
+          }
+
+          echo -e "\033[1;34m📚 Building documentation...\033[0m"
+          python "$flake/hooks/build-docs.py" || {
+            echo -e "\033[1;31m❌ Failed to build documentation!\033[0m"
+            play_fail
+            exit 1
+          }
+
+          echo -e "\033[1;34m⭐ Updating star history...\033[0m"
+          bash "$flake/hooks/star-history.sh" || {
+            echo -e "\033[1;31m❌ Failed to update star history!\033[0m"
+            play_fail
+            exit 1
+          }
+
+          echo -e "\033[1;32m✅ All pre-commit hooks completed successfully!\033[0m"
 
           if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
             echo -e "\033[1;33m⚡ Initializing new Git repository\033[0m"

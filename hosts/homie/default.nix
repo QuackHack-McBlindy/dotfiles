@@ -34,6 +34,7 @@
         # 🦆 duck say ⮞ CONFIG THE MACHINE
         host = {
             system    = "x86_64-linux";
+            headless  = true;
             hostname  = "homie";
             interface = [ "eno1" ];
             ip        = "192.168.1.211";

@@ -62,6 +62,7 @@
         # 🦆 duck say ⮞ define diz machine
         host = {
             system    = "x86_64-linux";
+            headless  = false;
             hostname  = "desktop";
             interface = [ "enp119s0" ]; # 🦆 duck say ⮞ don't forget your card yo
             ip        = "192.168.1.111";

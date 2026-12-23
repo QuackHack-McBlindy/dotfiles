@@ -73,6 +73,7 @@
         # 🦆 duck say ⮞ CONFIG THIS MACHINE
         host = {
             system = "x86_64-linux";
+            headless  = false;
             hostname = "fatlap";
             interface = [ "enp4s0" ];
             ip = "192.168.1.254";

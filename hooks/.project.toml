@@ -1,0 +1,201 @@
+# project.toml — configuration for hooks/build-docs.py
+[options]
+include = ["this", "qs"]
+
+[project]
+name        = "QuackHack-McBLindy dotfiles options"
+url         = "https://QuackHack-McBlindy.com"
+url_label   = "QuackHack-McBlindy.com"
+description = '''
+<p>
+  <strong>{name}</strong> option documentation.
+  <br>
+  The options on this website are automatically generated on every push.
+</p>
+
+<p>
+  Use the <strong>search box</strong> on the left to filter options,
+  or click any group to expand it and browse the tree.
+</p>
+
+<p>
+  The option <code>config.this</code> configures home directory, user,
+  host and theme settings.
+  <br>
+  Modules are dynamically evaluated for each host.
+</p>
+
+<p>
+  The option <code>config.qs</code> provides optional QuickShell desktop
+  settings, such as notifications.
+</p>
+
+<hr>
+
+<h3>Build automated, offline USB installer</h3>
+
+<pre><code>nix run github:QuackHack-McBLindy/nixos-anytime -- \
+  --user "pungkula" \
+  --host "&lt;hostname&gt;" \
+  --flake "github:QuackHack-McBLindy/dotfiles" \
+  --secret-path "/var/lib/sops-nix/age.age" \
+  --secret-file "/var/lib/sops-nix/age.age"</code></pre>
+
+<h3>Write the resulting ISO to a USB drive</h3>
+
+<pre><code>sudo dd if="$(readlink -f ./result/iso/*.iso)" \
+  of=/dev/sdX \
+  bs=4M \
+  status=progress \
+  oflag=sync</code></pre>
+'''
+
+quick_start_config = '''
+{
+# dotfiles/hosts/desktop/default.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+{ # 🦆 duck say ⮞ diz iz my main machine & waz my entry 4 da steelseries world championship build contest
+  config, # 🦆 duck say ⮞ 2 much pc 4 a simple duck like me - basically sittin' on 3 horses here
+  lib,
+  pkgs,
+  self,
+  ...
+} : {
+
+    # 🦆 duck say ⮞ this module
+    this = { # 🦆 duck say ⮞ this defines everythang
+        home  = ./../../home; # 🦆 duck say ⮞ nix store home path
+        theme = { # 🦆 duck say ⮞ themez
+            name        = "gtk.css";
+            iconTheme   = {
+                name    = "Papirus-Dark";
+                package = pkgs.papirus-icon-theme;
+            };
+            cursorTheme = {
+                #name    = "Bibata-Modern-Classic";
+                name    = "Bibata-Modern-Classic-Hyprcursor";
+                package = pkgs.bibata-cursors;
+                size    = 16;
+            };
+            fonts         = {
+                system    = "Fira Sans";
+                monospace = "Fira Code";
+                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code ];
+            };
+        };
+
+        # 🦆 duck say ⮞ userz
+        user = {
+            enable      = true;
+            me          = { # 🦆 duck say ⮞ USER
+                name        = "pungkula";
+                repo        = "git@github.com:QuackHack-McBlindy/dotfiles.git";
+                discord     = "https://discordapp.com/users/675530282849533952";
+                matrix      = "https://matrix.to/#/@quackhack-mcblindy:matrix.org";
+                email       = "isthisrandomenough@protonmail.com";
+                dotfilesDir = "/home/${config.this.user.me.name}/dotfiles";
+                extraGroups = [
+                  "networkmanager" "wheel" "dialout" "docker" "dockeruser" "zigduck"
+                  "users" "pungkula" "adbusers" "audio" "2000" "i2c" "input" "mqtt"
+                ];
+                mobileDevices = { # 🦆 duck say ⮞ non nixos devices
+                    iphone    = { wgip = "10.0.0.7"; pubkey = "UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw="; };
+                    tablet    = { wgip = "10.0.0.8"; pubkey = "ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4="; };
+                    watch     = { wgip = "10.0.0.9"; pubkey = "b28LFIbZSxbCLTaK7qsLp0hAMH+yo93+rVV14qif4hY="; };
+                };
+            }; # 🦆 duck say ⮞ language
+            i18n = "sv_SE.UTF-8";
+            # 🦆 duck say ⮞ yubikey
+            yubikey.enable = true;
+            # 🦆 duck say ⮞ da builder
+            builder = {
+                enable  = true;
+                sshKeys = [ config.this.host.keys.publicKeys.builder ];
+            };
+        };
+
+        # 🦆 duck say ⮞ define diz machine
+        host = {
+            system    = "x86_64-linux";
+            headless  = false;
+            hostname  = "desktop";
+            interface = [ "enp119s0" ]; # 🦆 duck say ⮞ don't forget your card yo
+            ip        = "192.168.1.111";
+            wgip      = "10.0.0.2";
+            openTCP   = [ 8111 7777 3030 9001 12345 51821 8000 ];
+
+            boot = {
+                kernelModules = [ "kvm-intel" "linux_6_12_hardened.system76-io" ];
+                loader.systemd-boot.enable = true;
+                loader.efi.canTouchEfiVariables = true;
+                binfmt.emulatedSystems = [ "aarch64-linux" ];
+                initrd = {
+                    availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
+                };
+            };
+
+            # 🦆 duck say ⮞ modulez
+            modules   = {
+                hardware   = [ "cpu/intel" "audio" ];
+                system     = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
+                networking = [ "default" "pool" "wg-client" ];
+                services   = [
+                  # default services
+                  "ssh" "default"
+                  # smart home / voice
+                  "yo-client"
+                  # networking services
+                  "backup" "cache" "keyd" "duckdns" "tor"
+                ];
+                programs       = [ "default" "hypr" "thunar" "firefox" "vesktop" "matrix" ];
+                virtualisation = [ "docker" "vm" ];
+            };
+
+            # 🦆 duck say ⮞ pub keyz yo
+            keys.publicKeys = {
+                host      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdwPkRQxlbrbRGwEO5zMJ4m+7QqUQPZg1iqbd5HRP34";
+                ssh       = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPwZL27kGTQDIlSe03abT9F24nSAizORyjo5cI3BD92s";
+                age       = "age16utg7mmk73cn3glrwthtm0p7mf6g3vrd48h3ucpn6wnf28pgxvcsh4rjjp";
+                wireguard = "Oq0ZaYAnOo5sLpV//OEFwLgjVCxPyeQqf8cZBASluWk=";
+                builder   = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINQ7c/AeIpmJS6cWQkHOe4ZEq3DXVRnjtTWuWfx6L46n";
+                cache     = "cache:/pbj1Agw2OoSSDZcClS69RHa1aNcwwTOX3GIEGKYwPc=";
+                borg      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMVYczAOBSeS7WfSvzYDOS4Q9Ss+yxCf2G5MVfAALOx/";
+            };
+        };
+    };
+
+    # 🦆 duck say ⮞ diskz
+    fileSystems."/" =
+        { device = "/dev/disk/by-label/nixos";
+          fsType = "ext4";
+        };
+
+    fileSystems."/boot" =
+        { device  = "/dev/disk/by-label/boot";
+          fsType  = "vfat";
+          options = [ "fmask=0022" "dmask=0022" ];
+        };
+
+    swapDevices = [ ];
+
+    # This value determines the NixOS release from which the default
+    # settings for stateful data, like file locations and database versions
+    # on your system were taken. It‘s perfectly fine and recommended to leave
+    # this value at the release version of the first install of this system.
+    # Before changing this value read the documentation for this option
+    # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+    system.stateVersion = "24.05"; # Did you read the comment?
+
+    }
+}
+'''
+
+# overrides
+github    = "https://github.com/quackhack-mcblindy/dotfiles"
+changelog = "https://github.com/quackhack-mcblindy/dotfiles"
+
+[paths]
+sources = ["hooks/option-this.json", "hooks/option-qs.json"]
+dst = "docs/index.html"
+logo = "home/profile.png"
+screenshot_dirs = ["home/.config/Screenshots/docs"]
+screenshot_exts = [".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif"]

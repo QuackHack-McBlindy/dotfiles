@@ -244,6 +244,7 @@ cat > "$OUTPUT" <<SVG
     GITHUB STAR HISTORY
   </text>
 
+
   <text x="$LEFT" y="65"
         fill="#ffffff"
         font-family="sans-serif"
@@ -252,7 +253,7 @@ cat > "$OUTPUT" <<SVG
     🦆 QuackHack-McBLindy
   </text>
 
-  <text x="$((WIDTH - RIGHT))" y="29"
+  <text x="$((WIDTH / 2 + 380))" y="29"
         fill="#7d91ad"
         font-family="sans-serif"
         font-size="10"
@@ -261,7 +262,7 @@ cat > "$OUTPUT" <<SVG
     TOTAL STARS
   </text>
 
-  <text x="$((WIDTH / 2))" y="63"
+  <text x="$((WIDTH / 2 + 380))" y="63"
         fill="#00e5ff"
         stroke="#000000"
         stroke-width="1.8"

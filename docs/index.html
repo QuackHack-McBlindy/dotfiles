@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>QuackHack-McBLindy dotfiles options options</title>
+<style>
+
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #656d76;
+  --border: #d0d7de;
+  --code-bg: #f6f8fa;
+  --link: #0969da;
+  --sidebar-bg: #f6f8fa;
+  --hover: #eaeef2;
+}
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --fg: #e6edf3;
+  --muted: #8b949e;
+  --border: #30363d;
+  --code-bg: #161b22;
+  --link: #58a6ff;
+  --sidebar-bg: #161b22;
+  --hover: #21262d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+}
+header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding: .6em 1.2em;
+  border-bottom: 1px solid var(--border);
+}
+header .logo { height: 2em; width: auto; display: block; }
+header h1 { margin: 0; font-size: 1.15em; font-weight: 600; }
+#theme-toggle {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .35em .65em;
+  cursor: pointer;
+  font-size: 1em;
+  color: var(--fg);
+}
+#theme-toggle:hover { background: var(--hover); }
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 0;
+}
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+}
+#sidebar-header {
+  flex-shrink: 0;
+  padding: .9em 1em .7em;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-title {
+  margin: 0 0 .6em;
+  font-size: .8em;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--muted);
+  font-weight: 700;
+}
+#sidebar input {
+  width: 100%;
+  padding: .45em .7em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: .95em;
+}
+#sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: .8em 1em 1em;
+}
+#sidebar-scroll ul { list-style: none; padding-left: .9em; margin: 0; }
+#sidebar-scroll > ul { padding-left: 0; }
+#sidebar-scroll ul li { margin: .1em 0; }
+#sidebar-scroll ul a {
+  display: inline-block;
+  padding: .15em .3em;
+  border-radius: 4px;
+  color: var(--fg);
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: .88em;
+}
+#sidebar-scroll ul a:hover { color: var(--link); background: var(--hover); }
+#sidebar-scroll ul details > summary {
+  cursor: pointer;
+  padding: .15em .3em;
+  border-radius: 4px;
+  list-style: none;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: .88em;
+  color: var(--link);
+  user-select: none;
+}
+#sidebar-scroll ul details > summary:hover { background: var(--hover); }
+#sidebar-scroll ul details > summary::-webkit-details-marker { display: none; }
+#sidebar-scroll ul details > summary::marker { content: ""; }
+#sidebar-scroll ul details > summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+  color: var(--muted);
+  transition: transform .15s;
+}
+#sidebar-scroll ul details[open] > summary::before { transform: rotate(90deg); }
+
+.screenshots-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding: .3em .5em;
+  margin-bottom: .8em;
+  border-radius: 4px;
+  color: var(--link);
+  text-decoration: none;
+  font-size: .9em;
+  font-weight: 500;
+}
+.screenshots-link:hover { background: var(--hover); }
+.screenshots-link .screenshots-count {
+  color: var(--muted);
+  font-weight: 400;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: .9em;
+}
+
+.screenshots-link,
+.quickstart-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .35em;
+  padding: .3em .5em;
+  margin-bottom: .4em;          /* was .8em — each link now has its own row */
+  border-radius: 4px;
+  color: var(--link);
+  text-decoration: none;
+  font-size: .9em;
+  font-weight: 500;
+}
+.screenshots-link:hover,
+.quickstart-link:hover { background: var(--hover); }
+
+#sidebar-footer {
+  flex-shrink: 0;
+  padding: .8em 1em;
+  border-top: 1px solid var(--border);
+  font-size: .85em;
+  line-height: 1.5;
+  background: var(--sidebar-bg);
+}
+a.footer-project {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: none;
+}
+a.footer-project:hover { color: var(--link); }
+.footer-coverage {
+  color: var(--muted);
+  font-size: .8em;
+  margin-bottom: .4em;
+}
+.footer-coverage .coverage-value {
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+}
+.footer-coverage.low .coverage-value { color: #cf222e; }
+[data-theme="dark"] .footer-coverage.low .coverage-value { color: #ff7b72; }
+.footer-link {
+  display: block;
+  color: var(--link);
+  text-decoration: none;
+  padding: .1em 0;
+  word-break: break-all;
+}
+.footer-link:hover { text-decoration: underline; }
+.footer-build {
+  color: var(--muted);
+  font-size: .72em;
+  margin-top: .5em;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
+
+main {
+  overflow-y: auto;
+  padding: 1.5em 2em 4em;
+  scroll-behavior: smooth;
+}
+main > * { max-width: 900px; }
+
+.intro {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1em 1.4em;
+  margin-bottom: 1.8em;
+  background: var(--sidebar-bg);
+  font-size: .97em;
+}
+.intro > p:first-child { margin-top: 0; }
+.intro > p:last-child  { margin-bottom: 0; }
+
+.quickstart-section { margin: 1.5em 0 2em; scroll-margin-top: 1em; }
+
+details.quickstart {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+  overflow: hidden;
+}
+details.quickstart > summary {
+  cursor: pointer;
+  padding: .7em 1em;
+  font-weight: 600;
+  user-select: none;
+  list-style: none;
+}
+details.quickstart > summary::-webkit-details-marker { display: none; }
+details.quickstart > summary::marker { content: ""; }
+details.quickstart > summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 1em;
+  color: var(--muted);
+  transition: transform .15s;
+}
+details.quickstart[open] > summary::before { transform: rotate(90deg); }
+details.quickstart > summary:hover { background: var(--hover); }
+
+details.quickstart > pre {
+  margin: 0;
+  padding: 1em;
+  border-top: 1px solid var(--border);
+  background: var(--code-bg);
+  overflow-x: auto;
+  white-space: pre;          /* override the global pre-wrap */
+  word-break: normal;
+  border-radius: 0;
+}
+
+.screenshots-section,
+.options-section { margin: 1.5em 0 2em; scroll-margin-top: 1em; }
+.screenshots-section h2,
+.options-section h2 {
+  font-size: 1.1em;
+  margin: 0 0 .8em;
+  padding-bottom: .3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.screenshots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1em;
+}
+.screenshot {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sidebar-bg);
+}
+.screenshot a { display: block; line-height: 0; }
+.screenshot img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  transition: transform .2s;
+}
+.screenshot:hover img { transform: scale(1.05); }
+.screenshot figcaption {
+  padding: .5em .7em;
+  font-size: .85em;
+  color: var(--muted);
+  text-align: center;
+  text-transform: capitalize;
+  border-top: 1px solid var(--border);
+}
+
+details.group { margin: .15em 0; }
+details.group > summary {
+  cursor: pointer;
+  padding: .4em .55em;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-weight: 600;
+  color: var(--link);
+  user-select: none;
+}
+details.group > summary:hover { background: var(--hover); }
+details.group > summary .count {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: .85em;
+}
+details.group > .children {
+  margin-left: .5em;
+  padding-left: 1em;
+  border-left: 1px solid var(--border);
+}
+.option { margin: 1em 0; }
+.option > h3 {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 1em;
+  margin: .2em 0 .4em;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .25em 1em;
+  margin: 0;
+}
+dt {
+  font-weight: 600;
+  font-size: .82em;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding-top: .15em;
+}
+dd { margin: 0; min-width: 0; }
+dd.undocumented {
+  color: var(--muted);
+  font-style: italic;
+}
+code, pre {
+  background: var(--code-bg);
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: .9em;
+}
+code { padding: .1em .35em; }
+pre {
+  padding: .5em .7em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+dd > p:first-child { margin-top: 0; }
+dd > p:last-child  { margin-bottom: 0; }
+.hidden { display: none !important; }
+#empty {
+  display: none;
+  color: var(--muted);
+  font-style: italic;
+  padding: 2em;
+  text-align: center;
+}
+.option, details.group { scroll-margin-top: 1em; }
+
+@media (max-width: 700px) {
+  body { height: auto; overflow: visible; }
+  .layout { grid-template-columns: 1fr; min-height: auto; }
+  #sidebar {
+    max-height: 45vh;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  main { overflow: visible; padding: 1em; }
+}
+
+</style>
+</head>
+<body>
+<header>
+  <img src="images/logo.png" alt="" class="logo">
+  <h1>QuackHack-McBLindy dotfiles options</h1>
+  <button id="theme-toggle" title="Toggle theme">🌙</button>
+</header>
+<div class="layout">
+  <aside id="sidebar">
+    <div id="sidebar-header">
+      <h2 class="sidebar-title">Options</h2>
+      <input id="search" type="search" placeholder="Filter options…" autofocus>
+    </div>
+    <div id="sidebar-scroll">
+      <a href="#quickstart" class="quickstart-link">Quick start</a>
+      <a href="#screenshots" class="screenshots-link">Screenshots <span class="screenshots-count">(2)</span></a>
+      <ul><li><details class="sidebar-group"><summary>qs</summary><ul><li><a href="#qs.idleOpacity">idleOpacity</a></li><li><details class="sidebar-group"><summary>notifications</summary><ul><li><a href="#qs.notifications.appColor">appColor</a></li><li><a href="#qs.notifications.background">background</a></li><li><a href="#qs.notifications.bodyColor">bodyColor</a></li><li><a href="#qs.notifications.borderColor">borderColor</a></li><li><a href="#qs.notifications.enable">enable</a></li><li><a href="#qs.notifications.excludeTransient">excludeTransient</a></li><li><a href="#qs.notifications.excludedApps">excludedApps</a></li><li><a href="#qs.notifications.excludedDesktopEntries">excludedDesktopEntries</a></li><li><a href="#qs.notifications.foreground">foreground</a></li><li><a href="#qs.notifications.historyAppFontSize">historyAppFontSize</a></li><li><a href="#qs.notifications.historyBackground">historyBackground</a></li><li><a href="#qs.notifications.historyBodyFontSize">historyBodyFontSize</a></li><li><a href="#qs.notifications.historyCardBackground">historyCardBackground</a></li><li><a href="#qs.notifications.historyCardBorder">historyCardBorder</a></li><li><a href="#qs.notifications.historyCardPadding">historyCardPadding</a></li><li><a href="#qs.notifications.historyCardRadius">historyCardRadius</a></li><li><a href="#qs.notifications.historyCardSpacing">historyCardSpacing</a></li><li><a href="#qs.notifications.historyForeground">historyForeground</a></li><li><a href="#qs.notifications.historyHeight">historyHeight</a></li><li><a href="#qs.notifications.historyLimit">historyLimit</a></li><li><a href="#qs.notifications.historyMetaFontSize">historyMetaFontSize</a></li><li><a href="#qs.notifications.historyMinHeight">historyMinHeight</a></li><li><a href="#qs.notifications.historyMinWidth">historyMinWidth</a></li><li><a href="#qs.notifications.historyMutedColor">historyMutedColor</a></li><li><a href="#qs.notifications.historyPadding">historyPadding</a></li><li><a href="#qs.notifications.historySeparatorColor">historySeparatorColor</a></li><li><a href="#qs.notifications.historySpacing">historySpacing</a></li><li><a href="#qs.notifications.historyTitleFontSize">historyTitleFontSize</a></li><li><a href="#qs.notifications.historyUrgentBorder">historyUrgentBorder</a></li><li><a href="#qs.notifications.historyWidth">historyWidth</a></li><li><a href="#qs.notifications.mutedColor">mutedColor</a></li><li><a href="#qs.notifications.popupAppFontSize">popupAppFontSize</a></li><li><a href="#qs.notifications.popupBodyFontSize">popupBodyFontSize</a></li><li><a href="#qs.notifications.popupHeight">popupHeight</a></li><li><a href="#qs.notifications.popupMetaFontSize">popupMetaFontSize</a></li><li><a href="#qs.notifications.popupPadding">popupPadding</a></li><li><a href="#qs.notifications.popupRadius">popupRadius</a></li><li><a href="#qs.notifications.popupRight">popupRight</a></li><li><a href="#qs.notifications.popupSpacing">popupSpacing</a></li><li><a href="#qs.notifications.popupTitleFontSize">popupTitleFontSize</a></li><li><a href="#qs.notifications.popupTop">popupTop</a></li><li><a href="#qs.notifications.popupWidth">popupWidth</a></li><li><a href="#qs.notifications.soundFile">soundFile</a></li><li><a href="#qs.notifications.timeout">timeout</a></li><li><a href="#qs.notifications.urgentBorderColor">urgentBorderColor</a></li></ul></details></li><li><a href="#qs.playlist">playlist</a></li><li><details class="sidebar-group"><summary>shortcuts</summary><ul><li><details class="sidebar-group"><summary>*</summary><ul><li><a href="#qs.shortcuts.*.children">children</a></li><li><a href="#qs.shortcuts.*.command">command</a></li><li><a href="#qs.shortcuts.*.icon">icon</a></li><li><a href="#qs.shortcuts.*.path">path</a></li><li><a href="#qs.shortcuts.*.text">text</a></li></ul></details></li></ul></details></li></ul></details></li><li><details class="sidebar-group"><summary>this</summary><ul><li><a href="#this.home">home</a></li><li><details class="sidebar-group"><summary>host</summary><ul><li><a href="#this.host.boot">boot</a></li><li><a href="#this.host.headless">headless</a></li><li><a href="#this.host.hostname">hostname</a></li><li><a href="#this.host.interface">interface</a></li><li><a href="#this.host.ip">ip</a></li><li><details class="sidebar-group"><summary>keys</summary><ul><li><a href="#this.host.keys.privateKeys">privateKeys</a></li><li><a href="#this.host.keys.publicKeys">publicKeys</a></li></ul></details></li><li><details class="sidebar-group"><summary>modules</summary><ul><li><a href="#this.host.modules.hardware">hardware</a></li><li><a href="#this.host.modules.networking">networking</a></li><li><a href="#this.host.modules.programs">programs</a></li><li><a href="#this.host.modules.services">services</a></li><li><a href="#this.host.modules.system">system</a></li><li><a href="#this.host.modules.virtualisation">virtualisation</a></li></ul></details></li><li><a href="#this.host.openTCP">openTCP</a></li><li><a href="#this.host.openUDP">openUDP</a></li><li><a href="#this.host.system">system</a></li><li><a href="#this.host.wgip">wgip</a></li></ul></details></li><li><a href="#this.installer">installer</a></li><li><details class="sidebar-group"><summary>theme</summary><ul><li><details class="sidebar-group"><summary>cursorTheme</summary><ul><li><a href="#this.theme.cursorTheme.name">name</a></li><li><a href="#this.theme.cursorTheme.package">package</a></li><li><a href="#this.theme.cursorTheme.size">size</a></li></ul></details></li><li><a href="#this.theme.enable">enable</a></li><li><details class="sidebar-group"><summary>fonts</summary><ul><li><a href="#this.theme.fonts.monospace">monospace</a></li><li><a href="#this.theme.fonts.packages">packages</a></li><li><a href="#this.theme.fonts.system">system</a></li></ul></details></li><li><a href="#this.theme.gtkSettings">gtkSettings</a></li><li><details class="sidebar-group"><summary>iconTheme</summary><ul><li><a href="#this.theme.iconTheme.name">name</a></li><li><a href="#this.theme.iconTheme.package">package</a></li></ul></details></li><li><a href="#this.theme.name">name</a></li><li><a href="#this.theme.styles">styles</a></li><li><a href="#this.theme.wallpaper">wallpaper</a></li></ul></details></li><li><details class="sidebar-group"><summary>user</summary><ul><li><details class="sidebar-group"><summary>builder</summary><ul><li><a href="#this.user.builder.enable">enable</a></li><li><a href="#this.user.builder.sshKeys">sshKeys</a></li></ul></details></li><li><a href="#this.user.enable">enable</a></li><li><a href="#this.user.i18n">i18n</a></li><li><details class="sidebar-group"><summary>me</summary><ul><li><a href="#this.user.me.discord">discord</a></li><li><a href="#this.user.me.dotfilesDir">dotfilesDir</a></li><li><a href="#this.user.me.email">email</a></li><li><a href="#this.user.me.extraGroups">extraGroups</a></li><li><a href="#this.user.me.hashedPassword">hashedPassword</a></li><li><a href="#this.user.me.matrix">matrix</a></li><li><details class="sidebar-group"><summary>mobileDevices</summary><ul><li><details class="sidebar-group"><summary>&lt;name&gt;</summary><ul><li><a href="#this.user.me.mobileDevices.&lt;name&gt;.pubkey">pubkey</a></li><li><a href="#this.user.me.mobileDevices.&lt;name&gt;.wgip">wgip</a></li></ul></details></li></ul></details></li><li><a href="#this.user.me.name">name</a></li><li><a href="#this.user.me.repo">repo</a></li></ul></details></li><li><details class="sidebar-group"><summary>yubikey</summary><ul><li><a href="#this.user.yubikey.enable">enable</a></li></ul></details></li></ul></details></li></ul></details></li></ul>
+    </div>
+    <div id="sidebar-footer">
+      <a class="footer-project" href="https://github.com/quackhack-mcblindy/dotfiles" target="_blank" rel="noopener">QuackHack-McBLindy dotfiles options</a>
+      <div class="footer-coverage low" title="102/105 options documented · 3 missing"><span class="coverage-value">97.14%</span> documented</div>
+      <a class="footer-link" href="https://github.com/quackhack-mcblindy/dotfiles" target="_blank" rel="noopener">Changelog</a>
+      <a class="footer-link" href="https://QuackHack-McBlindy.com" target="_blank" rel="noopener">QuackHack-McBlindy.com</a>
+      <div class="footer-build">built 2026-12-23 15:32:00 UTC</div>
+    </div>
+  </aside>
+  <main id="main">
+    <section class="intro"><p>
+  <strong>QuackHack-McBLindy dotfiles options</strong> option documentation.
+  <br>
+  The options on this website are automatically generated on every push.
+</p>
+
+<p>
+  Use the <strong>search box</strong> on the left to filter options,
+  or click any group to expand it and browse the tree.
+</p>
+
+<p>
+  The option <code>config.this</code> configures home directory, user,
+  host and theme settings.
+  <br>
+  Modules are dynamically evaluated for each host.
+</p>
+
+<p>
+  The option <code>config.qs</code> provides optional QuickShell desktop
+  settings, such as notifications.
+</p>
+
+<hr>
+
+<h3>Build automated, offline USB installer</h3>
+
+<pre><code>nix run github:QuackHack-McBLindy/nixos-anytime -- \
+  --user "pungkula" \
+  --host "&lt;hostname&gt;" \
+  --flake "github:QuackHack-McBLindy/dotfiles" \
+  --secret-path "/var/lib/sops-nix/age.age" \
+  --secret-file "/var/lib/sops-nix/age.age"</code></pre>
+
+<h3>Write the resulting ISO to a USB drive</h3>
+
+<pre><code>sudo dd if="$(readlink -f ./result/iso/*.iso)" \
+  of=/dev/sdX \
+  bs=4M \
+  status=progress \
+  oflag=sync</code></pre>
+</section>
+    <section class="quickstart-section" id="quickstart"><details class="quickstart"><summary>Quick start configuration</summary><pre><code>{
+# dotfiles/hosts/desktop/default.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+{ # 🦆 duck say ⮞ diz iz my main machine &amp; waz my entry 4 da steelseries world championship build contest
+  config, # 🦆 duck say ⮞ 2 much pc 4 a simple duck like me - basically sittin&#x27; on 3 horses here
+  lib,
+  pkgs,
+  self,
+  ...
+} : {
+
+    # 🦆 duck say ⮞ this module
+    this = { # 🦆 duck say ⮞ this defines everythang
+        home  = ./../../home; # 🦆 duck say ⮞ nix store home path
+        theme = { # 🦆 duck say ⮞ themez
+            name        = &quot;gtk.css&quot;;
+            iconTheme   = {
+                name    = &quot;Papirus-Dark&quot;;
+                package = pkgs.papirus-icon-theme;
+            };
+            cursorTheme = {
+                #name    = &quot;Bibata-Modern-Classic&quot;;
+                name    = &quot;Bibata-Modern-Classic-Hyprcursor&quot;;
+                package = pkgs.bibata-cursors;
+                size    = 16;
+            };
+            fonts         = {
+                system    = &quot;Fira Sans&quot;;
+                monospace = &quot;Fira Code&quot;;
+                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code ];
+            };
+        };
+
+        # 🦆 duck say ⮞ userz
+        user = {
+            enable      = true;
+            me          = { # 🦆 duck say ⮞ USER
+                name        = &quot;pungkula&quot;;
+                repo        = &quot;git@github.com:QuackHack-McBlindy/dotfiles.git&quot;;
+                discord     = &quot;https://discordapp.com/users/675530282849533952&quot;;
+                matrix      = &quot;https://matrix.to/#/@quackhack-mcblindy:matrix.org&quot;;
+                email       = &quot;isthisrandomenough@protonmail.com&quot;;
+                dotfilesDir = &quot;/home/${config.this.user.me.name}/dotfiles&quot;;
+                extraGroups = [
+                  &quot;networkmanager&quot; &quot;wheel&quot; &quot;dialout&quot; &quot;docker&quot; &quot;dockeruser&quot; &quot;zigduck&quot;
+                  &quot;users&quot; &quot;pungkula&quot; &quot;adbusers&quot; &quot;audio&quot; &quot;2000&quot; &quot;i2c&quot; &quot;input&quot; &quot;mqtt&quot;
+                ];
+                mobileDevices = { # 🦆 duck say ⮞ non nixos devices
+                    iphone    = { wgip = &quot;10.0.0.7&quot;; pubkey = &quot;UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw=&quot;; };
+                    tablet    = { wgip = &quot;10.0.0.8&quot;; pubkey = &quot;ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4=&quot;; };
+                    watch     = { wgip = &quot;10.0.0.9&quot;; pubkey = &quot;b28LFIbZSxbCLTaK7qsLp0hAMH+yo93+rVV14qif4hY=&quot;; };
+                };
+            }; # 🦆 duck say ⮞ language
+            i18n = &quot;sv_SE.UTF-8&quot;;
+            # 🦆 duck say ⮞ yubikey
+            yubikey.enable = true;
+            # 🦆 duck say ⮞ da builder
+            builder = {
+                enable  = true;
+                sshKeys = [ config.this.host.keys.publicKeys.builder ];
+            };
+        };
+
+        # 🦆 duck say ⮞ define diz machine
+        host = {
+            system    = &quot;x86_64-linux&quot;;
+            headless  = false;
+            hostname  = &quot;desktop&quot;;
+            interface = [ &quot;enp119s0&quot; ]; # 🦆 duck say ⮞ don&#x27;t forget your card yo
+            ip        = &quot;192.168.1.111&quot;;
+            wgip      = &quot;10.0.0.2&quot;;
+            openTCP   = [ 8111 7777 3030 9001 12345 51821 8000 ];
+
+            boot = {
+                kernelModules = [ &quot;kvm-intel&quot; &quot;linux_6_12_hardened.system76-io&quot; ];
+                loader.systemd-boot.enable = true;
+                loader.efi.canTouchEfiVariables = true;
+                binfmt.emulatedSystems = [ &quot;aarch64-linux&quot; ];
+                initrd = {
+                    availableKernelModules = [ &quot;xhci_pci&quot; &quot;ahci&quot; &quot;nvme&quot; &quot;usbhid&quot; &quot;usb_storage&quot; &quot;sd_mod&quot; ];
+                };
+            };
+
+            # 🦆 duck say ⮞ modulez
+            modules   = {
+                hardware   = [ &quot;cpu/intel&quot; &quot;audio&quot; ];
+                system     = [ &quot;nix&quot; &quot;pkgs&quot; &quot;crossEnv&quot; &quot;xdg&quot; &quot;gtk&quot; ];
+                networking = [ &quot;default&quot; &quot;pool&quot; &quot;wg-client&quot; ];
+                services   = [
+                  # default services
+                  &quot;ssh&quot; &quot;default&quot;
+                  # smart home / voice
+                  &quot;yo-client&quot;
+                  # networking services
+                  &quot;backup&quot; &quot;cache&quot; &quot;keyd&quot; &quot;duckdns&quot; &quot;tor&quot;
+                ];
+                programs       = [ &quot;default&quot; &quot;hypr&quot; &quot;thunar&quot; &quot;firefox&quot; &quot;vesktop&quot; &quot;matrix&quot; ];
+                virtualisation = [ &quot;docker&quot; &quot;vm&quot; ];
+            };
+
+            # 🦆 duck say ⮞ pub keyz yo
+            keys.publicKeys = {
+                host      = &quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILdwPkRQxlbrbRGwEO5zMJ4m+7QqUQPZg1iqbd5HRP34&quot;;
+                ssh       = &quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPwZL27kGTQDIlSe03abT9F24nSAizORyjo5cI3BD92s&quot;;
+                age       = &quot;age16utg7mmk73cn3glrwthtm0p7mf6g3vrd48h3ucpn6wnf28pgxvcsh4rjjp&quot;;
+                wireguard = &quot;Oq0ZaYAnOo5sLpV//OEFwLgjVCxPyeQqf8cZBASluWk=&quot;;
+                builder   = &quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINQ7c/AeIpmJS6cWQkHOe4ZEq3DXVRnjtTWuWfx6L46n&quot;;
+                cache     = &quot;cache:/pbj1Agw2OoSSDZcClS69RHa1aNcwwTOX3GIEGKYwPc=&quot;;
+                borg      = &quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMVYczAOBSeS7WfSvzYDOS4Q9Ss+yxCf2G5MVfAALOx/&quot;;
+            };
+        };
+    };
+
+    # 🦆 duck say ⮞ diskz
+    fileSystems.&quot;/&quot; =
+        { device = &quot;/dev/disk/by-label/nixos&quot;;
+          fsType = &quot;ext4&quot;;
+        };
+
+    fileSystems.&quot;/boot&quot; =
+        { device  = &quot;/dev/disk/by-label/boot&quot;;
+          fsType  = &quot;vfat&quot;;
+          options = [ &quot;fmask=0022&quot; &quot;dmask=0022&quot; ];
+        };
+
+    swapDevices = [ ];
+
+    # This value determines the NixOS release from which the default
+    # settings for stateful data, like file locations and database versions
+    # on your system were taken. It‘s perfectly fine and recommended to leave
+    # this value at the release version of the first install of this system.
+    # Before changing this value read the documentation for this option
+    # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+    system.stateVersion = &quot;24.05&quot;; # Did you read the comment?
+
+    }
+}</code></pre></details></section>
+    <section class="screenshots-section" id="screenshots"><h2>Screenshots</h2><div class="screenshots-grid"><figure class="screenshot"><a href="screenshots/desktop.png" target="_blank" rel="noopener"><img src="screenshots/desktop.png" alt="desktop" loading="lazy"></a><figcaption>desktop</figcaption></figure><figure class="screenshot"><a href="screenshots/locked.png" target="_blank" rel="noopener"><img src="screenshots/locked.png" alt="locked" loading="lazy"></a><figcaption>locked</figcaption></figure></div></section>
+    <section class="options-section" id="options">
+      <h2>Options</h2>
+      <details class="group" id="qs"><summary>qs <span class="count">(52)</span></summary><div class="children"><div class="option" id="qs.idleOpacity"><h3>idleOpacity</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>35</code></dd><dt>Example</dt><dd><pre>50</pre></dd><dt>Description</dt><dd>Opacity percentage applied to shortcuts while idle.</dd></dl></div><details class="group" id="qs.notifications"><summary>notifications <span class="count">(45)</span></summary><div class="children"><div class="option" id="qs.notifications.appColor"><h3>appColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#89dceb&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#94e2d5&quot;</pre></dd><dt>Description</dt><dd>Text color used for application names in notification popups.</dd></dl></div><div class="option" id="qs.notifications.background"><h3>background</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#1e1e2e&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#181825&quot;</pre></dd><dt>Description</dt><dd>Background color of notification popups in hexadecimal format.</dd></dl></div><div class="option" id="qs.notifications.bodyColor"><h3>bodyColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#bac2de&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#a6adc8&quot;</pre></dd><dt>Description</dt><dd>Text color used for notification body content.</dd></dl></div><div class="option" id="qs.notifications.borderColor"><h3>borderColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#554b89b4&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#585b70&quot;</pre></dd><dt>Description</dt><dd>Border color applied to standard notification popups.</dd></dl></div><div class="option" id="qs.notifications.enable"><h3>enable</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>true</code></dd><dt>Example</dt><dd><pre>false</pre></dd><dt>Description</dt><dd>Whether to generate and install the notification configuration file.</dd></dl></div><div class="option" id="qs.notifications.excludeTransient"><h3>excludeTransient</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>true</code></dd><dt>Example</dt><dd><pre>false</pre></dd><dt>Description</dt><dd>Whether transient notifications should be excluded from notification handling.</dd></dl></div><div class="option" id="qs.notifications.excludedApps"><h3>excludedApps</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;firefox&quot;
+  &quot;discord&quot;
+  &quot;spotify&quot;
+]</pre></dd><dt>Description</dt><dd>List of application names excluded from displaying notifications.</dd></dl></div><div class="option" id="qs.notifications.excludedDesktopEntries"><h3>excludedDesktopEntries</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;org.mozilla.firefox.desktop&quot;
+  &quot;discord.desktop&quot;
+]</pre></dd><dt>Description</dt><dd>List of desktop entry identifiers excluded from displaying notifications.</dd></dl></div><div class="option" id="qs.notifications.foreground"><h3>foreground</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#cdd6f4&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#f5e0dc&quot;</pre></dd><dt>Description</dt><dd>Primary foreground color used for notification popup text.</dd></dl></div><div class="option" id="qs.notifications.historyAppFontSize"><h3>historyAppFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>12</code></dd><dt>Example</dt><dd><pre>13</pre></dd><dt>Description</dt><dd>Font size in pixels used for application names in notification history cards.</dd></dl></div><div class="option" id="qs.notifications.historyBackground"><h3>historyBackground</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#1e1e2e&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#181825&quot;</pre></dd><dt>Description</dt><dd>Background color of the notification history window in hexadecimal format.</dd></dl></div><div class="option" id="qs.notifications.historyBodyFontSize"><h3>historyBodyFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>13</code></dd><dt>Example</dt><dd><pre>14</pre></dd><dt>Description</dt><dd>Font size in pixels used for notification body text in history cards.</dd></dl></div><div class="option" id="qs.notifications.historyCardBackground"><h3>historyCardBackground</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#242436&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#313244&quot;</pre></dd><dt>Description</dt><dd>Background color of individual notification history cards in hexadecimal format.</dd></dl></div><div class="option" id="qs.notifications.historyCardBorder"><h3>historyCardBorder</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#38394e&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#45475a&quot;</pre></dd><dt>Description</dt><dd>Border color applied to standard notification history cards.</dd></dl></div><div class="option" id="qs.notifications.historyCardPadding"><h3>historyCardPadding</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>12</code></dd><dt>Example</dt><dd><pre>14</pre></dd><dt>Description</dt><dd>Internal padding of individual notification history cards in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyCardRadius"><h3>historyCardRadius</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>11</code></dd><dt>Example</dt><dd><pre>14</pre></dd><dt>Description</dt><dd>Corner radius of individual notification history cards in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyCardSpacing"><h3>historyCardSpacing</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>9</code></dd><dt>Example</dt><dd><pre>12</pre></dd><dt>Description</dt><dd>Vertical spacing between notification cards in the history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyForeground"><h3>historyForeground</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#cdd6f4&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#f5e0dc&quot;</pre></dd><dt>Description</dt><dd>Primary foreground color used for text in the notification history window.</dd></dl></div><div class="option" id="qs.notifications.historyHeight"><h3>historyHeight</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>820</code></dd><dt>Example</dt><dd><pre>900</pre></dd><dt>Description</dt><dd>Preferred height of the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyLimit"><h3>historyLimit</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>500</code></dd><dt>Example</dt><dd><pre>250</pre></dd><dt>Description</dt><dd>Maximum number of notifications retained in the notification history.</dd></dl></div><div class="option" id="qs.notifications.historyMetaFontSize"><h3>historyMetaFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>10</code></dd><dt>Example</dt><dd><pre>11</pre></dd><dt>Description</dt><dd>Font size in pixels used for timestamps and secondary metadata in history cards.</dd></dl></div><div class="option" id="qs.notifications.historyMinHeight"><h3>historyMinHeight</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>420</code></dd><dt>Example</dt><dd><pre>400</pre></dd><dt>Description</dt><dd>Minimum allowed height of the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyMinWidth"><h3>historyMinWidth</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>520</code></dd><dt>Example</dt><dd><pre>480</pre></dd><dt>Description</dt><dd>Minimum allowed width of the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyMutedColor"><h3>historyMutedColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#6c7086&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#7f849c&quot;</pre></dd><dt>Description</dt><dd>Muted text color used for secondary information in notification history.</dd></dl></div><div class="option" id="qs.notifications.historyPadding"><h3>historyPadding</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>22</code></dd><dt>Example</dt><dd><pre>24</pre></dd><dt>Description</dt><dd>Internal padding of the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historySeparatorColor"><h3>historySeparatorColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#45475a&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#585b70&quot;</pre></dd><dt>Description</dt><dd>Color of separators between sections or elements in the notification history window.</dd></dl></div><div class="option" id="qs.notifications.historySpacing"><h3>historySpacing</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>14</code></dd><dt>Example</dt><dd><pre>16</pre></dd><dt>Description</dt><dd>Spacing between major elements in the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.historyTitleFontSize"><h3>historyTitleFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>17</code></dd><dt>Example</dt><dd><pre>18</pre></dd><dt>Description</dt><dd>Font size in pixels used for notification titles in history cards.</dd></dl></div><div class="option" id="qs.notifications.historyUrgentBorder"><h3>historyUrgentBorder</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#6b354b&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#f38ba8&quot;</pre></dd><dt>Description</dt><dd>Border color applied to urgent notification history cards.</dd></dl></div><div class="option" id="qs.notifications.historyWidth"><h3>historyWidth</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>720</code></dd><dt>Example</dt><dd><pre>800</pre></dd><dt>Description</dt><dd>Preferred width of the notification history window in pixels.</dd></dl></div><div class="option" id="qs.notifications.mutedColor"><h3>mutedColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#6c7086&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#7f849c&quot;</pre></dd><dt>Description</dt><dd>Muted text color used for secondary notification information.</dd></dl></div><div class="option" id="qs.notifications.popupAppFontSize"><h3>popupAppFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>14</code></dd><dt>Example</dt><dd><pre>13</pre></dd><dt>Description</dt><dd>Font size in pixels used for application names in notification popups.</dd></dl></div><div class="option" id="qs.notifications.popupBodyFontSize"><h3>popupBodyFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>17</code></dd><dt>Example</dt><dd><pre>16</pre></dd><dt>Description</dt><dd>Font size in pixels used for notification body text.</dd></dl></div><div class="option" id="qs.notifications.popupHeight"><h3>popupHeight</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>230</code></dd><dt>Example</dt><dd><pre>250</pre></dd><dt>Description</dt><dd>Maximum height of notification popups in pixels.</dd></dl></div><div class="option" id="qs.notifications.popupMetaFontSize"><h3>popupMetaFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>11</code></dd><dt>Example</dt><dd><pre>10</pre></dd><dt>Description</dt><dd>Font size in pixels used for notification metadata and timestamps.</dd></dl></div><div class="option" id="qs.notifications.popupPadding"><h3>popupPadding</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>24</code></dd><dt>Example</dt><dd><pre>20</pre></dd><dt>Description</dt><dd>Internal padding of notification popups in pixels.</dd></dl></div><div class="option" id="qs.notifications.popupRadius"><h3>popupRadius</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>18</code></dd><dt>Example</dt><dd><pre>12</pre></dd><dt>Description</dt><dd>Corner radius of notification popups in pixels.</dd></dl></div><div class="option" id="qs.notifications.popupRight"><h3>popupRight</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>24</code></dd><dt>Example</dt><dd><pre>32</pre></dd><dt>Description</dt><dd>Distance in pixels between the notification popup and the right edge of the screen.</dd></dl></div><div class="option" id="qs.notifications.popupSpacing"><h3>popupSpacing</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>12</code></dd><dt>Example</dt><dd><pre>16</pre></dd><dt>Description</dt><dd>Spacing between elements inside notification popups in pixels.</dd></dl></div><div class="option" id="qs.notifications.popupTitleFontSize"><h3>popupTitleFontSize</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>24</code></dd><dt>Example</dt><dd><pre>22</pre></dd><dt>Description</dt><dd>Font size in pixels used for notification titles.</dd></dl></div><div class="option" id="qs.notifications.popupTop"><h3>popupTop</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>48</code></dd><dt>Example</dt><dd><pre>32</pre></dd><dt>Description</dt><dd>Distance in pixels between the notification popup and the top edge of the screen.</dd></dl></div><div class="option" id="qs.notifications.popupWidth"><h3>popupWidth</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>560</code></dd><dt>Example</dt><dd><pre>600</pre></dd><dt>Description</dt><dd>Width of notification popups in pixels.</dd></dl></div><div class="option" id="qs.notifications.soundFile"><h3>soundFile</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;/home/pungkula/dotfiles/modules/themes/sounds/quack.mp3&quot;</code></dd><dt>Example</dt><dd><pre>&quot;/home/myUser/.config/sounds/notification.mp3&quot;</pre></dd><dt>Description</dt><dd>Path to the audio file played when a notification is received.</dd></dl></div><div class="option" id="qs.notifications.timeout"><h3>timeout</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>9000</code></dd><dt>Example</dt><dd><pre>5000</pre></dd><dt>Description</dt><dd>Duration in milliseconds before a notification popup automatically disappears.</dd></dl></div><div class="option" id="qs.notifications.urgentBorderColor"><h3>urgentBorderColor</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;#f38ba8&quot;</code></dd><dt>Example</dt><dd><pre>&quot;#eba0ac&quot;</pre></dd><dt>Description</dt><dd>Border color used to visually distinguish urgent notifications.</dd></dl></div></div></details><div class="option" id="qs.playlist"><h3>playlist</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;/Pool/favourites.m3u&quot;</code></dd><dt>Example</dt><dd><pre>&quot;/home/myUser/Music/playlists/favourites.m3u&quot;</pre></dd><dt>Description</dt><dd>Path to the M3U playlist automatically loaded by the media player.</dd></dl></div><details class="group" id="qs.shortcuts"><summary>shortcuts <span class="count">(5)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>list of (submodule)</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  {
+    children = [ ];
+    command = &quot;firefox&quot;;
+    icon = &quot;firefox&quot;;
+    path = null;
+    text = &quot;Browser&quot;;
+  }
+  {
+    children = [ ];
+    command = null;
+    icon = &quot;folder&quot;;
+    path = &quot;/home/myUser/Files&quot;;
+    text = &quot;Files&quot;;
+  }
+]</pre></dd><dt>Description</dt><dd>List of application shortcuts and nested folders, including their display names, icons, commands, and associated paths.</dd></dl><details class="group" id="qs.shortcuts.*"><summary>* <span class="count">(5)</span></summary><div class="children"><div class="option" id="qs.shortcuts.*.children"><h3>children</h3><dl><dt>Type</dt><dd><code>list of attribute set of anything</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  {
+    children = [ ];
+    command = null;
+    icon = &quot;folder-download&quot;;
+    path = &quot;/home/myUser/Downloads&quot;;
+    text = &quot;Downloads&quot;;
+  }
+]</pre></dd><dt>Description</dt><dd>Nested shortcuts used to create hierarchical shortcut folders and submenus.</dd></dl></div><div class="option" id="qs.shortcuts.*.command"><h3>command</h3><dl><dt>Type</dt><dd><code>null or string</code></dd><dt>Default</dt><dd><code>null</code></dd><dt>Example</dt><dd><pre>&quot;firefox&quot;</pre></dd><dt>Description</dt><dd>Optional shell command executed when the shortcut is activated.</dd></dl></div><div class="option" id="qs.shortcuts.*.icon"><h3>icon</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;&quot;</code></dd><dt>Example</dt><dd><pre>&quot;firefox&quot;</pre></dd><dt>Description</dt><dd>Icon name or path displayed alongside the shortcut.</dd></dl></div><div class="option" id="qs.shortcuts.*.path"><h3>path</h3><dl><dt>Type</dt><dd><code>null or string</code></dd><dt>Default</dt><dd><code>null</code></dd><dt>Example</dt><dd><pre>&quot;/home/myUser/Downloads&quot;</pre></dd><dt>Description</dt><dd>Optional filesystem path associated with the shortcut.</dd></dl></div><div class="option" id="qs.shortcuts.*.text"><h3>text</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Example</dt><dd><pre>&quot;Web Browser&quot;</pre></dd><dt>Description</dt><dd>Display name shown for the shortcut.</dd></dl></div></div></details></div></details></div></details><details class="group" id="this"><summary>this <span class="count">(47)</span></summary><div class="children"><div class="option" id="this.home"><h3>home</h3><dl><dt>Type</dt><dd><code>absolute path</code></dd><dt>Description</dt><dd>Directory to mirror to home directory</dd></dl></div><details class="group" id="this.host"><summary>host <span class="count">(17)</span></summary><div class="children"><div class="option" id="this.host.boot"><h3>boot</h3><dl><dt>Type</dt><dd><code>attribute set</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Description</dt><dd>Raw NixOS `boot.*` options.
+</dd></dl></div><div class="option" id="this.host.headless"><h3>headless</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Example</dt><dd><pre>true</pre></dd><dt>Description</dt><dd>Wether this host is a headless server</dd></dl></div><div class="option" id="this.host.hostname"><h3>hostname</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;nix&quot;</code></dd><dt>Example</dt><dd><pre>&quot;desktop&quot;</pre></dd><dt>Description</dt><dd>System hostname</dd></dl></div><div class="option" id="this.host.interface"><h3>interface</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[
+  &quot;eth0&quot;
+]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;enp119s0&quot;
+]</pre></dd><dt>Description</dt><dd>Network interfaces to configure</dd></dl></div><div class="option" id="this.host.ip"><h3>ip</h3><dl><dt>Type</dt><dd><code>null or string</code></dd><dt>Default</dt><dd><code>null</code></dd><dt>Example</dt><dd><pre>&quot;192.168.1.100&quot;</pre></dd><dt>Description</dt><dd>IP address to bind host to</dd></dl></div><details class="group" id="this.host.keys"><summary>keys <span class="count">(2)</span></summary><div class="children"><div class="option" id="this.host.keys.privateKeys"><h3>privateKeys</h3><dl><dt>Type</dt><dd><code>attribute set of string</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Example</dt><dd><pre>{ }</pre></dd><dt>Description</dt><dd>Private keys paths</dd></dl></div><div class="option" id="this.host.keys.publicKeys"><h3>publicKeys</h3><dl><dt>Type</dt><dd><code>attribute set of string</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Example</dt><dd><pre>{
+  age = &quot;age16u...&quot;;
+  host = &quot;ssh-ed25519 AAAAC3...&quot;;
+  ssh = &quot;ssh-ed25519 AAAAC3...&quot;;
+  wireguard = &quot;Oq0Za...&quot;;
+}</pre></dd><dt>Description</dt><dd>Public keys configuration</dd></dl></div></div></details><details class="group" id="this.host.modules"><summary>modules <span class="count">(6)</span></summary><div class="children"><div class="option" id="this.host.modules.hardware"><h3>hardware</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;cpu/intel&quot;
+  &quot;gpu/amd&quot;
+]</pre></dd><dt>Description</dt><dd>Hardware configuration modules to enable</dd></dl></div><div class="option" id="this.host.modules.networking"><h3>networking</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;default/wireless&quot;
+  &quot;caddy&quot;
+]</pre></dd><dt>Description</dt><dd>Networking modules to enable</dd></dl></div><div class="option" id="this.host.modules.programs"><h3>programs</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;default&quot;
+  &quot;thunar&quot;
+]</pre></dd><dt>Description</dt><dd>Program modules to enable</dd></dl></div><div class="option" id="this.host.modules.services"><h3>services</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;ssh&quot;
+  &quot;pairdrop&quot;
+]</pre></dd><dt>Description</dt><dd>Service modules to enable</dd></dl></div><div class="option" id="this.host.modules.system"><h3>system</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;nix&quot;
+  &quot;pkgs&quot;
+  &quot;gnome&quot;
+]</pre></dd><dt>Description</dt><dd>System-level modules to enable (e.g., desktop environments)</dd></dl></div><div class="option" id="this.host.modules.virtualisation"><h3>virtualisation</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  &quot;docker&quot;
+  &quot;vm&quot;
+]</pre></dd><dt>Description</dt><dd>Virtualisation modules to enable</dd></dl></div></div></details><div class="option" id="this.host.openTCP"><h3>openTCP</h3><dl><dt>Type</dt><dd><code>list of 16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  8080
+  3000
+]</pre></dd><dt>Description</dt><dd>Extra TCP ports to open in the firewall</dd></dl></div><div class="option" id="this.host.openUDP"><h3>openUDP</h3><dl><dt>Type</dt><dd><code>list of 16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Example</dt><dd><pre>[
+  19132
+]</pre></dd><dt>Description</dt><dd>Extra UDP ports to open in the firewall</dd></dl></div><div class="option" id="this.host.system"><h3>system</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;x86_64-linux&quot;</code></dd><dt>Example</dt><dd><pre>&quot;x86_64-linux&quot;</pre></dd><dt>Description</dt><dd>System architecture for the host. Available options are: x86_64-linux or aarch64-linux</dd></dl></div><div class="option" id="this.host.wgip"><h3>wgip</h3><dl><dt>Type</dt><dd><code>null or string</code></dd><dt>Default</dt><dd><code>null</code></dd><dt>Example</dt><dd><pre>&quot;10.10.10.10&quot;</pre></dd><dt>Description</dt><dd>WireGuard peer IP address</dd></dl></div></div></details><div class="option" id="this.installer"><h3>installer</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Example</dt><dd><pre>true</pre></dd><dt>Description</dt><dd>Whether this system is used as an installer.</dd></dl></div><details class="group" id="this.theme"><summary>theme <span class="count">(13)</span></summary><div class="children"><details class="group" id="this.theme.cursorTheme"><summary>cursorTheme <span class="count">(3)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>submodule</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Description</dt><dd class="undocumented">⚠ Not documented</dd></dl><div class="option" id="this.theme.cursorTheme.name"><h3>name</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;Adwaita&quot;</code></dd><dt>Description</dt><dd>Cursor theme name</dd></dl></div><div class="option" id="this.theme.cursorTheme.package"><h3>package</h3><dl><dt>Type</dt><dd><code>package</code></dd><dt>Default</dt><dd><code>&lt;derivation adwaita-icon-theme-51.0&gt;</code></dd><dt>Description</dt><dd>Package providing the cursor theme</dd></dl></div><div class="option" id="this.theme.cursorTheme.size"><h3>size</h3><dl><dt>Type</dt><dd><code>signed integer</code></dd><dt>Default</dt><dd><code>24</code></dd><dt>Description</dt><dd>Cursor size in pixels</dd></dl></div></div></details><div class="option" id="this.theme.enable"><h3>enable</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Example</dt><dd><pre>true</pre></dd><dt>Description</dt><dd>Whether to enable GTK theme configuration.</dd></dl></div><details class="group" id="this.theme.fonts"><summary>fonts <span class="count">(3)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>submodule</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Description</dt><dd class="undocumented">⚠ Not documented</dd></dl><div class="option" id="this.theme.fonts.monospace"><h3>monospace</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;DejaVu Sans Mono&quot;</code></dd><dt>Description</dt><dd>Monospace font family</dd></dl></div><div class="option" id="this.theme.fonts.packages"><h3>packages</h3><dl><dt>Type</dt><dd><code>list of package</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Description</dt><dd>Font packages to install</dd></dl></div><div class="option" id="this.theme.fonts.system"><h3>system</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;DejaVu Sans&quot;</code></dd><dt>Description</dt><dd>System UI font family</dd></dl></div></div></details><div class="option" id="this.theme.gtkSettings"><h3>gtkSettings</h3><dl><dt>Type</dt><dd><code>attribute set of string</code></dd><dt>Default</dt><dd><code>{
+  gtk-application-prefer-dark-theme = &quot;1&quot;;
+  gtk-cursor-theme-name = &quot;Bibata-Modern-Classic&quot;;
+  gtk-icon-theme-name = &quot;elementary-xfce-icon-theme&quot;;
+}</code></dd><dt>Description</dt><dd>GTK settings attributes</dd></dl></div><details class="group" id="this.theme.iconTheme"><summary>iconTheme <span class="count">(2)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>submodule</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Description</dt><dd class="undocumented">⚠ Not documented</dd></dl><div class="option" id="this.theme.iconTheme.name"><h3>name</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;Adwaita&quot;</code></dd><dt>Description</dt><dd>Icon theme name</dd></dl></div><div class="option" id="this.theme.iconTheme.package"><h3>package</h3><dl><dt>Type</dt><dd><code>package</code></dd><dt>Default</dt><dd><code>&lt;derivation adwaita-icon-theme-51.0&gt;</code></dd><dt>Description</dt><dd>Package providing the icon theme</dd></dl></div></div></details><div class="option" id="this.theme.name"><h3>name</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;crazy.css&quot;</code></dd><dt>Description</dt><dd>Active theme file name</dd></dl></div><div class="option" id="this.theme.styles"><h3>styles</h3><dl><dt>Type</dt><dd><code>absolute path</code></dd><dt>Default</dt><dd><code>/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/themes/css/gtk.css</code></dd><dt>Description</dt><dd>Resolved path to theme CSS file</dd></dl></div><div class="option" id="this.theme.wallpaper"><h3>wallpaper</h3><dl><dt>Type</dt><dd><code>absolute path</code></dd><dt>Default</dt><dd><code>/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/home/.background-image.png</code></dd><dt>Description</dt><dd>Path to wallpaper</dd></dl></div></div></details><details class="group" id="this.user"><summary>user <span class="count">(15)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>submodule</code></dd><dt>Default</dt><dd><code>{ }</code></dd><dt>Description</dt><dd>User configuration settings</dd></dl><details class="group" id="this.user.builder"><summary>builder <span class="count">(2)</span></summary><div class="children"><div class="option" id="this.user.builder.enable"><h3>enable</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Description</dt><dd>Enable Nix OS builder user</dd></dl></div><div class="option" id="this.user.builder.sshKeys"><h3>sshKeys</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[ ]</code></dd><dt>Description</dt><dd>Authorized SSH public keys for remote builder user</dd></dl></div></div></details><div class="option" id="this.user.enable"><h3>enable</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Example</dt><dd><pre>true</pre></dd><dt>Description</dt><dd>Whether to enable user configurations.</dd></dl></div><div class="option" id="this.user.i18n"><h3>i18n</h3><dl><dt>Type</dt><dd><code>null or string</code></dd><dt>Default</dt><dd><code>&quot;sv_SE.UTF-8&quot;</code></dd><dt>Example</dt><dd><pre>&quot;sv_SE.UTF-8&quot;</pre></dd><dt>Description</dt><dd>Specifies the locale, enabling locate, timeZone, and console keymap configurations</dd></dl></div><details class="group" id="this.user.me"><summary>me <span class="count">(10)</span></summary><div class="children"><div class="option" id="this.user.me.discord"><h3>discord</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;&quot;</code></dd><dt>Example</dt><dd><pre>&quot;https://discordapp.com/users/675530282849533952&quot;</pre></dd><dt>Description</dt><dd>Discord profile URL. Used for contact information in for example the README</dd></dl></div><div class="option" id="this.user.me.dotfilesDir"><h3>dotfilesDir</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;/home/pungkula/dotfiles&quot;</code></dd><dt>Example</dt><dd><pre>&quot;/home/myUsername/dotfiles&quot;</pre></dd><dt>Description</dt><dd>Path of the users flake directory</dd></dl></div><div class="option" id="this.user.me.email"><h3>email</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;quackhack@protonmail.com&quot;</code></dd><dt>Example</dt><dd><pre>&quot;quackhack@protonmail.com&quot;</pre></dd><dt>Description</dt><dd>Email address. Used for contact information in for example the README</dd></dl></div><div class="option" id="this.user.me.extraGroups"><h3>extraGroups</h3><dl><dt>Type</dt><dd><code>list of string</code></dd><dt>Default</dt><dd><code>[
+  &quot;networkmanager&quot;
+  &quot;wheel&quot;
+  &quot;dialout&quot;
+  &quot;docker&quot;
+  &quot;dockeruser&quot;
+  &quot;users&quot;
+  &quot;pungkula&quot;
+  &quot;adbusers&quot;
+  &quot;audio&quot;
+  &quot;at&quot;
+]</code></dd><dt>Description</dt><dd>Extra groups for main user</dd></dl></div><div class="option" id="this.user.me.hashedPassword"><h3>hashedPassword</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;$y$j9T$m8hPD36i1VMaO5rurbZ4j0$KpzQyat.F6NoWFKpisEj77TvpN2wBGB8ezd26QoKDj6&quot;</code></dd><dt>Description</dt><dd>Hashed password for main user, create one with mkpw</dd></dl></div><div class="option" id="this.user.me.matrix"><h3>matrix</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;&quot;</code></dd><dt>Example</dt><dd><pre>&quot;https://matrix.to/#/#my-matrix-room:matrix.org&quot;</pre></dd><dt>Description</dt><dd>Matrix profile URL. Used for contact information in for example the README</dd></dl></div><details class="group" id="this.user.me.mobileDevices"><summary>mobileDevices <span class="count">(2)</span></summary><div class="children"><dl><dt>Type</dt><dd><code>attribute set of (submodule)</code></dd><dt>Default</dt><dd><code>{
+  iphone = {
+    pubkey = &quot;UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw=&quot;;
+    wgip = &quot;10.0.0.7&quot;;
+  };
+  tablet = {
+    pubkey = &quot;ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4=&quot;;
+    wgip = &quot;10.0.0.8&quot;;
+  };
+}</code></dd><dt>Description</dt><dd>Mapping of mobile devices to their WireGuard configurations.</dd></dl><details class="group" id="this.user.me.mobileDevices.&lt;name&gt;"><summary>&lt;name&gt; <span class="count">(2)</span></summary><div class="children"><div class="option" id="this.user.me.mobileDevices.&lt;name&gt;.pubkey"><h3>pubkey</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Description</dt><dd>WireGuard public key for the device</dd></dl></div><div class="option" id="this.user.me.mobileDevices.&lt;name&gt;.wgip"><h3>wgip</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Description</dt><dd>WireGuard IP address for the device</dd></dl></div></div></details></div></details><div class="option" id="this.user.me.name"><h3>name</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;pungkula&quot;</code></dd><dt>Example</dt><dd><pre>&quot;myUsername&quot;</pre></dd><dt>Description</dt><dd>Primary admin username</dd></dl></div><div class="option" id="this.user.me.repo"><h3>repo</h3><dl><dt>Type</dt><dd><code>string</code></dd><dt>Default</dt><dd><code>&quot;git@github.com:QuackHack-McBlindy/dotfiles.git&quot;</code></dd><dt>Example</dt><dd><pre>&quot;git@github.com/myUsername/dotfiles.git&quot;</pre></dd><dt>Description</dt><dd>The users GitHub dotfiles repository</dd></dl></div></div></details><details class="group" id="this.user.yubikey"><summary>yubikey <span class="count">(1)</span></summary><div class="children"><div class="option" id="this.user.yubikey.enable"><h3>enable</h3><dl><dt>Type</dt><dd><code>boolean</code></dd><dt>Default</dt><dd><code>false</code></dd><dt>Description</dt><dd>Enable YubiKey and PAM authentication</dd></dl></div></div></details></div></details></div></details>
+      <p id="empty">No matching options.</p>
+    </section>
+  </main>
+</div>
+<script>
+
+(function () {
+  const html = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+
+  function applyTheme(t) {
+    html.dataset.theme = t;
+    toggle.textContent = t === 'dark' ? '☀️' : '🌙';
+    toggle.title = t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    try { localStorage.setItem('zigduck-theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('zigduck-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') applyTheme(saved);
+  else applyTheme(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  toggle.addEventListener('click', () => {
+    applyTheme(html.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  const options = Array.from(document.querySelectorAll('main .option'));
+  const allDetails = Array.from(document.querySelectorAll('details'));
+  const sideLis = Array.from(document.querySelectorAll('#sidebar-scroll li'));
+  const search = document.getElementById('search');
+  const empty = document.getElementById('empty');
+  const main = document.getElementById('main');
+
+  const depth = el => { let d = 0; while (el.parentElement) { d++; el = el.parentElement; } return d; };
+  const detailsDesc = allDetails.slice().sort((a, b) => depth(b) - depth(a));
+  const sideLisDesc = sideLis.slice().sort((a, b) => depth(b) - depth(a));
+
+  const initialOpen = new Map();
+  allDetails.forEach(d => initialOpen.set(d, d.open));
+
+  function openAncestors(el) {
+    let p = el.parentElement;
+    while (p) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      p = p.parentElement;
+    }
+  }
+
+  document.querySelectorAll('#sidebar a').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      openAncestors(target);
+      openAncestors(a);
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  search.addEventListener('input', () => {
+    const q = search.value.toLowerCase().trim();
+
+    options.forEach(el => el.classList.remove('hidden'));
+    allDetails.forEach(d => d.classList.remove('hidden'));
+    sideLis.forEach(li => li.classList.remove('hidden'));
+
+    if (!q) {
+      initialOpen.forEach((open, d) => { d.open = open; });
+      empty.style.display = 'none';
+      return;
+    }
+
+    options.forEach(el => {
+      if (!el.textContent.toLowerCase().includes(q)) el.classList.add('hidden');
+    });
+
+    detailsDesc.forEach(d => {
+      if (!d.classList.contains('group')) return;
+      const summary = d.querySelector(':scope > summary');
+      const summaryMatch = summary && summary.textContent.toLowerCase().includes(q);
+      if (summaryMatch) d.querySelectorAll('.hidden').forEach(x => x.classList.remove('hidden'));
+      const hasVisible = d.querySelector('.option:not(.hidden)');
+      if (summaryMatch || hasVisible) d.open = true;
+      else d.classList.add('hidden');
+    });
+
+    sideLisDesc.forEach(li => {
+      const own = li.querySelector(':scope > a, :scope > details > summary');
+      const ownMatch = own && own.textContent.toLowerCase().includes(q);
+      const det = li.querySelector(':scope > details');
+
+      if (ownMatch) {
+        li.querySelectorAll('li').forEach(x => x.classList.remove('hidden'));
+        li.querySelectorAll('details').forEach(x => x.open = true);
+      }
+
+      const childVisible = Array.from(li.querySelectorAll(':scope > details > ul > li'))
+        .some(c => !c.classList.contains('hidden'));
+
+      if (!ownMatch && !childVisible) li.classList.add('hidden');
+      else if (det) det.open = true;
+    });
+
+    empty.style.display = main.querySelector('.option:not(.hidden)') ? 'none' : 'block';
+  });
+
+  toggle.textContent = html.dataset.theme === 'dark' ? '☀️' : '🌙';
+})();
+
+</script>
+</body>
+</html>

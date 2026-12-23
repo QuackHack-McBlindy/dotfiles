@@ -1,0 +1,1009 @@
+{
+  "this.home": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/home.nix"
+    ],
+    "description": "Directory to mirror to home directory",
+    "loc": [
+      "this",
+      "home"
+    ],
+    "readOnly": false,
+    "type": "absolute path"
+  },
+  "this.host.boot": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Raw NixOS `boot.*` options.\n",
+    "loc": [
+      "this",
+      "host",
+      "boot"
+    ],
+    "readOnly": false,
+    "type": "attribute set"
+  },
+  "this.host.headless": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Wether this host is a headless server",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "this",
+      "host",
+      "headless"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "this.host.hostname": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"nix\""
+    },
+    "description": "System hostname",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"desktop\""
+    },
+    "loc": [
+      "this",
+      "host",
+      "hostname"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.host.interface": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[\n  \"eth0\"\n]"
+    },
+    "description": "Network interfaces to configure",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"enp119s0\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "interface"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.ip": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "null"
+    },
+    "description": "IP address to bind host to",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"192.168.1.100\""
+    },
+    "loc": [
+      "this",
+      "host",
+      "ip"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "this.host.keys.privateKeys": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Private keys paths",
+    "example": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "loc": [
+      "this",
+      "host",
+      "keys",
+      "privateKeys"
+    ],
+    "readOnly": false,
+    "type": "attribute set of string"
+  },
+  "this.host.keys.publicKeys": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Public keys configuration",
+    "example": {
+      "_type": "literalExpression",
+      "text": "{\n  age = \"age16u...\";\n  host = \"ssh-ed25519 AAAAC3...\";\n  ssh = \"ssh-ed25519 AAAAC3...\";\n  wireguard = \"Oq0Za...\";\n}"
+    },
+    "loc": [
+      "this",
+      "host",
+      "keys",
+      "publicKeys"
+    ],
+    "readOnly": false,
+    "type": "attribute set of string"
+  },
+  "this.host.modules.hardware": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Hardware configuration modules to enable",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"cpu/intel\"\n  \"gpu/amd\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "hardware"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.modules.networking": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Networking modules to enable",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"default/wireless\"\n  \"caddy\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "networking"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.modules.programs": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Program modules to enable",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"default\"\n  \"thunar\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "programs"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.modules.services": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Service modules to enable",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"ssh\"\n  \"pairdrop\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "services"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.modules.system": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "System-level modules to enable (e.g., desktop environments)",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"nix\"\n  \"pkgs\"\n  \"gnome\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "system"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.modules.virtualisation": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Virtualisation modules to enable",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  \"docker\"\n  \"vm\"\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "modules",
+      "virtualisation"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.host.openTCP": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Extra TCP ports to open in the firewall",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  8080\n  3000\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "openTCP"
+    ],
+    "readOnly": false,
+    "type": "list of 16 bit unsigned integer; between 0 and 65535 (both inclusive)"
+  },
+  "this.host.openUDP": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Extra UDP ports to open in the firewall",
+    "example": {
+      "_type": "literalExpression",
+      "text": "[\n  19132\n]"
+    },
+    "loc": [
+      "this",
+      "host",
+      "openUDP"
+    ],
+    "readOnly": false,
+    "type": "list of 16 bit unsigned integer; between 0 and 65535 (both inclusive)"
+  },
+  "this.host.system": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"x86_64-linux\""
+    },
+    "description": "System architecture for the host. Available options are: x86_64-linux or aarch64-linux",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"x86_64-linux\""
+    },
+    "loc": [
+      "this",
+      "host",
+      "system"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.host.wgip": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "null"
+    },
+    "description": "WireGuard peer IP address",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"10.10.10.10\""
+    },
+    "loc": [
+      "this",
+      "host",
+      "wgip"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "this.installer": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Whether this system is used as an installer.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "this",
+      "installer"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "this.theme.cursorTheme": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "This option has no description.",
+    "loc": [
+      "this",
+      "theme",
+      "cursorTheme"
+    ],
+    "readOnly": false,
+    "type": "submodule"
+  },
+  "this.theme.cursorTheme.name": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"Adwaita\""
+    },
+    "description": "Cursor theme name",
+    "loc": [
+      "this",
+      "theme",
+      "cursorTheme",
+      "name"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.theme.cursorTheme.package": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "<derivation adwaita-icon-theme-51.0>"
+    },
+    "description": "Package providing the cursor theme",
+    "loc": [
+      "this",
+      "theme",
+      "cursorTheme",
+      "package"
+    ],
+    "readOnly": false,
+    "type": "package"
+  },
+  "this.theme.cursorTheme.size": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "24"
+    },
+    "description": "Cursor size in pixels",
+    "loc": [
+      "this",
+      "theme",
+      "cursorTheme",
+      "size"
+    ],
+    "readOnly": false,
+    "type": "signed integer"
+  },
+  "this.theme.enable": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/system/gtk.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Whether to enable GTK theme configuration.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "this",
+      "theme",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "this.theme.fonts": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "This option has no description.",
+    "loc": [
+      "this",
+      "theme",
+      "fonts"
+    ],
+    "readOnly": false,
+    "type": "submodule"
+  },
+  "this.theme.fonts.monospace": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"DejaVu Sans Mono\""
+    },
+    "description": "Monospace font family",
+    "loc": [
+      "this",
+      "theme",
+      "fonts",
+      "monospace"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.theme.fonts.packages": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Font packages to install",
+    "loc": [
+      "this",
+      "theme",
+      "fonts",
+      "packages"
+    ],
+    "readOnly": false,
+    "type": "list of package"
+  },
+  "this.theme.fonts.system": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"DejaVu Sans\""
+    },
+    "description": "System UI font family",
+    "loc": [
+      "this",
+      "theme",
+      "fonts",
+      "system"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.theme.gtkSettings": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/system/gtk.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{\n  gtk-application-prefer-dark-theme = \"1\";\n  gtk-cursor-theme-name = \"Bibata-Modern-Classic\";\n  gtk-icon-theme-name = \"elementary-xfce-icon-theme\";\n}"
+    },
+    "description": "GTK settings attributes",
+    "loc": [
+      "this",
+      "theme",
+      "gtkSettings"
+    ],
+    "readOnly": false,
+    "type": "attribute set of string"
+  },
+  "this.theme.iconTheme": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "This option has no description.",
+    "loc": [
+      "this",
+      "theme",
+      "iconTheme"
+    ],
+    "readOnly": false,
+    "type": "submodule"
+  },
+  "this.theme.iconTheme.name": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"Adwaita\""
+    },
+    "description": "Icon theme name",
+    "loc": [
+      "this",
+      "theme",
+      "iconTheme",
+      "name"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.theme.iconTheme.package": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "<derivation adwaita-icon-theme-51.0>"
+    },
+    "description": "Package providing the icon theme",
+    "loc": [
+      "this",
+      "theme",
+      "iconTheme",
+      "package"
+    ],
+    "readOnly": false,
+    "type": "package"
+  },
+  "this.theme.name": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"crazy.css\""
+    },
+    "description": "Active theme file name",
+    "loc": [
+      "this",
+      "theme",
+      "name"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.theme.styles": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/modules/themes/css/gtk.css"
+    },
+    "description": "Resolved path to theme CSS file",
+    "loc": [
+      "this",
+      "theme",
+      "styles"
+    ],
+    "readOnly": true,
+    "type": "absolute path"
+  },
+  "this.theme.wallpaper": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/home/.background-image.png"
+    },
+    "description": "Path to wallpaper",
+    "loc": [
+      "this",
+      "theme",
+      "wallpaper"
+    ],
+    "readOnly": false,
+    "type": "absolute path"
+  },
+  "this.user": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "User configuration settings",
+    "loc": [
+      "this",
+      "user"
+    ],
+    "readOnly": false,
+    "type": "submodule"
+  },
+  "this.user.builder.enable": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Enable Nix OS builder user",
+    "loc": [
+      "this",
+      "user",
+      "builder",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "this.user.builder.sshKeys": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "Authorized SSH public keys for remote builder user",
+    "loc": [
+      "this",
+      "user",
+      "builder",
+      "sshKeys"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.user.enable": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Whether to enable user configurations.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "this",
+      "user",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "this.user.i18n": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"sv_SE.UTF-8\""
+    },
+    "description": "Specifies the locale, enabling locate, timeZone, and console keymap configurations",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"sv_SE.UTF-8\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "i18n"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "this.user.me.discord": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"\""
+    },
+    "description": "Discord profile URL. Used for contact information in for example the README",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"https://discordapp.com/users/675530282849533952\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "discord"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.dotfilesDir": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"/home/pungkula/dotfiles\""
+    },
+    "description": "Path of the users flake directory",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"/home/myUsername/dotfiles\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "dotfilesDir"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.email": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"quackhack@protonmail.com\""
+    },
+    "description": "Email address. Used for contact information in for example the README",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"quackhack@protonmail.com\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "email"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.extraGroups": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[\n  \"networkmanager\"\n  \"wheel\"\n  \"dialout\"\n  \"docker\"\n  \"dockeruser\"\n  \"users\"\n  \"pungkula\"\n  \"adbusers\"\n  \"audio\"\n  \"at\"\n]"
+    },
+    "description": "Extra groups for main user",
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "extraGroups"
+    ],
+    "readOnly": false,
+    "type": "list of string"
+  },
+  "this.user.me.hashedPassword": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"$y$j9T$m8hPD36i1VMaO5rurbZ4j0$KpzQyat.F6NoWFKpisEj77TvpN2wBGB8ezd26QoKDj6\""
+    },
+    "description": "Hashed password for main user, create one with mkpw",
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "hashedPassword"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.matrix": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"\""
+    },
+    "description": "Matrix profile URL. Used for contact information in for example the README",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"https://matrix.to/#/#my-matrix-room:matrix.org\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "matrix"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.mobileDevices": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{\n  iphone = {\n    pubkey = \"UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw=\";\n    wgip = \"10.0.0.7\";\n  };\n  tablet = {\n    pubkey = \"ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4=\";\n    wgip = \"10.0.0.8\";\n  };\n}"
+    },
+    "description": "Mapping of mobile devices to their WireGuard configurations.",
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "mobileDevices"
+    ],
+    "readOnly": false,
+    "type": "attribute set of (submodule)"
+  },
+  "this.user.me.mobileDevices.<name>.pubkey": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "description": "WireGuard public key for the device",
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "mobileDevices",
+      "<name>",
+      "pubkey"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.mobileDevices.<name>.wgip": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "description": "WireGuard IP address for the device",
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "mobileDevices",
+      "<name>",
+      "wgip"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.name": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"pungkula\""
+    },
+    "description": "Primary admin username",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"myUsername\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "name"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.me.repo": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"git@github.com:QuackHack-McBlindy/dotfiles.git\""
+    },
+    "description": "The users GitHub dotfiles repository",
+    "example": {
+      "_type": "literalExpression",
+      "text": "\"git@github.com/myUsername/dotfiles.git\""
+    },
+    "loc": [
+      "this",
+      "user",
+      "me",
+      "repo"
+    ],
+    "readOnly": false,
+    "type": "string"
+  },
+  "this.user.yubikey.enable": {
+    "declarations": [
+      "/nix/store/9mfra2dl1fl658jm5xmxn0gcvk0s7v4w-source/options/this.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Enable YubiKey and PAM authentication",
+    "loc": [
+      "this",
+      "user",
+      "yubikey",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  }
+}

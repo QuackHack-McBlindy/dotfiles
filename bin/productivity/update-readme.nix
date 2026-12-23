@@ -373,6 +373,11 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
           hyprland)
             hyprctl version 2>/dev/null | awk 'NR==1 {print $2}' || echo "unknown"
             ;;
+          quickshell)
+            quickshell --version 2>/dev/null |
+              awk 'NR==1 && $2 { print $2; found=1 }
+                   END { if (!found) print "unknown" }'
+            ;;
           gnome)
             gnome-shell --version 2>/dev/null | awk '{print $3}' || echo "unknown"
             ;;
@@ -435,12 +440,24 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
 
         total_posts=$(get_config_value '.totalPosts')
 
+        quickshell_version=$(get_version quickshell)
+
+        keybinds_count=$(${pkgs.gawk}/bin/awk '
+          /<!-- KEYBINDS_START -->/ { in_section=1; next }
+          /<!-- KEYBINDS_END -->/   { in_section=0 }
+          in_section && /^\| `/     { count++ }
+          END { print count+0 }
+        ' "$file")
+
+        dt_info "Keybindings count: $keybinds_count"
+
         # 🦆 duck say ⮞ construct badge URLs
         nixos_badge="https://img.shields.io/badge/NixOS-''${nixos_version}-blue?style=flat-square\\&logo=NixOS\\&logoColor=white"
         linux_badge="https://img.shields.io/badge/Linux-''${kernel_version}-red?style=flat-square\\&logo=linux\\&logoColor=white"
         nix_badge="https://img.shields.io/badge/Nix-''${nix_version}-blue?style=flat-square\\&logo=nixos\\&logoColor=white"
         bash_badge="https://img.shields.io/badge/bash-''${bash_version}-red?style=flat-square\\&logo=gnubash\\&logoColor=white"
         hyprland_badge="https://img.shields.io/badge/Hyprland-''${hyprland_version}-00a8cc?style=flat-square\\&logo=hyprland\\&logoColor=white"
+        quickshell_badge="https://img.shields.io/badge/Quickshell-''${quickshell_version}-0ea5e9?style=plastic"
         gnome_badge="https://img.shields.io/badge/GNOME-''${gnome_version}-purple?style=flat-square\\&logo=gnome\\&logoColor=white"
         python_badge="https://img.shields.io/badge/Python-''${python_version}-%23FFD43B?style=flat-square\\&logo=python\\&logoColor=white"
         rust_badge="https://img.shields.io/badge/Rust-''${rustc_version}-orange?style=flat-square\\&logo=rust\\&logoColor=white"
@@ -485,6 +502,8 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
           -e "s|🔒_Secrets-[0-9]*-dc2626|🔒_Secrets-$(get_config_value '.secrets')-dc2626|g" \
           -e "s|📺_Channels-[0-9]*-0891b2|📺_Channels-''${channels_count}-0891b2|g" \
           -e "s|📺_TVs-[0-9]*-0891b2|📺_TVs-''${tvs_count}-0891b2|g" \
+          -e "s|https://img.shields.io/badge/Quickshell-[^)]*|$quickshell_badge|g" \
+          -e "s|⌨️_Keybindings-[0-9]*-2563eb|⌨️_Keybindings-''${keybinds_count}-2563eb|g" \
           -e "s|📝_Posts-[0-9]*-[a-fA-F0-9]*|📝_Posts-$total_posts-7c3aed|g" \
           "$file" > "$temp_file" && mv "$temp_file" "$file"
       }

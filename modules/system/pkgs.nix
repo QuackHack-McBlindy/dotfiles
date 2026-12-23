@@ -16,7 +16,7 @@
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
                 pkgs.duckPUCK
-
+                pkgs.cava
                 pkgs.neovim
                 pkgs.vim
                 pkgs.emacs-gtk
@@ -52,6 +52,7 @@
         # 🦆 says⮞ FATLAP
             (lib.mkIf (config.networking.hostName == "laptop") [
               pkgs.duckPUCK
+              pkgs.cava
 
             ])
 
@@ -72,6 +73,7 @@
                 pkgs.hypr_magnifier
                 pkgs.npth
                 pkgs.mpv
+                pkgs.playerctl
                 pkgs.nix-output-monitor
                 pkgs.procps
                 pkgs.kagi

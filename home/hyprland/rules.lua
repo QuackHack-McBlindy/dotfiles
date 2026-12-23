@@ -49,9 +49,12 @@ hl.layer_rule({
 --===============================--
 -- WINDOW RULES
 --===============================--
+--===============================--
+-- WORKSPACE WINDOW LIMITS
+--===============================--
 
--- MAX 4 WINDOWS PER WORKSPACE
 local MAX_TILED = 4
+local EXCLUSIVE_WORKSPACE = 1
 
 hl.on("window.open", function(w)
     if w.floating then return end
@@ -59,25 +62,45 @@ hl.on("window.open", function(w)
     local ws = w.workspace
     if not ws then return end
 
+    -- WORKSPACE 1: ONLY ONE TILED WINDOW
+    local limit = ws.id == EXCLUSIVE_WORKSPACE and 1 or MAX_TILED
+
     local function tiledCount(workspace)
         local count = 0
+
         for _, win in ipairs(hl.get_windows({ workspace = workspace })) do
             if not win.floating then
                 count = count + 1
             end
         end
+
         return count
     end
 
-    if tiledCount(ws.id) <= MAX_TILED then return end
+    if tiledCount(ws.id) <= limit then return end
 
+    -- FIND NEXT WORKSPACE WITH ROOM
     local target = ws.id + 1
+
+    if target == EXCLUSIVE_WORKSPACE then
+        target = target + 1
+    end
+
     while true do
         local nextWs = hl.get_workspace(target)
-        if not nextWs or tiledCount(target) < MAX_TILED then
+
+        local targetLimit =
+            target == EXCLUSIVE_WORKSPACE and 1 or MAX_TILED
+
+        if not nextWs or tiledCount(target) < targetLimit then
             break
         end
+
         target = target + 1
+
+        if target == EXCLUSIVE_WORKSPACE then
+            target = target + 1
+        end
     end
 
     hl.dispatch(hl.dsp.window.move({
@@ -86,12 +109,89 @@ hl.on("window.open", function(w)
     }))
 end)
 
+--─────────────────────────────────
+-- QUICKSHELL WINDOWS
+--─────────────────────────────────
+-- SEARCH
+hl.window_rule({
+    match = { title = "Quack Search" },
+    float = true,
+    size = "352 490",
+    move = "140 42",
+})
+
+-- QWACKIFY
+hl.window_rule({
+    match = { title = "Qwackify" },
+    float = true,
+    size = "369 429",
+    move = "337 43",
+})
+
+-- QWACKIFY PLAYLIST
+hl.window_rule({
+    match = { title = "Qwackify Playlist" },
+    float = true,
+    size = "260 430",
+    move = "710 41",
+})
+
+-- WEATHER
+hl.window_rule({
+    match = { title = "Quack Weather" },
+    float = true,
+    size = "323 558",
+    move = "742 52",
+})
+
+-- NOTIFICATION HISTORY
+hl.window_rule({
+    match = { title = "Quack Notification History" },
+    float = true,
+    size = "521 625",
+    move = "699 40",
+})
+
+-- NETWORK
+hl.window_rule({
+    match = { title = "Quack Network" },
+    float = true,
+    size = "275 424",
+    move = "1444 38",
+})
+
+-- CALENDAR
+hl.window_rule({
+    match = { title = "Quack Calendar" },
+    float = true,
+    size = "267 440",
+    move = "1630 42",
+})
+
+-- TRAFIKLAB
+hl.window_rule({
+    match = { title = "Quack TrafikLab" },
+    float = true,
+    size = "440 280",
+    move = "1160 39",
+})
+
 
 --─────────────────────────────────
 -- FIREFOX
 hl.window_rule({
     match = { class = "^(firefox|firefox-esr)$" },
     scroll_touchpad = 0.1,
+    workspace = "2",
+})
+
+
+--─────────────────────────────────
+-- GEDIT
+hl.window_rule({
+    match = { class = "^(gedit|Gedut)$" },
+    scroll_touchpad = 0.1,
+    workspace = "3",
 })
 
 
@@ -118,14 +218,18 @@ hl.window_rule({
 -- GHOSTTY
 hl.window_rule({
     match = { class = "^(com.mitchellh.ghostty)$" },
-    workspace = "9",
+    workspace = "1",
+    size = "936 383",
+    move = "24 669",
 })
+
 
 --─────────────────────────────────
 -- THUNAR
 hl.window_rule({
     match = { class = "^(thunar)$" },
-    workspace = "8",
+    -- workspace = "8",
+    float = true,
 })
 
 --─────────────────────────────────
@@ -140,6 +244,20 @@ hl.window_rule({
 hl.window_rule({
     match = { class = "^(vesktop)$" },
     workspace = "7",
+})
+
+--─────────────────────────────────
+-- MPV
+hl.window_rule({
+    match = { class = "^(mpv)$" },
+    workspace = "10",
+})
+
+--─────────────────────────────────
+-- VLC
+hl.window_rule({
+    match = { class = "^(vlc)$" },
+    workspace = "10",
 })
 
 --─────────────────────────────────
