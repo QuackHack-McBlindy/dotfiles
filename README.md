@@ -1,8 +1,6 @@
-d# ❄️🦯🦆 **QuackHack-McBLindy NixOS dotfiles** <br>
+# ❄️🦯🦆 **QuackHack-McBLindy NixOS dotfiles** <br>
 
 <!-- VERSIONS_START -->
-![CI](https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/nix.yml/badge.svg)
-![License](https://img.shields.io/badge/license-MIT-black?style=plastic-square&logo=opensourceinitiative&logoColor=white)
 ![NixOS](https://img.shields.io/badge/NixOS-27.05-blue?style=flat-square&logo=NixOS&logoColor=white)
 ![Nix](https://img.shields.io/badge/Nix-2.35.6-blue?style=flat-square&logo=nixos&logoColor=white)
 ![Linux Kernel](https://img.shields.io/badge/Linux-6.18.68-red?style=flat-square&logo=linux&logoColor=white)
@@ -32,6 +30,10 @@ _This is a <abbr title="Magically automated with duck-powered quackery">automagi
   
   <a href="https://github.com/sponsors/QuackHack-McBlindy"><img src=".github/sponsor.svg" alt="GitHub Sponsors"></a>
   <a href="https://buymeacoffee.com/quackhackmcblindy"><img src=".github/sponsor_coffee.svg" alt="Buy Me a Coffee"></a>
+
+  <img src="https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/build.yml/badge.svg" alt="Build">
+  <img src="https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/docs.yml/badge.svg" alt="Docs">
+  <img src="https://img.shields.io/badge/license-MIT-black?style=plastic-square&logo=opensourceinitiative&logoColor=white" alt="License">
   
 </div>
 
@@ -67,8 +69,8 @@ __easily expanded and used to deploy, doc, and duck around__<br>
   - [Hyprland](#Hyprland)
   - [Keybindings](#keybindings)
 - [Flake](#flake)
-- [Quick Start](#installation)
-- [yo CLI](#yo)
+- [Quick Start](#quick-start)
+- [yo CLI](#yo-cli)
   - [Available commands](#available-commands)
 - [Contact](#contact)
 - [Star History](#star-history)
@@ -1979,7 +1981,7 @@ For specific command help:
 
 <br>
 
-<img src="home/total-stars.png" alt="QuackHack-McBLindy Star History" width="320px">
+<img src="home/total-stars.svg" alt="QuackHack-McBLindy Star History" width="380px">
 
 <br>
 
