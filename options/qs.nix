@@ -61,7 +61,7 @@ let
     };
   });
 
-  jsonConfig = {
+  jsonStatic = {
     inherit (cfg)
       soundFile
       excludedApps
@@ -76,13 +76,6 @@ let
       popupRadius
       popupPadding
       popupSpacing
-      background
-      foreground
-      bodyColor
-      appColor
-      mutedColor
-      borderColor
-      urgentBorderColor
       popupAppFontSize
       popupTitleFontSize
       popupBodyFontSize
@@ -96,18 +89,47 @@ let
       historyCardSpacing
       historyCardPadding
       historyCardRadius
+      historyAppFontSize
+      historyTitleFontSize
+      historyBodyFontSize
+      historyMetaFontSize;
+  };
+
+  jsonColorsStatic = {
+    inherit (cfg)
+      background
+      foreground
+      bodyColor
+      appColor
+      mutedColor
+      borderColor
+      urgentBorderColor
       historyBackground
       historyForeground
       historyMutedColor
       historyCardBackground
       historyCardBorder
       historyUrgentBorder
-      historySeparatorColor
-      historyAppFontSize
-      historyTitleFontSize
-      historyBodyFontSize
-      historyMetaFontSize;
+      historySeparatorColor;
   };
+
+  jsonColorsTemplate = {
+    background = "{{ background }}";
+    foreground = "{{ foreground }}";
+    bodyColor = "{{ color7 }}";
+    appColor = "{{ color6 }}";
+    mutedColor = "{{ color8 }}";
+    borderColor = "{{ color8 }}";
+    urgentBorderColor = "{{ color1 }}";
+    historyBackground = "{{ background }}";
+    historyForeground = "{{ foreground }}";
+    historyMutedColor = "{{ color8 }}";
+    historyCardBackground = "{{ color0 }}";
+    historyCardBorder = "{{ color8 }}";
+    historyUrgentBorder = "{{ color1 }}";
+    historySeparatorColor = "{{ color8 }}";
+  };
+
 
   shortcutsConfig = {
     inherit (config.qs)
@@ -167,6 +189,15 @@ in {
       default = "/home/pungkula/dotfiles/modules/themes/sounds/quack.mp3";
       example = "/home/myUser/.config/sounds/notification.mp3";
       description = "Path to the audio file played when a notification is received.";
+    };
+
+    useWallpaperColors = mkOption {
+      type = types.bool;
+      default =
+        let w = config.this.theme.wallpaper or null;
+        in w != null && toString w != "";
+      example = true;
+      description = "Generate notification colors from the wallpaper via wallust. Sizes and layout still come from these options.";
     };
 
     excludedApps = mkOption {
@@ -479,8 +510,44 @@ in {
           defaultPlaylist = config.qs.playlist;
         });
 
+      file.".config/quickshell/media-cava.conf" = ''
+        # four-band CAVA stream for the media artwork frame.
+        [general]
+        bars = 4
+        framerate = 30
+        autosens = 1
+        sensitivity = 100
+
+        [input]
+        method = pipewire
+        source = auto
+        active = 1
+
+        [output]
+        method = raw
+        raw_target = /dev/stdout
+        data_format = ascii
+        ascii_max_range = 100
+        bar_delimiter = 59
+        frame_delimiter = 10
+
+        [smoothing]
+        monstercat = 0
+        waves = 0
+        noise_reduction = 0.77
+      '';
+
+    })
+
+    (lib.mkIf (cfg.enable && !cfg.useWallpaperColors) {
       file.".config/quickshell/notification-config.json" =
-        toString (jsonFormat.generate "notifications.json" jsonConfig);
+        toString (jsonFormat.generate "notifications.json"
+          (jsonStatic // jsonColorsStatic));
+    })
+
+    (lib.mkIf (cfg.enable && cfg.useWallpaperColors) {
+      environment.etc."wallust/templates/quickshell-notifications.json".text =
+        builtins.toJSON (jsonStatic // jsonColorsTemplate);
     })
 
     {

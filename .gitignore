@@ -16,8 +16,6 @@ home/.config/Yubico
 home/sketchbook/dump
 home/.local/share/piper
 
-modules/home
-moudles/home/
 
 modules/networking/caddy.nix.save
 

@@ -1,4 +1,4 @@
-# dotfiles/home/curlrc.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+# dotfiles/modules/home/curlrc.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
 #  » ★ QuackHack-McBLindy.com ★ «
 {
   config,

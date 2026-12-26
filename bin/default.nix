@@ -23,6 +23,17 @@
       ) entries;
     in lib.flatten modules; # 🦆 duck say ⮞ flatten list of lists go single list - no nested duck nestz here
 
+   importModulesDir = dir:
+    let
+      entries = builtins.readDir dir; # 🦆 read all files & subfolders in dir
+    in lib.flatten (lib.attrsets.mapAttrsToList (name: type:
+      let path = dir + "/${name}";
+      in if type != "directory" && lib.hasSuffix ".nix" name then
+        [ path ]   # 🦆 duck say ⮞ top-level nix file, waddle it in
+      else
+        []         # 🦆 duck say ⮞ subdir or non-nix file, skip it (no diving this time)
+    ) entries);
+
   # 🦆 duck say ⮞ list all hostz - all ducks in the pond
   sysHosts = lib.attrNames self.nixosConfigurations;
   # 🦆 duck say ⮞ list all devShells - ducklingz ready to hatch dem dev env
@@ -87,14 +98,14 @@ in { # 🦆 says ⮞ waddle every script file in, one ducky at a time, handin' i
       # 🦆 says ⮞ swe' shadows da generic swe in da script - script getz da personal one
       swe = swe';
     } # 🦆 duck say ⮞ import everythang in defined directories
-  ) (importModulesRecursive ./system ++    # 🦆 duck say ⮞ ++
-      importModulesRecursive ./home ++    # 🦆 duck say ⮞ ++
-      importModulesRecursive ./security ++   # 🦆 duck say ⮞ ++
-      importModulesRecursive ./maintenance ++ # 🦆 duck say ⮞ +++++ plus plus plus rots of duck's give lot'z of luck
-      importModulesRecursive ./phone ++
-      importModulesRecursive ./productivity ++
-      importModulesRecursive ./network ++
-      importModulesRecursive ./media ++
-      importModulesRecursive ./files ++
-      importModulesRecursive ./misc # 🦆 duck say ⮞ enuff enuff dis iz last you have ducks word on dat
+  ) (importModulesRecursive ./system  ++ # 🦆 duck say ⮞ ++
+      importModulesDir ./home         ++ # 🦆 duck say ⮞ ++
+      importModulesDir ./security     ++ # 🦆 duck say ⮞ ++
+      importModulesDir ./maintenance  ++ # 🦆 duck say ⮞ +++++ plus plus plus rots of duck's give lot'z of luck
+      importModulesDir ./phone        ++
+      importModulesDir ./productivity ++
+      importModulesDir ./network      ++
+      importModulesDir ./media        ++
+      importModulesDir ./files        ++
+      importModulesDir ./misc # 🦆 duck say ⮞ enuff enuff dis iz last you have ducks word on dat
   );} # 🦆 duck say ⮞ bye!

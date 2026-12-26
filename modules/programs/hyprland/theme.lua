@@ -1,0 +1,13 @@
+dark_active_border         = "rgba({{ color5 | replace('#','') }}88)"
+dark_inactive_border       = "rgba({{ color8 | replace('#','') }}88)"
+dark_text_color            = "rgb({{ background | replace('#','') }})"
+dark_text_color_inactive   = "rgba({{ foreground | replace('#','') }}66)"
+dark_group_active_color    = "rgba({{ color7 | replace('#','') }}66)"
+dark_group_inactive_color  = "rgba({{ background | replace('#','') }}66)"
+
+light_active_border        = "rgb({{ color5 | replace('#','') }})"
+light_inactive_border      = "rgba({{ color8 | replace('#','') }}00)"
+light_text_color           = "rgb({{ foreground | replace('#','') }})"
+light_text_color_inactive  = "rgba({{ foreground | replace('#','') }}66)"
+light_group_active         = "rgba({{ color7 | replace('#','') }}66)"
+light_group_inactive       = "rgba({{ foreground | replace('#','') }}33)"

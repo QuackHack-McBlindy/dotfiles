@@ -173,8 +173,8 @@ in {
       # 🦆 say ⮞ Set user variiables quack
       environment.variables = {
         BROWSER = "firefox-esr";
-        EDITOR = "gedit";
-        TERMINAL = "ghostty";
+        EDITOR = "gnome-text-editor";
+        TERMINAL = "kitty";
         FILE_MANAGER = "thunar";
 
         QT_QPA_PLATFORMTHEME = "gtk4";

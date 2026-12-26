@@ -25,5 +25,6 @@ in {
       ./this.nix
       ./home.nix
       ./qs.nix
+      ./kitty.nix
 
     ];}

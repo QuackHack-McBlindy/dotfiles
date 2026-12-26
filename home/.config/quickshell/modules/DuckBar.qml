@@ -46,6 +46,12 @@ ShellRoot {
         function closeTransport(): void {
             transportWindow.visible = false
         }
+
+        function toggleWlogout(): void {
+            shell.wlogoutShown = !shell.wlogoutShown
+        }
+
+
     }
 
     ShortcutBar {
@@ -83,6 +89,7 @@ ShellRoot {
     property bool shortcutsVisible: false
     property bool mediaControlsHovered: false
     property bool mediaPopupVisible: false
+    property bool wlogoutShown: false
     property string mediaPlaybackStatus: "Stopped"
     property string searchQuery: ""
     property string selectedSearchPath: ""
@@ -155,6 +162,19 @@ ShellRoot {
 
     TransportWindow { id: transportWindow }
 
+    WLogout {
+        id: wlogout
+        shown: shell.wlogoutShown
+        onCloseRequested: shell.wlogoutShown = false
+        LogoutButton { command: "hyprlock";              text: "LOCK";      icon: "lock";      buttonColor: "#FFA500" }
+        LogoutButton { command: "systemctl hibernate";   text: "HIBERNATE"; icon: "hibernate"; buttonColor: "#0000FF" }
+        LogoutButton { command: "systemctl suspend";     text: "SUSPEND";   icon: "suspend";   buttonColor: "#FFFF00" }
+        LogoutButton { command: "hyprctl dispatch exit"; text: "LOGOUT";    icon: "logout";    buttonColor: "#808080" }
+        LogoutButton { command: "systemctl reboot";      text: "REBOOT";    icon: "reboot";    buttonColor: "#008000" }
+        LogoutButton { command: "systemctl poweroff";    text: "SHUTDOWN";  icon: "shutdown";  buttonColor: "#FF0000" }
+    }
+
+
     MediaPlayerPopup {
         id: mediaPlayerPopup
         visible: shell.mediaPopupVisible
@@ -206,7 +226,6 @@ ShellRoot {
     Process { id: networkAction; command: ["nm-connection-editor"] }
     Process { id: duckPuckAction; command: ["sh", "-lc", "duckPUCK"] }
     Process { id: zigduckAction; command: ["sh", "-lc", "zigduck-qt"] }
-    Process { id: powerAction; command: ["wlogout"] }
     Process { id: mediaAction; command: ["sh", "-lc", "player=$(playerctl -l 2>/dev/null | while IFS= read -r p; do [ \"$(playerctl -p \"$p\" status 2>/dev/null)\" = Playing ] && { printf \"%s\" \"$p\"; break; }; done); [ -n \"$player\" ] || player=$(playerctl -l 2>/dev/null | head -n1); if [ -n \"$player\" ]; then playerctl -p \"$player\" play-pause; else playlist=$(jq -r '.defaultPlaylist // \"/Pool/playlist.m3u\"' \"$HOME/.config/quickshell/media-config.json\" 2>/dev/null); [ -n \"$playlist\" ] || playlist=/Pool/playlist.m3u; mpv --playlist=\"$playlist\"; fi"] }
     Process { id: mediaPreviousAction; command: ["sh", "-lc", "player=$(playerctl -l 2>/dev/null | while IFS= read -r p; do [ \"$(playerctl -p \"$p\" status 2>/dev/null)\" = Playing ] && { printf \"%s\" \"$p\"; break; }; done); [ -n \"$player\" ] || player=$(playerctl -l 2>/dev/null | head -n1); [ -n \"$player\" ] && playerctl -p \"$player\" previous"] }
     Process { id: mediaNextAction; command: ["sh", "-lc", "player=$(playerctl -l 2>/dev/null | while IFS= read -r p; do [ \"$(playerctl -p \"$p\" status 2>/dev/null)\" = Playing ] && { printf \"%s\" \"$p\"; break; }; done); [ -n \"$player\" ] || player=$(playerctl -l 2>/dev/null | head -n1); [ -n \"$player\" ] && playerctl -p \"$player\" next"] }
@@ -618,7 +637,7 @@ ShellRoot {
                         hoverEnabled: true
                         anchors.fill: parent
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: powerAction.running = true
+                        onClicked: shell.wlogoutShown = true       // ← NEW
                     }
                 }
             }

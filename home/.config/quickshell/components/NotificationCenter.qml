@@ -168,6 +168,7 @@ Item {
         onLoadFailed: writeAdapter()
     }
 
+
     FileView {
         id: historyFile
         path: Quickshell.env("HOME") + "/.config/quickshell/notification-history.json"
@@ -183,6 +184,27 @@ Item {
         onLoadFailed: {
             writeAdapter()
             root.historyReady = true
+        }
+    }
+
+    Process {
+        id: historySeedProcess
+        running: true
+        command: [
+            "bash", "-c",
+            "mkdir -p \"$HOME/.config/quickshell\" && " +
+            "{ [ -f \"$HOME/.config/quickshell/notification-history.json\" ] || " +
+            "printf '{\"history\":[]}' > \"$HOME/.config/quickshell/notification-history.json\"; }"
+        ]
+        stdout: StdioCollector {
+            onStreamFinished: console.log("[NotificationCenter] seed stdout:", text)
+        }
+        stderr: StdioCollector {
+            onStreamFinished: console.log("[NotificationCenter] seed stderr:", text)
+        }
+        onExited: (exitCode, exitStatus) => {
+            console.log("[NotificationCenter] seed exited:", exitCode, exitStatus)
+            Qt.callLater(() => historyFile.reload())
         }
     }
 

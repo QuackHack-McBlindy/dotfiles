@@ -29,7 +29,7 @@
       tagline = "Nix generates HTML + JS generates Nix + GitHub pages hosts ";
       description = "Nix generates HTML + JS generates Nix + GitHub pages hosts. A complete web hosting plattform and sprteadsheet manager built for Pokémon collections using Nix";
 
-      markdownFile = ./../../home/README/pokenix.md;
+      markdownFile = ./../../home/Projects/READMEs/pokenix.md;
       sections = [{ button = { title = "View on GitHub"; link = "https://github.com/quackhack-mcblindy/pokenix"; }; }];
 
     };

@@ -204,11 +204,17 @@
   };
 
 in {
-    config = lib.mkMerge [
-        (lib.mkIf (lib.elem "default" config.this.host.modules.networking) defaultNetworking)
+  config =
+    let
+      networking = config.this.host.modules.networking or [];
+      networkingValid = networking != null && lib.isList networking && networking != [];
+    in
+    lib.mkMerge [
+      # 🦆 duck say ⮞ enabled by default (as long as networking list is not empty)
+      (lib.mkIf networkingValid defaultNetworking)
 
-        (lib.mkIf (lib.elem "wireless" config.this.host.modules.networking) (lib.mkMerge [
-            wirelessNetworking
-        ]))
+      (lib.mkIf (networkingValid && lib.elem "wireless" networking) (lib.mkMerge [
+        wirelessNetworking
+      ]))
 
     ];}

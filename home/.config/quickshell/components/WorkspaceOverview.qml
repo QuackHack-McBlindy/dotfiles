@@ -9,6 +9,7 @@ import Quickshell
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Io
+import Quickshell.Widgets
 import "OverviewLogic.js" as OverviewLogic
 
 Scope {
@@ -37,6 +38,23 @@ Scope {
     property string pendingWindowAddress: ""
     property string pendingActionType: ""
     property var pendingActionCommand: []
+    property var hicolorIconCache: ({})
+
+    readonly property int desktopEntriesRevision: DesktopEntries.applications.values.length
+
+    IpcHandler {
+        target: "overview"
+
+        function toggle() {
+            root.toggle();
+        }
+        function open() {
+            if (!root.opened) root.toggle();
+        }
+        function close() {
+            if (root.opened) root.close();
+        }
+    }
 
     function applySnapshot() {
         if (!workspacesReady || !clientsReady || !monitorsReady) return;
@@ -51,16 +69,6 @@ Scope {
                 }
             }
         }
-    }
-
-    function captureSourceFor(address) {
-        var toplevels = Hyprland.toplevels.values || [];
-        for (var i = 0; i < toplevels.length; ++i) {
-            var toplevel = toplevels[i];
-            if (toplevel.address === address)
-                return toplevel.wayland;
-        }
-        return null;
     }
 
     function refreshSnapshot() {
@@ -179,6 +187,92 @@ Scope {
         root.refreshSnapshot();
     }
 
+    function windowIdentifiers(windowData) {
+        var out = [];
+        if (!windowData) return out;
+        var keys = ["class", "initialClass", "appName"];
+        for (var i = 0; i < keys.length; ++i) {
+            var value = String(windowData[keys[i]] || "").trim();
+            if (value && out.indexOf(value) === -1) out.push(value);
+        }
+        return out;
+    }
+
+    function matchDesktopEntryFallback(id) {
+        var lower = id.toLowerCase();
+        var entries = DesktopEntries.applications.values;
+        for (var i = 0; i < entries.length; ++i) {
+            var entry = entries[i];
+            if (entry.startupClass
+                    && entry.startupClass.toLowerCase() === lower)
+                return entry;
+            if (entry.name
+                    && entry.name.toLowerCase() === lower)
+                return entry;
+            if (entry.id) {
+                var entryId = entry.id.toLowerCase();
+                if (entryId === lower
+                        || entryId.endsWith("." + lower)
+                        || lower.endsWith("." + entryId))
+                    return entry;
+            }
+        }
+        return null;
+    }
+
+    function desktopEntryFor(windowData) {
+        var _rev = desktopEntriesRevision;
+        var ids = windowIdentifiers(windowData);
+        for (var i = 0; i < ids.length; ++i) {
+            var entry = DesktopEntries.heuristicLookup(ids[i]);
+            if (entry) return entry;
+            entry = matchDesktopEntryFallback(ids[i]);
+            if (entry) return entry;
+        }
+        return null;
+    }
+
+    function iconSourceFor(windowData) {
+        var entry = desktopEntryFor(windowData);
+        if (entry && entry.icon) {
+            if (String(entry.icon).startsWith("/"))
+                return String(entry.icon);
+
+            var names = [entry.icon];
+            var shortName = entry.icon.split(".").pop();
+            if (shortName && shortName !== entry.icon)
+                names.push(shortName);
+
+            if (entry.categories) {
+                if (entry.categories.indexOf("FileManager") !== -1)
+                    names.push("folder");
+                if (entry.categories.indexOf("WebBrowser") !== -1)
+                    names.push("web-browser");
+            }
+
+            for (var i = 0; i < names.length; ++i) {
+                var path = Quickshell.iconPath(names[i], true);
+                if (path) return path;
+            }
+        }
+
+        var ids = windowIdentifiers(windowData);
+        for (var j = 0; j < ids.length; ++j) {
+            var direct = Quickshell.iconPath(ids[j], true);
+            if (direct) return direct;
+        }
+        var entry2 = desktopEntryFor(windowData);
+        if (entry2 && entry2.icon && root.hicolorIconCache[entry2.icon])
+            return "file://" + root.hicolorIconCache[entry2.icon];
+
+        for (var k = 0; k < ids.length; ++k) {
+            if (root.hicolorIconCache[ids[k]])
+                return "file://" + root.hicolorIconCache[ids[k]];
+        }
+
+        return "";
+    }
+
     Process {
         id: providerProcess
         command: ["hyprctl", "systeminfo"]
@@ -217,6 +311,28 @@ Scope {
     }
 
     Process {
+        id: hicolorScanProcess
+        running: true
+        command: ["bash", "-c",
+            "for d in $(echo \"$XDG_DATA_DIRS\" | tr ':' ' '); do " +
+            "  find \"$d/icons/hicolor\" -type f \\( -name '*.png' -o -name '*.svg' \\) 2>/dev/null; " +
+            "done"
+        ]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var map = {};
+                var lines = text.trim().split("\n").filter(function(l) { return l.length > 0; });
+                for (var i = 0; i < lines.length; ++i) {
+                    var fname = lines[i].split("/").pop();
+                    var name = fname.replace(/\.(png|svg)$/, "");
+                    if (!map[name]) map[name] = lines[i];
+                }
+                root.hicolorIconCache = map;
+            }
+        }
+    }
+
+    Process {
         id: monitorProcess
         command: ["hyprctl", "-j", "monitors"]
         stdout: StdioCollector {
@@ -232,9 +348,7 @@ Scope {
         interval: 1000
         repeat: true
         running: root.opened
-        onTriggered: {
-            root.refreshSnapshot();
-        }
+        onTriggered: root.refreshSnapshot()
     }
 
     Variants {
@@ -398,19 +512,30 @@ Scope {
                                     anchors.margins: 10
                                     spacing: 8
 
-                                    RowLayout {
+                                    Item {
                                         Layout.fillWidth: true
+                                        Layout.preferredHeight: 24
+
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: root.activateWorkspace(
+                                                workspaceCard.modelData
+                                            )
+                                        }
 
                                         Text {
+                                            anchors.left: parent.left
+                                            anchors.verticalCenter: parent.verticalCenter
                                             text: workspaceCard.modelData.displayName
                                             color: root.textColor
                                             font.bold: true
                                             font.pixelSize: 14
                                         }
 
-                                        Item { Layout.fillWidth: true }
-
                                         Text {
+                                            anchors.right: parent.right
+                                            anchors.verticalCenter: parent.verticalCenter
                                             text: workspaceCard.modelData.monitor
                                             color: root.mutedColor
                                             font.pixelSize: 10
@@ -420,7 +545,7 @@ Scope {
                                     GridLayout {
                                         Layout.fillWidth: true
                                         Layout.fillHeight: true
-                                        columns: 2
+                                        columns: workspaceCard.modelData.windows.length === 1 ? 1 : 2
                                         rowSpacing: 6
                                         columnSpacing: 6
 
@@ -431,6 +556,10 @@ Scope {
                                                 id: windowCard
                                                 required property var modelData
                                                 property var windowData: modelData
+                                                readonly property bool isSingleWindow:
+                                                    workspaceCard.modelData.windows.length === 1
+                                                readonly property string iconSource:
+                                                    root.iconSourceFor(windowCard.windowData)
 
                                                 Layout.fillWidth: true
                                                 Layout.fillHeight: true
@@ -442,20 +571,24 @@ Scope {
                                                 border.width: modelData.urgent ? 2 : 0
                                                 border.color: "#f38ba8"
 
-                                                ScreencopyView {
-                                                    id: livePreview
-                                                    anchors.fill: parent
-                                                    captureSource: root.captureSourceFor(windowCard.windowData.id)
-                                                    live: overviewWindow.visible
-                                                        && captureSource !== null
-                                                    paintCursor: false
-                                                    constraintSize: Qt.size(width, height)
-                                                    visible: hasContent
+                                                IconImage {
+                                                    id: appIcon
+                                                    anchors.centerIn: parent
+                                                    implicitWidth: windowCard.isSingleWindow
+                                                        ? Math.min(
+                                                            Math.min(parent.width, parent.height) * 0.55,
+                                                            220
+                                                        )
+                                                        : Math.min(parent.width * 0.55, 56)
+                                                    implicitHeight: implicitWidth
+                                                    source: windowCard.iconSource
+                                                    visible: status === Image.Ready
                                                 }
 
                                                 ColumnLayout {
                                                     anchors.centerIn: parent
-                                                    visible: !livePreview.hasContent
+                                                    visible: appIcon.status !== Image.Ready
+
                                                     Text {
                                                         Layout.fillWidth: true
                                                         text: windowCard.windowData.appName
@@ -478,7 +611,7 @@ Scope {
                                                 Rectangle {
                                                     anchors.left: parent.left
                                                     anchors.right: parent.right
-                                                    anchors.bottom: parent.bottom
+                                                    anchors.top: parent.top
                                                     height: 28
                                                     color: Qt.rgba(0, 0, 0, 0.68)
 
@@ -505,7 +638,9 @@ Scope {
                                                     id: dragHandler
                                                     target: null
                                                     onCentroidChanged: {
-                                                        if (active) root.updateDrag(centroid.scenePosition);
+                                                        if (active) root.updateDrag(
+                                                            centroid.scenePosition
+                                                        );
                                                     }
                                                     onActiveChanged: {
                                                         if (active) {
@@ -555,15 +690,27 @@ Scope {
                 Drag.hotSpot.x: width / 2
                 Drag.hotSpot.y: height / 2
 
-                Text {
-                    anchors.centerIn: parent
-                    width: parent.width - 16
-                    text: root.draggedWindow ? root.draggedWindow.title : ""
-                    color: root.backgroundColor
-                    font.bold: true
-                    font.pixelSize: 10
-                    elide: Text.ElideRight
-                    horizontalAlignment: Text.AlignHCenter
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.margins: 6
+                    spacing: 6
+
+                    IconImage {
+                        Layout.preferredWidth: 24
+                        Layout.preferredHeight: 24
+                        source: root.iconSourceFor(dragGhost.windowData)
+                        visible: status === Image.Ready
+                    }
+
+                    Text {
+                        Layout.fillWidth: true
+                        text: root.draggedWindow ? root.draggedWindow.title : ""
+                        color: root.backgroundColor
+                        font.bold: true
+                        font.pixelSize: 10
+                        elide: Text.ElideRight
+                        verticalAlignment: Text.AlignVCenter
+                    }
                 }
             }
         }

@@ -11,12 +11,13 @@
         nixpkgs.config.permittedInsecurePackages = [ "pnpm-10.29.2" "electron-40.10.5" ];
 
         environment.systemPackages = lib.mkMerge [
-        # 🦆 says⮞ ONLY INSTALLED ON DESKTOP
-            (lib.mkIf (config.networking.hostName == "desktop") [
+        # 🦆 says⮞ ONLY INSTALLED ON NON-HEADLESS HOSTS
+            (lib.mkIf (config.this.host.headless == false) [
                 #inputs.zigduck-gnome.packages.${pkgs.system}.default
                 #inputs.magnixify.packages.${pkgs.system}.default
                 pkgs.duckPUCK
                 pkgs.cava
+                pkgs.dpms-off
                 pkgs.neovim
                 pkgs.vim
                 pkgs.emacs-gtk
@@ -42,29 +43,40 @@
                 pkgs.terraformer
 
             ])
+
+
+        # 🦆 says⮞ ONLY INSTALLED ON HEADLESS HOSTS
+            (lib.mkIf (config.this.host.headless == true) [
+
+
+            ])
+
+
+        # 🦆 says⮞ ONLY INSTALLED ON DESKTOP
+            (lib.mkIf (config.networking.hostName == "desktop") [
+
+            ])
         # 🦆 says⮞ FATLAP
             (lib.mkIf (config.networking.hostName == "fatlap") [
                 pkgs.hello
-                #inputs.zigduck-gnome.packages.${pkgs.system}.default
-                #inputs.magnixify.packages.${pkgs.system}.default
             ])
 
-        # 🦆 says⮞ FATLAP
+        # 🦆 says⮞ LAPTOP
             (lib.mkIf (config.networking.hostName == "laptop") [
-              pkgs.duckPUCK
-              pkgs.cava
+              pkgs.hello
 
             ])
 
         # 🦆 says⮞ NASTY
-            (lib.mkIf (config.networking.hostName == "nasty") [ pkgs.hello ])
-
-        # 🦆 says⮞ laptop
-            (lib.mkIf (config.networking.hostName == "laptop") [ pkgs.hello ])
+            (lib.mkIf (config.networking.hostName == "nasty") [
+              pkgs.hello
+            ])
 
 
         # 🦆 says⮞ HOMIE
-            (lib.mkIf (config.networking.hostName == "homie") [ pkgs.pairdrop ])
+            (lib.mkIf (config.networking.hostName == "homie") [
+              pkgs.pairdrop
+            ])
 
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [

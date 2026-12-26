@@ -12,6 +12,7 @@
         home  = ./../../home; # 🦆 duck say ⮞ nix store home path
         theme = { # 🦆 duck say ⮞ themez
             name        = "gtk.css";
+            wallpaper   = "/home/pungkula/.config/.wallpaper.png";
             iconTheme   = {
                 name    = "Papirus-Dark";
                 package = pkgs.papirus-icon-theme;
@@ -25,7 +26,7 @@
             fonts         = {
                 system    = "Fira Sans";
                 monospace = "Fira Code";
-                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code ];
+                packages  = [ pkgs.nerd-fonts.jetbrains-mono pkgs.fira-code pkgs.noto-fonts-cjk-sans ];
             };
         };
 
@@ -44,9 +45,9 @@
                   "users" "pungkula" "adbusers" "audio" "2000" "i2c" "input" "mqtt"
                 ];
                 mobileDevices = { # 🦆 duck say ⮞ non nixos devices
-                    iphone    = { wgip = "10.0.0.7"; pubkey = "UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw="; };
-                    tablet    = { wgip = "10.0.0.8"; pubkey = "ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4="; };
-                    watch     = { wgip = "10.0.0.9"; pubkey = "b28LFIbZSxbCLTaK7qsLp0hAMH+yo93+rVV14qif4hY="; };
+                  iphone    = { wgip = "10.0.0.7"; pubkey = "UFB0T1Y/uLZi3UBtEaVhCi+QYldYGcOZiF9KKurC5Hw="; };
+                  tablet    = { wgip = "10.0.0.8"; pubkey = "ETRh93SQaY+Tz/F2rLAZcW7RFd83eofNcBtfyHCBWE4="; };
+                  watch     = { wgip = "10.0.0.9"; pubkey = "b28LFIbZSxbCLTaK7qsLp0hAMH+yo93+rVV14qif4hY="; };
                 };
             }; # 🦆 duck say ⮞ language
             i18n = "sv_SE.UTF-8";
@@ -83,16 +84,14 @@
             modules   = {
                 hardware   = [ "cpu/intel" "audio" ];
                 system     = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
-                networking = [ "default" "pool" "wg-client" ];
+                networking = [ "pool" "wg-client" ];
                 services   = [
-                  # default services
-                  "ssh" "default"
                   # smart home / voice
                   "yo-client"
                   # networking services
-                  "backup" "cache" "keyd" "duckdns" "tor"
+                  "ssh" "backup" "cache" "keyd" "duckdns" "tor"
                 ];
-                programs       = [ "default" "hypr" "thunar" "firefox" "vesktop" "matrix" ];
+                programs       = [ "hypr" "kitty" "thunar" "firefox" "vesktop" "matrix" ];
                 virtualisation = [ "docker" "vm" ];
             };
 

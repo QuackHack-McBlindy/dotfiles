@@ -32,7 +32,7 @@
       tagline = "ESP32-S3-AMOLED WaveShare";
       description = "Bare Metal (no-std) voice-driven wearable OS for ESP32-S3 smartwatch with a high focus on accessibility and smart home/media control. Written in Rust, using esp-hal as it's hardware abstraction layer.";
 
-      markdownFile = ./../../home/README/ESP32-S3-WATCH-rs.md;
+      markdownFile = ./../../home/Projects/READMEs/ESP32-S3-WATCH-rs.md;
       sections = [{ button = { title = "View on GitHub"; link = "https://github.com/quackhack-mcblindy/ESP32-S3-WATCH-rs"; }; }];
 
     };

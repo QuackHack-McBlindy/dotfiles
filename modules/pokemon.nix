@@ -27,7 +27,7 @@ in {
     # 🦆 ⮞ TRAINER CARD
     trainer = {
       name       = "pungkula";
-      picture    = ./../home/profile.png;
+      picture    = ./../home/.config/profile.png;
       about      = "★ breeding master ★ shiny hunter ★ ducklett lover ★";
       region     = "Sweden";
       timezone   = "Europe/Stockholm";

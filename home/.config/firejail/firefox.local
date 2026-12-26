@@ -1,8 +1,0 @@
-noblacklist ${HOME}/Downloads
-whitelist ${HOME}/Downloads
-noblacklist /etc/firefox/policies/policies.json
-whitelist /etc/firefox/policies/policies.json
-noblacklist /etc/static/homepage/homepage.html
-whitelist /etc/static/homepage/homepage.html
-whitelist /home/pungkula/dotfiles/modules/themes/js/homepage.js
-noblacklist /home/pungkula/dotfiles/modules/themes/js/homepage.js

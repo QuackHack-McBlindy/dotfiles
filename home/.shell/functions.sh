@@ -5,6 +5,15 @@ hidden() {
     firejail --net=tornet bash -c "$*";
 }
 
+lsc() {
+    git clone https://github.com/quackhack-mcblindy/dotfiles.git /tmp/dotfiles &&
+    cd /tmp/dotfiles &&
+    {
+        nix-shell -p eza --run 'eza --code'
+    }
+    rm -rf /tmp/dotfiles
+}
+
 
 #ls() {
 #    local -A dims

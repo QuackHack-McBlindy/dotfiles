@@ -145,7 +145,7 @@
 
 
   keybindsFiles = [
-    ./../../home/hyprland/keybinds.lua
+    ./../../modules/programs/hyprland/keybinds.lua
   ];
 
   keybindsInputs = map (f:
@@ -290,6 +290,27 @@
 
     lua parser.lua ${lib.escapeShellArgs (map toString keybindsInputs)} > $out
   '';
+
+
+  # 🦆 duck say ⮞ kitty keybinds markdown
+  kittyKeybindsMarkdown = let
+    kittyMaps = (config.programs.kitty or {}).maps or {};
+
+    escapeCell = s: lib.replaceStrings ["|"] ["\\|"] s;
+
+    renderRow = key: action:
+      "| `${escapeCell key}` | `${escapeCell action}` |";
+
+    rows = lib.concatLists (lib.mapAttrsToList
+      (key: actions: map (renderRow key) actions)
+      kittyMaps);
+  in pkgs.writeText "kitty-keybinds.md" (
+    if rows == [] then ""
+    else
+      "| Key | Action |\n"
+      + "|-----|--------|\n"
+      + lib.concatStringsSep "\n" rows + "\n"
+  );
 
 in {
 
@@ -443,9 +464,11 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
         quickshell_version=$(get_version quickshell)
 
         keybinds_count=$(${pkgs.gawk}/bin/awk '
-          /<!-- KEYBINDS_START -->/ { in_section=1; next }
-          /<!-- KEYBINDS_END -->/   { in_section=0 }
-          in_section && /^\| `/     { count++ }
+          /<!-- KEYBINDS_START -->/       { in_section=1; next }
+          /<!-- KEYBINDS_END -->/         { in_section=0 }
+          /<!-- KITTY_KEYBINDS_START -->/ { in_section=1; next }
+          /<!-- KITTY_KEYBINDS_END -->/   { in_section=0 }
+          in_section && /^\| `/           { count++ }
           END { print count+0 }
         ' "$file")
 
@@ -457,7 +480,7 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
         nix_badge="https://img.shields.io/badge/Nix-''${nix_version}-blue?style=flat-square\\&logo=nixos\\&logoColor=white"
         bash_badge="https://img.shields.io/badge/bash-''${bash_version}-red?style=flat-square\\&logo=gnubash\\&logoColor=white"
         hyprland_badge="https://img.shields.io/badge/Hyprland-''${hyprland_version}-00a8cc?style=flat-square\\&logo=hyprland\\&logoColor=white"
-        quickshell_badge="https://img.shields.io/badge/Quickshell-''${quickshell_version}-0ea5e9?style=plastic"
+        quickshell_badge="https://img.shields.io/badge/QuickShell-''${quickshell_version}-7c3aed?style=flat-square\\&logo=qt\\&logoColor=white"
         gnome_badge="https://img.shields.io/badge/GNOME-''${gnome_version}-purple?style=flat-square\\&logo=gnome\\&logoColor=white"
         python_badge="https://img.shields.io/badge/Python-''${python_version}-%23FFD43B?style=flat-square\\&logo=python\\&logoColor=white"
         rust_badge="https://img.shields.io/badge/Rust-''${rustc_version}-orange?style=flat-square\\&logo=rust\\&logoColor=white"
@@ -491,6 +514,7 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
           -e "s|https://img.shields.io/badge/Python-[^)]*|$python_badge|g" \
           -e "s|https://img.shields.io/badge/Rust-[^)]*|$rust_badge|g" \
           -e "s|https://img.shields.io/badge/Mosquitto-[^)]*|$mosquitto_badge|g" \
+          -e "s|https://img.shields.io/badge/QuickShell-[^)]*|$quickshell_badge|g" \
           -e "s|💬%20yo-[0-9][0-9.]*-black|💬%20yo-$yo_version-black|g" \
           -e "s|🦆%20zigduck-[0-9][0-9.]*-black|🦆%20zigduck-$zigduck_version-black|g" \
           -e "s|📜_Scripts-[0-9]*-7c3aed|📜_Scripts-$scripts-7c3aed|g" \
@@ -502,7 +526,6 @@ jq '([.[] | select(type == "object" and has("channels"))] | (map(.channels | len
           -e "s|🔒_Secrets-[0-9]*-dc2626|🔒_Secrets-$(get_config_value '.secrets')-dc2626|g" \
           -e "s|📺_Channels-[0-9]*-0891b2|📺_Channels-''${channels_count}-0891b2|g" \
           -e "s|📺_TVs-[0-9]*-0891b2|📺_TVs-''${tvs_count}-0891b2|g" \
-          -e "s|https://img.shields.io/badge/Quickshell-[^)]*|$quickshell_badge|g" \
           -e "s|⌨️_Keybindings-[0-9]*-2563eb|⌨️_Keybindings-''${keybinds_count}-2563eb|g" \
           -e "s|📝_Posts-[0-9]*-[a-fA-F0-9]*|📝_Posts-$total_posts-7c3aed|g" \
           "$file" > "$temp_file" && mv "$temp_file" "$file"
@@ -605,6 +628,10 @@ EOF
               echo
               cat "${keybindsMarkdown}"
             } > "$temp_file"
+            ;;
+
+          KITTY_KEYBINDS)
+            cat "${kittyKeybindsMarkdown}" > "$temp_file"
             ;;
 
           TREE)
@@ -756,7 +783,7 @@ EOF
 
       dt_info "Updating sections..."
 
-      for section in YO_DOCS KEYBINDS USER HOST THEME DEVICES_SCENES SMARTHOME TREE FLAKE CONTACT; do
+      for section in YO_DOCS KEYBINDS KITTY_KEYBINDS USER HOST THEME DEVICES_SCENES SMARTHOME TREE FLAKE CONTACT; do
         dt_debug "Updating section: $section..."
         content_file=$(generate_section "$section")
         if [ -f "$content_file" ]; then

@@ -9,12 +9,13 @@
   ...
 }: let
   luaFiles = [
-    ./../../home/hyprland/settings.lua
-    ./../../home/hyprland/rules.lua
-    ./../../home/hyprland/gaps.lua
-    ./../../home/hyprland/animations.lua
-    ./../../home/hyprland/keybinds.lua
-    ./../../home/hyprland/hyprland.lua
+    ./hyprland/settings.lua
+    ./hyprland/theme.lua
+    ./hyprland/rules.lua
+    ./hyprland/gaps.lua
+    ./hyprland/animations.lua
+    ./hyprland/keybinds.lua
+    ./hyprland/hyprland.lua
   ];
 
   # if luaCheck don't pass - system rebuild will fail
@@ -46,6 +47,8 @@ in {
       pkgs.wl-clipboard
       pkgs.mako              # notifications
       pkgs.quickshell
+      pkgs.cmatrix           # screebsaver
+      pkgs.grim              # required for overview capture
       config.this.theme.cursorTheme.package
       config.this.theme.iconTheme.package
     ] ++ config.this.theme.fonts.packages;
@@ -60,7 +63,7 @@ in {
         # point to nix generated lua files
         "xdg/hypr/hyprland.lua".text = ''
           package.path = "/etc/xdg/hypr/?.lua;/etc/xdg/hypr/?/init.lua;" .. package.path
-        '' + builtins.readFile ./../../home/hyprland/hyprland.lua;
+        '' + builtins.readFile ./hyprland/hyprland.lua;
 
         # just in case Hyprland would try to use .conf
         "xdg/hypr/hyprland.conf".text = ''
@@ -73,9 +76,9 @@ in {
           cursorSize = "${toString config.this.theme.cursorTheme.size}"
 
           HOME         = "~/"
-          BROWSER      = "firefox-esr"
-          FILE_MANAGER = "thunar"
-          TERMINAL     = "ghostty"
+          BROWSER      = "firefox"
+          FILES        = "thunar"
+          TERMINAL     = "kitty"
 
           rounding = 10
           rounding_power = 2.5
@@ -85,24 +88,14 @@ in {
 
           mod = "SUPER"
 
-          dark_active_border = "rgba(88888888)"
-          dark_inactive_border = "rgba(00000088)"
-          dark_text_color = "rgb(000000)"
-          dark_text_color_inactive = "rgba(ffffff66)"
-          dark_group_active_color = "rgba(ffffff66)"
-          dark_group_inactive_color = "rgba(00000066)"
-
-          light_active_border="rgb(000000)"
-          light_inactive_border="rgba(00000000)"
-          light_text_color="rgb(ffffff)"
-          light_text_color_inactive="rgba(00000066)"
-          light_group_active="rgba(00000066)"
-          light_group_inactive="rgba(ffffff66)"
-
           bell_sound = "${pkgs.kdePackages.ocean-sound-theme}/share/sounds/ocean/stereo/bell.oga"
 
           screencopy_perms = {"${config.programs.hyprland.portalPackage}/libexec/.xdg-desktop-portal-hyprland-wrapped", "${lib.getExe pkgs.grim}", "${lib.getExe pkgs.wl-screenrec}"}
         '';
+
+        # wallust template
+        "wallust/templates/theme.lua".source = ./hyprland/theme.lua;
+
 
         # Hyprlock
         "xdg/hypr/hyprlock.conf".text = ''
@@ -115,7 +108,7 @@ in {
 
           background {
               monitor =
-              path = ${./../../home/.background-image.png}
+              path = ${./../../home/.config/.wallpaper.png}
               blur_passes = 2
               blur_size = 5
           }
@@ -175,7 +168,7 @@ in {
         "xdg/hypr/hyprpaper.conf".text = ''
           wallpaper {
               monitor =
-              path = ${./../../home/.background-image.png}
+              path = ${./../../home/.config/.wallpaper.png}
               fit_mode = cover
           }
           splash = false
@@ -184,24 +177,31 @@ in {
         # Hypridle
         "xdg/hypr/hypridle.conf".text = ''
           general {
-              lock_cmd = pidof hyprlock || hyprlock
-              before_sleep_cmd = loginctl lock-session
-              after_sleep_cmd = hyprctl dispatch dpms on
+            lock_cmd = pidof hyprlock || hyprlock
+            before_sleep_cmd = loginctl lock-session
           }
 
+          # screensaver after 5 minutes
           listener {
-              timeout = 600
-              on-timeout = loginctl lock-session
-              on-resume = hyprctl dispatch dpms on
+            timeout = 300
+            on-timeout = pidof cmatrix || ${config.yo.pkgs}/bin/yo-screensaver
+            on-resume = pkill cmatrix && pkill ghostty
           }
 
+          # lock after 15 minutes
           listener {
-              timeout = 1200
-              on-timeout = hyprctl dispatch dpms off
-              on-resume = hyprctl dispatch dpms on
+            timeout = 900
+            on-timeout = pidof hyprlock || hyprlock
+          }
+
+          # display after 20 minutes
+          listener {
+            timeout = 1200
+            on-timeout = pidof dpms-off || dpms-off
           }
         '';
       };
+
 
 
     environment.variables = {
@@ -262,19 +262,5 @@ in {
       dbus.implementation = lib.mkForce "dbus";
     };
 
-
-    # Hyprpaper systemd service
-    systemd.user.services.hyprpaper = {
-      description = "Hyprpaper wallpaper daemon";
-      wantedBy = [ "graphical-session.target" ];
-      partOf   = [ "graphical-session.target" ];
-      after    = [ "graphical-session.target" ];
-
-      serviceConfig = {
-        ExecStart  = "${lib.getExe pkgs.hyprpaper} --config /etc/xdg/hypr/hyprpaper.conf";
-        Restart    = "on-failure";
-        RestartSec = 2;
-      };
-    };
 
   };}

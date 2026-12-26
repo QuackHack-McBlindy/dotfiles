@@ -315,7 +315,7 @@ in {
 
       wallpaper = mkOption {
         type = types.path;
-        default = ./../home/.background-image.png;
+        default = ./../home/.config/.wallpaper.png;
         description = "Path to wallpaper";
       };
 

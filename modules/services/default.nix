@@ -7,7 +7,12 @@
 } : let
   cfg = config.this.host.modules.services;
 in {
-    config = lib.mkIf (lib.elem "default" cfg) {
+  # 🦆 duck say ⮞ enabled by default (as long as services list is not empty)
+  config =
+    let
+      services = config.this.host.modules.services or [];
+    in
+    lib.mkIf (services != null && lib.isList services && services != []) {
         services.atd.enable = true;
         services.dbus.implementation = "dbus";
 
