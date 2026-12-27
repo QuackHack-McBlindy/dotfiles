@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="48" viewBox="0 0 420 48" fill="none">
+  <!-- Rounded Dark Container -->
+  <rect x="0.5" y="0.5" width="419" height="47" rx="8" ry="8" fill="#11151b" stroke="#2a2f37" stroke-width="1" />
+
+  <!-- Pink Documentation Icon -->
+  <g stroke="#f472b6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Document outline -->
+    <path d="M15 11.5H23.5L31.5 19.5V34.5C31.5 35.3 30.8 36 30 36H15C14.2 36 13.5 35.3 13.5 34.5V13C13.5 12.2 14.2 11.5 15 11.5Z" />
+    <!-- Folded corner -->
+    <path d="M23.5 11.5V18.5C23.5 19.3 24.2 20 25 20H31.5" />
+    <!-- Text lines -->
+    <path d="M18 25.5H27" />
+    <path d="M18 30H24.5" />
+  </g>
+
+  <!-- Two-Color Text -->
+  <text x="42" y="29.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#e6edf3">Read the <tspan fill="#f472b6" font-weight="700">documentation</tspan></text>
+</svg>

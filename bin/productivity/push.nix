@@ -51,6 +51,8 @@
           echo -e "\033[1;34m🔄 Updating README version badge...\033[0m"
           yo update-readme
 
+          yo update-docs
+
           # 🦆 says ⮞ generation number
           if [[ -n "$generation" ]]; then
             GENERATION="$generation"

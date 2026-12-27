@@ -17,9 +17,21 @@
       font-feature = -calt
       font-size = 28
       foreground = #66FF66
-      keybind = ctrl+a=select_all
-      keybind = ctrl+c=copy_to_clipboard
+
+      # only used for screensaver.
+      # kill with anykey
+      keybind = a=quit
+      keybind = b=quit
+      keybind = c=quit
+      keybind = ctrl+a=quit
+      keybind = ctrl+b=quit
+      keybind = ctrl+c=quit
+      keybind = esc=quit
+      keybind = enter=quit
+      keybind = space=quit
       keybind = ctrl+q=close_all_windows
+
+
       mouse-scroll-multiplier = 2
       unfocused-split-opacity = 0.960000
       window-theme = dark

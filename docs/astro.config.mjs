@@ -9,10 +9,9 @@ export default defineConfig({
 	base,
 	integrations: [
 		starlight({
-			title: 'QuackHack-McBLindy dotfiles',
-			description:
-				'Configuration flake for life.',
-			logo: { src: './src/assets/profile.png', alt: 'dotfiles' },
+			title: 'dotfiles',
+			description: 'Declarative NixOS configuration for multiple machines.',
+			logo: { src: './src/assets/profile.png', alt: 'QuackHack duck mascot' },
 			favicon: '/favicon.png',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			editLink: { baseUrl: `${repo}/edit/${branch}/docs/` },
@@ -42,6 +41,13 @@ export default defineConfig({
 				{
 					label: 'Voice',
 					items: [{ autogenerate: { directory: 'voice' } }],
+				},
+				{
+					label: 'dotfiles',
+					items: [
+						{ autogenerate: { directory: 'dotfiles' } },
+						{ label: 'Changelog', link: `${repo}/blob/${branch}/CHANGELOG.md`, attrs: { target: '_blank' } },
+					],
 				},
 			],
 		}),

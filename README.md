@@ -260,6 +260,9 @@ _"What makes this configuration common?_" <br>
 I don't use a desktop environment *per se*, but I do sometimes use a monitor. <br>
 Each window has it's own magnification level configured, that's applied as the window is focused. *(🦯🦆)* <br>
 
+
+<!-- DOCS_DESKTOP_START -->
+
 <a id="toc-screenshots"></a>
 ### **Screenshots**
 
@@ -385,6 +388,8 @@ An Lua validation check is performed from here on every system rebuild.<br>
 
 <br>
 
+<!-- DOCS_DESKTOP_END -->
+
 <a id="toc-keybindings"></a>
 ### **Keybindings**
 
@@ -396,6 +401,8 @@ View all keybindings
 </strong></summary>
 
 <br>
+
+<!-- DOCS_KEYBINDS_START -->
 
 ### **General**
 
@@ -522,6 +529,7 @@ View all keybindings
 
 
 <br>
+<!-- DOCS_KEYBINDS_END -->
 
 </details>
 
@@ -650,13 +658,13 @@ Define any optional theme configuration at `config.this.theme`.
 {
   cursorTheme =   {
     name = "Bibata-Modern-Classic-Hyprcursor";
-    package = "/nix/store/mjas3jgnmni8pngv956qwwfmz8i9v6ri-bibata-cursors-2.0.7";
+    package = "/nix/store/9a496rh3c3xgcanqs3sxnlsmd40mrk6c-bibata-cursors-2.0.7";
     size = 16
   };
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/xv97j8x9a444cjpm3f5rciwjypglq9ji-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/a7v2yf8iiz24gladbplqa7aqwxj8wfc6-fira-code-6.2" "/nix/store/7vs8lp9dcgh62shaa72gdqbcigr02xd6-noto-fonts-cjk-sans-2.004" ];
+    packages = [ "/nix/store/hhympj9v76ahm8y3sqyvai7m2blpl0bv-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2" "/nix/store/1dpaikiw06mka7pd03ad40vwalivakqs-noto-fonts-cjk-sans-2.004" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -666,7 +674,7 @@ Define any optional theme configuration at `config.this.theme`.
   };
   iconTheme =   {
     name = "Papirus-Dark";
-    package = "/nix/store/hg967pv7icjpk7q59dlp8fi0wh4c23qd-papirus-icon-theme-20260801"
+    package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801"
   };
   name = "gtk.css";
   styles = "/nix/store/8z37dvqhbfcp408h3ca8k44rga1c0vrk-gtk.css";
@@ -1843,6 +1851,7 @@ $ sudo dd if="$(readlink -f ./result/iso/*.iso)" of=/dev/sdX bs=4M status=progre
 <br>
 
 
+<!-- DOCS_CLI_START -->
 
 <!-- YO_DOCS_START -->
 ## **yo CLI**
@@ -1937,6 +1946,7 @@ View All Scripts
 | [yo scp](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/scp.nix) --host [--path] [--username] [--downloadPath] |  | Move files between hosts interactively | 📛 |
 | [yo search](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/search.nix) --search [--token-file] [--num-results] |  | Perform web search using Kagi with Quick Answer | ✅ |
 | [yo sum-pr](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/sum-pr.nix)  |  | Copies git diff to clipboard for summarizing | 📛 |
+| [yo update-docs](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/update-docs.nix) [--readmePath] |  | Updates documentation files, builds host definition for docs, and extracts data from README. Must be ran after update-readme to get most recent data. | 📛 |
 | [yo update-readme](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/update-readme.nix) [--readmePath] |  | Updates documentation in README.md with current system state (uses build-time config) | 📛 |
 | **🌍 Localization** | | | |
 | [yo stores](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/stores.nix) --store_name [--location] [--radius] | store, shop | Finds nearby stores using OpenStreetMap data with fuzzy name matching. Returns results with opening hours. | ✅ |
@@ -2011,6 +2021,7 @@ For specific command help:
 
 <!-- YO_DOCS_END -->
 
+<!-- DOCS_CLI_END -->
 
 <br>
 
@@ -2039,7 +2050,7 @@ For specific command help:
 
 <br>
 
-<img src="home/total-stars.svg" alt="QuackHack-McBLindy Star History" width="420px">
+<img src="home/total-stars.svg" alt="QuackHack-McBLindy Star History" width="640px">
 
 <br>
 

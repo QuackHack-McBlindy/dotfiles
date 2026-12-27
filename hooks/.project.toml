@@ -3,7 +3,7 @@
 
 
 [options]
-include = ["this", "qs", "programs.kitty"]
+include = ["this", "qs", "programs.kitty", "yo", "house", "services.yo-rs", "services.zigduck"]
 
 [project]
 name        = "QuackHack-McBLindy dotfiles options"
@@ -197,7 +197,7 @@ github    = "https://github.com/quackhack-mcblindy/dotfiles"
 changelog = "https://github.com/quackhack-mcblindy/dotfiles"
 
 [paths]
-sources = ["hooks/option-this.json", "hooks/option-qs.json", "hooks/option-programs.kitty.json"]
+sources = ["hooks/option-this.json", "hooks/option-qs.json", "hooks/option-programs.kitty.json", "hooks/option-yo.json", "hooks/option-house.json", "hooks/option-services.yo-rs.json", "hooks/option-services.zigduck.json"]
 dst = "docs/index.html"
 logo = "home/profile.png"
 screenshot_dirs = ["home/.config/Screenshots/docs"]

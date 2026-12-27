@@ -718,11 +718,11 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
@@ -734,11 +734,11 @@
     },
     "nixpkgs_11": {
       "locked": {
-        "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
@@ -846,11 +846,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1798133650,
-        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -1283,16 +1283,15 @@
         "yo": "yo_2"
       },
       "locked": {
-        "lastModified": 1798339605,
-        "narHash": "sha256-93CnUYwEWHvMn0it12AI5s0uos2Iz46ydOL92aMmMLE=",
-        "owner": "pungkula1337anka",
+        "lastModified": 1796907084,
+        "narHash": "sha256-1cYkaLWhrxLELuVvKmccvlQiwBI8SkQbUSUiBVdv3/0=",
+        "owner": "QuackHack-McBlindy",
         "repo": "zigduck",
-        "rev": "0299baa9854849607e5799e17add7837cf7e975b",
+        "rev": "da728e3ce35caa38cac681b9fad39a4cca8ad31b",
         "type": "github"
       },
       "original": {
-        "owner": "pungkula1337anka",
-        "ref": "qt-epg-program",
+        "owner": "QuackHack-McBlindy",
         "repo": "zigduck",
         "type": "github"
       }
