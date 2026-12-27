@@ -15,7 +15,7 @@ export default defineConfig({
 			logo: { src: './src/assets/profile.png', alt: 'dotfiles' },
 			favicon: '/favicon.png',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
-			editLink: { baseUrl: `${repo}/edit/${branch}/wiki/` },
+			editLink: { baseUrl: `${repo}/edit/${branch}/docs/` },
 			customCss: ['./src/styles/custom.css'],
 			lastUpdated: true,
 			sidebar: [
@@ -32,15 +32,16 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'reference/options' } }],
 				},
 				{
-					label: 'keybindings',
+					label: 'Keybindings',
 					items: [{ autogenerate: { directory: 'keybindings' } }],
 				},
 				{
-					label: 'commands',
-					items: [
-						{ autogenerate: { directory: 'commands' } },
-						{ label: 'Changelog', link: `${repo}/blob/${branch}/CHANGELOG.md`, attrs: { target: '_blank' } },
-					],
+					label: 'CLI',
+					items: [{ autogenerate: { directory: 'cli' } }],
+				},
+				{
+					label: 'Voice',
+					items: [{ autogenerate: { directory: 'voice' } }],
 				},
 			],
 		}),

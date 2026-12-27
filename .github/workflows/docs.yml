@@ -1,13 +1,11 @@
-
-name: docs
+name: Docs
 
 on:
   push:
-    branches: ["main"]
+    branches: [ "main" ]
     paths:
       - "docs/**"
-      - "hooks/option-this.json"
-      - "hooks/option-qs.json"
+      - "hooks/options-*.json"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -23,16 +21,25 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+      - uses: actions/setup-node@v7
         with:
-          path: docs/
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs/package-lock.json
+
+      - run: npm ci
+      - run: npm run build
+
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/dist
 
   deploy:
     needs: build
@@ -41,6 +48,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5

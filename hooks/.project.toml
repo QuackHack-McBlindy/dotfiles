@@ -1,6 +1,9 @@
-# project.toml — configuration for hooks/build-docs.py
+# dotfiles/hooks/.project.toml
+# configuration for: hooks/get-options.sh & hooks/build-docs.py
+
+
 [options]
-include = ["this", "qs"]
+include = ["this", "qs", "programs.kitty"]
 
 [project]
 name        = "QuackHack-McBLindy dotfiles options"
@@ -194,7 +197,7 @@ github    = "https://github.com/quackhack-mcblindy/dotfiles"
 changelog = "https://github.com/quackhack-mcblindy/dotfiles"
 
 [paths]
-sources = ["hooks/option-this.json", "hooks/option-qs.json"]
+sources = ["hooks/option-this.json", "hooks/option-qs.json", "hooks/option-programs.kitty.json"]
 dst = "docs/index.html"
 logo = "home/profile.png"
 screenshot_dirs = ["home/.config/Screenshots/docs"]

@@ -250,7 +250,7 @@ cat > "$OUTPUT" <<SVG
         font-family="sans-serif"
         font-size="22"
         font-weight="700">
-    🦆 QuackHack-McBLindy
+    🦯🦆 QuackHack-McBLindy
   </text>
 
   <text x="$((WIDTH / 2 + 380))" y="29"
