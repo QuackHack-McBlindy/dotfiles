@@ -6,13 +6,12 @@
         nixpkgs.url                     = "github:nixos/nixpkgs/nixos-unstable";
         sops-nix.url                    = "github:Mic92/sops-nix";
         sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-        hyprscreenshot.url   = "github:hyprwm/hyprscreenshot";
+        hyprland.url         = "github:hyprwm/hyprland";
+        #hyprscreenshot.url   = "github:hyprwm/hyprscreenshot";
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
-        yo.url               = "github:QuackHack-McBlindy/yo";
-        #yo.url               = "path:/home/pungkula/new/yo";
+        #yo.url               = "github:QuackHack-McBlindy/yo";
+        yo.url               = "path:/home/pungkula/new/yo";
         zigduck.url          = "github:QuackHack-McBlindy/zigduck?ref=dev";
-        #zigduck.url          = "path:/home/pungkula/zigduck";
-        #zigduck.url          = "github:pungkula1337anka/zigduck?ref=alarms-language-neutral";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
         installer.url        = "github:QuackHack-McBlindy/auto-installer-nixos";
@@ -35,6 +34,6 @@
             hosts       = lib.mapHosts    ./hosts;
             packages    = lib.mapModules  ./packages import;
             devShells   = lib.mapModules  ./devShells (path: import path);
-            #checks      = lib.mapModules ./tests (path: import path);
+            checks      = lib.mapModules ./tests (path: import path);
             specialArgs = { pkgs = system: nixpkgs.legacyPackages.${system}; };
         };} # 🦆 duck say ⮞ flakes all set, with no debating - next nix file awaiting, ducks be there waitin'

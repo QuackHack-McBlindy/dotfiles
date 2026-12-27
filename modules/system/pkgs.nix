@@ -73,10 +73,7 @@
             ])
 
 
-        # 🦆 says⮞ HOMIE
-            (lib.mkIf (config.networking.hostName == "homie") [
-              pkgs.pairdrop
-            ])
+
 
         # 🦆 says⮞ INSTALLED ON ALL HOSTS
             [

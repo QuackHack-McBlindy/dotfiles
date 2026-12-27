@@ -1,0 +1,839 @@
+{
+  "programs.kitty.enable": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Whether to enable kitty configuration.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "programs",
+      "kitty",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "programs.kitty.maps": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Keybindings: attrset from key-combo → list of actions.",
+    "loc": [
+      "programs",
+      "kitty",
+      "maps"
+    ],
+    "readOnly": false,
+    "type": "attribute set of list of string"
+  },
+  "programs.kitty.settings": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Regular `key value` settings in kitty.conf.",
+    "loc": [
+      "programs",
+      "kitty",
+      "settings"
+    ],
+    "readOnly": false,
+    "type": "attribute set of (string or floating point number or signed integer or boolean)"
+  },
+  "programs.kitty.theme.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Default background color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.borders.active": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CBA6F7\""
+    },
+    "description": "Active window border color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "borders",
+      "active"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.borders.bell": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#EBA0AC\""
+    },
+    "description": "Bell border color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "borders",
+      "bell"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.borders.inactive": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#8E95B3\""
+    },
+    "description": "Inactive window border color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "borders",
+      "inactive"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.black": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#43465A\""
+    },
+    "description": "color8",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "black"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.blue": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#87B0F9\""
+    },
+    "description": "color12",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "blue"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.cyan": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#94E2D5\""
+    },
+    "description": "color14",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "cyan"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.green": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#A6E3A1\""
+    },
+    "description": "color10",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "green"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.magenta": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F5C2E7\""
+    },
+    "description": "color13",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "magenta"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.red": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F38BA8\""
+    },
+    "description": "color9",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "red"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.white": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#A1A8C9\""
+    },
+    "description": "color15",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "white"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.bright.yellow": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F9E2AF\""
+    },
+    "description": "color11",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "bright",
+      "yellow"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.black": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#43465A\""
+    },
+    "description": "color0",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "black"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.blue": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#87B0F9\""
+    },
+    "description": "color4",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "blue"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.cyan": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#94E2D5\""
+    },
+    "description": "color6",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "cyan"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.green": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#A6E3A1\""
+    },
+    "description": "color2",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "green"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.magenta": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F5C2E7\""
+    },
+    "description": "color5",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "magenta"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.red": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F38BA8\""
+    },
+    "description": "color1",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "red"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.white": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CDD6F4\""
+    },
+    "description": "color7",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "white"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.colors.normal.yellow": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F9E2AF\""
+    },
+    "description": "color3",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "colors",
+      "normal",
+      "yellow"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.cursor.color": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F5E0DC\""
+    },
+    "description": "Cursor color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "cursor",
+      "color"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.cursor.textColor": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Text color under cursor.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "cursor",
+      "textColor"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.enable": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "false"
+    },
+    "description": "Whether to enable kitty theme.conf generation.",
+    "example": {
+      "_type": "literalExpression",
+      "text": "true"
+    },
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "enable"
+    ],
+    "readOnly": false,
+    "type": "boolean"
+  },
+  "programs.kitty.theme.foreground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CDD6F4\""
+    },
+    "description": "Default text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark1.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#87B0F9\""
+    },
+    "description": "Mark 1 background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark1",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark1.foreground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Mark 1 text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark1",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark2.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CBA6F7\""
+    },
+    "description": "Mark 2 background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark2",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark2.foreground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Mark 2 text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark2",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark3.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#74C7EC\""
+    },
+    "description": "Mark 3 background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark3",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.marks.mark3.foreground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Mark 3 text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "marks",
+      "mark3",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.selection.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#F5E0DC\""
+    },
+    "description": "Selection background color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "selection",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.selection.foreground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#1E1E2E\""
+    },
+    "description": "Selection text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "selection",
+      "foreground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.tabBar.activeBackground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CBA6F7\""
+    },
+    "description": "Active tab background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "tabBar",
+      "activeBackground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.tabBar.activeForeground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#11111B\""
+    },
+    "description": "Active tab text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "tabBar",
+      "activeForeground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.tabBar.background": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#11111B\""
+    },
+    "description": "Tab bar background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "tabBar",
+      "background"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.tabBar.inactiveBackground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#181825\""
+    },
+    "description": "Inactive tab background.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "tabBar",
+      "inactiveBackground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.tabBar.inactiveForeground": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#CDD6F4\""
+    },
+    "description": "Inactive tab text color.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "tabBar",
+      "inactiveForeground"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.titlebar.macos": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"system\""
+    },
+    "description": "macOS titlebar color ('system' or #RRGGBB).",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "titlebar",
+      "macos"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.titlebar.wayland": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"system\""
+    },
+    "description": "Wayland titlebar color ('system' or #RRGGBB).",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "titlebar",
+      "wayland"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  },
+  "programs.kitty.theme.urlColor": {
+    "declarations": [
+      "/nix/store/qrzjl5kk5f7vrynvzic527fv47hi3w41-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "\"#B4BEFE\""
+    },
+    "description": "URL underline color when hovering.",
+    "loc": [
+      "programs",
+      "kitty",
+      "theme",
+      "urlColor"
+    ],
+    "readOnly": false,
+    "type": "null or string"
+  }
+}

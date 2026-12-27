@@ -42,7 +42,7 @@ in {
       pkgs.hyprdim
       pkgs.hyprshade
       pkgs.hyprlauncher      # launcher
-      inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default
+     # inputs.hyprscreenshot.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.wlogout
       pkgs.wl-clipboard
       pkgs.mako              # notifications

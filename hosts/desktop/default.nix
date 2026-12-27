@@ -129,7 +129,9 @@
 
       (final: prev: {
         piper-phonemize = prev.piper-phonemize.overrideAttrs (old: {
-          cmakeFlags = (old.cmakeFlags or []) ++ [ "-DBUILD_TESTING=OFF" ];
+          cmakeFlags = (old.cmakeFlags or []) ++ [
+            "-DBUILD_TESTING=OFF"
+          ];
         });
       })
 
@@ -154,9 +156,14 @@
               };
           };
 
-          patchedPython314 = prev.python314.override {
-            packageOverrides = pyfinal: pyprev: pyopenjtalkFix pyprev;
-          };
+          patchedPython314 = (prev.python314.override {
+            packageOverrides = pyfinal: pyprev:
+              pyopenjtalkFix pyprev;
+          }).overrideAttrs (old: {
+            passthru = old.passthru // {
+              doc = null;
+            };
+          });
         in {
           python313 = patchedPython313;
           python314 = patchedPython314;

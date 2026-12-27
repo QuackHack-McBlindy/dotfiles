@@ -324,6 +324,7 @@ A left-side panel for shortcuts that changes with my devShell with configurable 
 For a more complete feature list, see the QuickShell <a href="home/.config/quickshell/README.md">README</a>.<br>
 
 
+<!-- QUICKSHELL_START -->
 
 ```markdown
 📁 dotfiles/home/.config/quickshell/
@@ -355,6 +356,8 @@ For a more complete feature list, see the QuickShell <a href="home/.config/quick
     └── overview-capture.sh
 ```
 
+<!-- QUICKSHELL_END -->
+
 
 <br>
 
@@ -366,6 +369,7 @@ My Hyprland Lua configuration files can be found at [modules/programs/hyprland/]
 The Nix part of the Hyprland configuration is at [modules/programs/hyprland.nix](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/modules/programs/hyprland.nix).<br>
 An Lua validation check is performed from here on every system rebuild.<br>
 
+<!-- HYPRLAND_START -->
 
 ```markdown
 📁 dotfiles/modules/home/hyprland/
@@ -376,7 +380,7 @@ An Lua validation check is performed from here on every system rebuild.<br>
 ├── rules.lua
 └── settings.lua
 ```
-
+<!-- HYPRLAND_END -->
 
 
 <br>
@@ -2035,7 +2039,7 @@ For specific command help:
 
 <br>
 
-<img src="home/total-stars.svg" alt="QuackHack-McBLindy Star History" width="320px">
+<img src="home/total-stars.svg" alt="QuackHack-McBLindy Star History" width="420px">
 
 <br>
 
