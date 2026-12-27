@@ -18,7 +18,7 @@
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/0y51jj8ys4mgxk92kfak8d22rqmxivy2-source/home";
+  home = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/home";
   host = {
     boot = {
       initrd = {
@@ -128,8 +128,8 @@
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/0y51jj8ys4mgxk92kfak8d22rqmxivy2-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/0y51jj8ys4mgxk92kfak8d22rqmxivy2-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

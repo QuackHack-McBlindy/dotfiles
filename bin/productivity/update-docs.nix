@@ -90,16 +90,16 @@ in {
         local name="$1" src="$2" dst="$3" start="$4" end="$5"
 
         if [[ ! -f "$src" ]]; then
-          dt_warn "$name: no source at $src, skipping"; return
+          dt_warning "$name: no source at $src, skipping"; return
         fi
         if [[ ! -f "$dst" ]]; then
-          dt_warn "$name: no doc file at $dst, skipping"; return
+          dt_warning "$name: no doc file at $dst, skipping"; return
         fi
         if ! grep -qF "$start" "$src" || ! grep -qF "$end" "$src"; then
-          dt_warn "$name: markers not found in $src, skipping"; return
+          dt_warning "$name: markers not found in $src, skipping"; return
         fi
         if ! grep -qF "$start" "$dst" || ! grep -qF "$end" "$dst"; then
-          dt_warn "$name: markers not found in $dst, skipping"; return
+          dt_warning "$name: markers not found in $dst, skipping"; return
         fi
 
         dt_info "$name: syncing $src → $dst"

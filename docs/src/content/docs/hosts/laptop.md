@@ -1,6 +1,6 @@
 ---
-title: View host tree 
-description: View all machines as a tree.
+title: Laptop 
+description: Old tiny junk laptop.
 ---
 
 # **laptop**
@@ -19,7 +19,7 @@ description: View all machines as a tree.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/60k5qdb4ax5dcybasw31q9yg1cid1ciz-source/home";
+  home = "/nix/store/lj34vh4v3brxvh0vixcwxppvdafmdjcr-source/home";
   host = {
     boot = { };
     headless = false;
@@ -100,8 +100,8 @@ description: View all machines as a tree.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk3.css";
-    styles = "/nix/store/60k5qdb4ax5dcybasw31q9yg1cid1ciz-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/60k5qdb4ax5dcybasw31q9yg1cid1ciz-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/lj34vh4v3brxvh0vixcwxppvdafmdjcr-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/lj34vh4v3brxvh0vixcwxppvdafmdjcr-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

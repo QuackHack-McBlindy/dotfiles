@@ -27,13 +27,13 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'hosts' } }],
 				},
 				{
-					label: 'Option reference',
-					items: [{ autogenerate: { directory: 'reference/options' } }],
-				},
-				{
 					label: 'Keybindings',
 					items: [{ autogenerate: { directory: 'keybindings' } }],
 				},
+				{
+					label: 'Secrets',
+					items: [{ autogenerate: { directory: 'secrets' } }],
+				},		
 				{
 					label: 'CLI',
 					items: [{ autogenerate: { directory: 'cli' } }],
@@ -42,6 +42,19 @@ export default defineConfig({
 					label: 'Voice',
 					items: [{ autogenerate: { directory: 'voice' } }],
 				},
+				{
+					label: 'Tests',
+					items: [{ autogenerate: { directory: 'tests' } }],
+				},
+				{
+					label: 'Workflows',
+					items: [{ autogenerate: { directory: 'workflows' } }],
+				},
+				{
+					label: 'Option reference',
+					items: [{ autogenerate: { directory: 'reference/options' } }],
+				},
+
 				{
 					label: 'dotfiles',
 					items: [

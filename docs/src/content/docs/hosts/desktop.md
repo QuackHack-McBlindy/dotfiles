@@ -1,6 +1,6 @@
 ---
-title: View host tree 
-description: View all machines as a tree.
+title: Desktop 
+description: My daily driver.
 ---
 
 # **desktop**
@@ -23,7 +23,7 @@ description: View all machines as a tree.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/qr5pv93bnbwmkgkp9bx8m751bc2m8hak-source/home";
+  home = "/nix/store/743rrw11a53simxvdwnai6if9fydizjp-source/home";
   host = {
     boot = {
       binfmt = {
@@ -153,7 +153,7 @@ description: View all machines as a tree.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/qr5pv93bnbwmkgkp9bx8m751bc2m8hak-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/743rrw11a53simxvdwnai6if9fydizjp-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {
@@ -215,5 +215,3 @@ description: View all machines as a tree.
 
 
 <br>
-
-
