@@ -17,7 +17,7 @@
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/1gkyyp6x9a2fll5l0ddvqhf48a54jvv8-source/home";
+  home = "/nix/store/q8s07f8rhvhclswgblpzlrqx1vij9i1i-source/home";
   host = {
     boot = { };
     headless = false;
@@ -101,8 +101,8 @@
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/1gkyyp6x9a2fll5l0ddvqhf48a54jvv8-source/modules/themes/css/gtk.css";
-    wallpaper = "/nix/store/1gkyyp6x9a2fll5l0ddvqhf48a54jvv8-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/q8s07f8rhvhclswgblpzlrqx1vij9i1i-source/modules/themes/css/gtk.css";
+    wallpaper = "/nix/store/q8s07f8rhvhclswgblpzlrqx1vij9i1i-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

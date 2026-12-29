@@ -33,7 +33,7 @@ export default defineConfig({
 				{
 					label: 'Secrets',
 					items: [{ autogenerate: { directory: 'secrets' } }],
-				},		
+				},
 				{
                      label: 'CLI',
                      items: [

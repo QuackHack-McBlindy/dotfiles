@@ -45,6 +45,9 @@ in {
       # 🦆 say ⮞ builds voice tables
       bash hooks/get-voice-docs.sh
 
+      # 🦆 say ⮞ builds cli tables
+      bash hooks/get-cli-docs.sh
+
       # 🦆 say ⮞ fetch config.this definitions from all hosts
       bash hooks/get-this-host.sh desktop
       bash hooks/get-this-host.sh homie

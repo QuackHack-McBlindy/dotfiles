@@ -53,10 +53,10 @@ while IFS= read -r entry; do
   printf '  → %s\n' "$out"
 
   {
-    #printf -- '---\n'
-    #printf 'title: %s\n' "$name"
-    #printf 'description: %s\n' "$(jq -r '(.description // "") | @json' <<<"$script")"
-    #printf -- '---\n\n'
+    printf -- '---\n'
+    printf 'title: %s\n' "$name"
+    printf 'description: %s\n' "$(jq -r '(.description // "") | @json' <<<"$script")"
+    printf -- '---\n\n'
 
 
     printf '| Property | Value |\n|---|---|\n'
