@@ -1,8 +1,3 @@
----
-title: services
-description: "Systemd service handler."
----
-
 | Property | Value |
 |---|---|
 | description | Systemd service handler. |

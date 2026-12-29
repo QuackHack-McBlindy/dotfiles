@@ -1,8 +1,3 @@
----
-title: fr
-description: "find and replace in .nix files and subdirs"
----
-
 | Property | Value |
 |---|---|
 | description | find and replace in .nix files and subdirs |

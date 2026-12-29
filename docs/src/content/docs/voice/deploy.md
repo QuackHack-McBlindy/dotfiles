@@ -1,8 +1,3 @@
----
-title: deploy
-description: "Build and deploy a NixOS configuration to a remote host. Bootstraps, builds locally, activates remotely, and auto-tags the generation."
----
-
 | Property | Value |
 |---|---|
 | description | Build and deploy a NixOS configuration to a remote host. Bootstraps, builds locally, activates remotely, and auto-tags the generation. |

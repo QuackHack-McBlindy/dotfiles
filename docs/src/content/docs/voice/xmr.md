@@ -1,8 +1,3 @@
----
-title: xmr
-description: "Crypto currency XMR price tracker"
----
-
 | Property | Value |
 |---|---|
 | description | Crypto currency XMR price tracker |

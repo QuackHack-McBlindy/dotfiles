@@ -19,7 +19,7 @@ description: Old tiny junk laptop.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/n3c1c9nhlj9q38m4a3mlmsi5b0pmyrr4-source/home";
+  home = "/nix/store/7pl0baq354mi4xliq72s3irbgdw15npy-source/home";
   host = {
     boot = { };
     headless = false;
@@ -100,8 +100,8 @@ description: Old tiny junk laptop.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk3.css";
-    styles = "/nix/store/n3c1c9nhlj9q38m4a3mlmsi5b0pmyrr4-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/n3c1c9nhlj9q38m4a3mlmsi5b0pmyrr4-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/7pl0baq354mi4xliq72s3irbgdw15npy-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/7pl0baq354mi4xliq72s3irbgdw15npy-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

@@ -1,8 +1,3 @@
----
-title: stores
-description: "Finds nearby stores using OpenStreetMap data with fuzzy name matching. Returns results with opening hours."
----
-
 | Property | Value |
 |---|---|
 | description | Finds nearby stores using OpenStreetMap data with fuzzy name matching. Returns results with opening hours. |

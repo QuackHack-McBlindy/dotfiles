@@ -1,8 +1,3 @@
----
-title: chair
-description: "Chair controller"
----
-
 | Property | Value |
 |---|---|
 | description | Chair controller |

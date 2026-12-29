@@ -1,8 +1,3 @@
----
-title: call
-description: "Calls phone number from contact list"
----
-
 | Property | Value |
 |---|---|
 | description | Calls phone number from contact list |

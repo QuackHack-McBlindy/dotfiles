@@ -1,8 +1,3 @@
----
-title: reboot
-description: "Force reboot and wait for host"
----
-
 | Property | Value |
 |---|---|
 | description | Force reboot and wait for host |

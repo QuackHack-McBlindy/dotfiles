@@ -1,8 +1,3 @@
----
-title: clip2phone
-description: "Send clipboard to an iPhone, for quick copy paste"
----
-
 | Property | Value |
 |---|---|
 | description | Send clipboard to an iPhone, for quick copy paste |

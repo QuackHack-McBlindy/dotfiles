@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# hooks/get-voice-docs.sh —
+# hooks/get-voice-docs.sh
 # enerate markdown docs for all voice-enabled yo scripts
 # dumps the markdown files at docs/src/content/docs/voice/
 
@@ -53,10 +53,10 @@ while IFS= read -r entry; do
   printf '  → %s\n' "$out"
 
   {
-    printf -- '---\n'
-    printf 'title: %s\n' "$name"
-    printf 'description: %s\n' "$(jq -r '(.description // "") | @json' <<<"$script")"
-    printf -- '---\n\n'
+    #printf -- '---\n'
+    #printf 'title: %s\n' "$name"
+    #printf 'description: %s\n' "$(jq -r '(.description // "") | @json' <<<"$script")"
+    #printf -- '---\n\n'
 
 
     printf '| Property | Value |\n|---|---|\n'
@@ -133,7 +133,7 @@ printf '  → %s\n' "$OUT_DIR/index.md"
     | sort_by(.category)
     | map(
         "## **\(.category)**\n" +
-        (.scripts | map("- [\(.)](./\(.).md/)") | join("\n"))
+        (.scripts | map("- [\(.)](./\(.)/)") | join("\n"))
       )
     | join("\n\n")
   ' <<<"$json"

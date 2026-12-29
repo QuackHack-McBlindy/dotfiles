@@ -52,6 +52,7 @@
           yo update-readme
 
           yo update-docs
+          git add .
 
           # 🦆 says ⮞ generation number
           if [[ -n "$generation" ]]; then

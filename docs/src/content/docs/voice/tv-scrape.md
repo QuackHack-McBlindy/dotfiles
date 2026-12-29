@@ -1,8 +1,3 @@
----
-title: tv-scrape
-description: "Scrape the web for TV-guide data and save data for frontend."
----
-
 | Property | Value |
 |---|---|
 | description | Scrape the web for TV-guide data and save data for frontend. |

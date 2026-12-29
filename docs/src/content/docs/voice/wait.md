@@ -1,8 +1,3 @@
----
-title: wait
-description: "Wait for x seconds before continue."
----
-
 | Property | Value |
 |---|---|
 | description | Wait for x seconds before continue. |

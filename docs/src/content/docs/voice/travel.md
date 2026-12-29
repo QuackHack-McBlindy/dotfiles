@@ -1,8 +1,3 @@
----
-title: travel
-description: "Public transportation helper. Fetches current bus, boat, train and air travel schedules. (Sweden)"
----
-
 | Property | Value |
 |---|---|
 | description | Public transportation helper. Fetches current bus, boat, train and air travel schedules. (Sweden) |

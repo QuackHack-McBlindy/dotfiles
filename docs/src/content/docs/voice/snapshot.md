@@ -1,8 +1,3 @@
----
-title: snapshot
-description: "Create or restore a named snapshot of the Zigduck light/device states."
----
-
 | Property | Value |
 |---|---|
 | description | Create or restore a named snapshot of the Zigduck light/device states. |

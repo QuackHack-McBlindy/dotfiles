@@ -1,8 +1,3 @@
----
-title: list
-description: "List directory contents with details"
----
-
 | Property | Value |
 |---|---|
 | description | List directory contents with details |

@@ -1,8 +1,3 @@
----
-title: duckTrace
-description: "View duckTrace logs quick and quack, unified logging system"
----
-
 | Property | Value |
 |---|---|
 | description | View duckTrace logs quick and quack, unified logging system |

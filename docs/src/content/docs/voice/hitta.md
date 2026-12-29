@@ -1,8 +1,3 @@
----
-title: hitta
-description: "Locate a persons address with help of Hitta.se"
----
-
 | Property | Value |
 |---|---|
 | description | Locate a persons address with help of Hitta.se |

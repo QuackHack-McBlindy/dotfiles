@@ -1,8 +1,3 @@
----
-title: nano
-description: "Write content to filepath"
----
-
 | Property | Value |
 |---|---|
 | description | Write content to filepath |

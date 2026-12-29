@@ -1,8 +1,3 @@
----
-title: ip-updater
-description: "DDNS updater"
----
-
 | Property | Value |
 |---|---|
 | description | DDNS updater |

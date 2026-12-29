@@ -1,8 +1,3 @@
----
-title: shop-list
-description: "Shopping list management"
----
-
 | Property | Value |
 |---|---|
 | description | Shopping list management |

@@ -1,8 +1,3 @@
----
-title: duckPUCK-shl
-description: "[🏒🦆] - Your Personal Hockey Assistant! - Expert commentary and analyzer specialized on Swedish Hockey League (SHL). Analyzing games, scraping scoreboards and keeping track of all dates and numbers."
----
-
 | Property | Value |
 |---|---|
 | description | [🏒🦆] - Your Personal Hockey Assistant! - Expert commentary and analyzer specialized on Swedish Hockey League (SHL). Analyzing games, scraping scoreboards and keeping track of all dates and numbers. |

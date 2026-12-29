@@ -1,8 +1,3 @@
----
-title: remove
-description: "Remove files or directories safely"
----
-
 | Property | Value |
 |---|---|
 | description | Remove files or directories safely |

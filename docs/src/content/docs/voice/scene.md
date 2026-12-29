@@ -1,8 +1,3 @@
----
-title: scene
-description: "Activate a scene by name."
----
-
 | Property | Value |
 |---|---|
 | description | Activate a scene by name. |

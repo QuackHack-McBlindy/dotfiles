@@ -1,8 +1,3 @@
----
-title: display
-description: "Creates a HTML image that can be displayed on the chat frontend."
----
-
 | Property | Value |
 |---|---|
 | description | Creates a HTML image that can be displayed on the chat frontend. |

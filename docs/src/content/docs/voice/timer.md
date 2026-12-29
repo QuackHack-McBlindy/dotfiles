@@ -1,8 +1,3 @@
----
-title: timer
-description: "Set a timer"
----
-
 | Property | Value |
 |---|---|
 | description | Set a timer |

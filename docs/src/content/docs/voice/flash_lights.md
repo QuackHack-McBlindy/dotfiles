@@ -1,8 +1,3 @@
----
-title: flash_lights
-description: "Flash lights 3 times then restore previous state."
----
-
 | Property | Value |
 |---|---|
 | description | Flash lights 3 times then restore previous state. |

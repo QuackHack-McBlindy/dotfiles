@@ -1,8 +1,3 @@
----
-title: makedir
-description: "Create a new directory with parents if needed"
----
-
 | Property | Value |
 |---|---|
 | description | Create a new directory with parents if needed |

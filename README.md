@@ -751,13 +751,13 @@ Define Zigbee-devices, scenes, automations, tv's, channels etc at `config.house`
       { room = "esp";        ip = devices.ESP32-S3-BOX-3.ip;    gain = 1.0; }
     ]
   ));
-  
+
   # 🦆 says ⮞ mosquitto msg -> JSON history data
-  Mqtt2jsonHistory = field: file: ''    
+  Mqtt2jsonHistory = field: file: ''
     FILE="/var/lib/zigduck/${file}"
     VALUE=$(echo "$MQTT_PAYLOAD" | jq '.${field}')
     mkdir -p "$(dirname "$FILE")"
-    
+
     # 🦆 says ⮞ check current value
     if [ -s "$FILE" ]; then
         CURRENT=$(jq ".${field}" "$FILE")
@@ -765,7 +765,7 @@ Define Zigbee-devices, scenes, automations, tv's, channels etc at `config.house`
             exit 0 # 🦆 says ⮞ skip write – value unchanged
         fi
     fi
-    
+
     # 🦆 says ⮞ otherwise, update
     if [ ! -s "$FILE" ]; then
         jq -n --argjson v "$VALUE" \
@@ -1028,14 +1028,14 @@ in { # 🦆 duck say ⮞ house config
             description = "Updating XMR price data on dashboard";
             topic = "zigduck/crypto/xmr/price";
             actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "xmr.json"; }];
-          };            
+          };
           btc = {
             enable = true;
             description = "Updating BTC price data on dashboard";
             topic = "zigduck/crypto/btc/price";
             actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "btc.json"; }];
           };
-          # 🦆say⮞ energy tracking 
+          # 🦆say⮞ energy tracking
           energyPrice = {
             enable = true;
             description = "Updating energy data on dashboard";
@@ -1047,15 +1047,15 @@ in { # 🦆 duck say ⮞ house config
             description = "Updating energy data on dashboard";
             topic = "zigduck/tibber/energy";
             actions = [{ type = "shell"; command = Mqtt2jsonHistory "monthly_usage" "energy_usage.json"; }];
-          };   
-          # 🦆say⮞ hallway temperature  
+          };
+          # 🦆say⮞ hallway temperature
           temperature = {
             enable = true;
             description = "Updating temperature data on dashboard";
             topic = "zigduck/Motion Sensor Hall";
             actions = [{ type = "shell"; command = Mqtt2jsonHistory "temperature" "temperature.json"; }];
           };
-          # 🦆say⮞ calendar 
+          # 🦆say⮞ calendar
           calendar = {
             enable = true;
             description = "Updated calendar events";
@@ -1072,7 +1072,7 @@ in { # 🦆 duck say ⮞ house config
               }
             ];
           };
-        };  
+        };
 
         # 🦆 says ⮞ 4. room action automations
         room_actions = {

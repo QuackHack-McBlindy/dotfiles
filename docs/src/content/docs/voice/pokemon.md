@@ -1,8 +1,3 @@
----
-title: pokemon
-description: "Search user defined Pokémon using PokéNix, or ask the Pokédex any Pokémon related question."
----
-
 | Property | Value |
 |---|---|
 | description | Search user defined Pokémon using PokéNix, or ask the Pokédex any Pokémon related question. |

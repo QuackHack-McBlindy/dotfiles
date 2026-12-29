@@ -1,8 +1,3 @@
----
-title: tv-guide
-description: "Show the current TV-guide with progress bars"
----
-
 | Property | Value |
 |---|---|
 | description | Show the current TV-guide with progress bars |

@@ -35,12 +35,16 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'secrets' } }],
 				},		
 				{
-					label: 'CLI',
-					items: [{ autogenerate: { directory: 'cli' } }],
+                     label: 'CLI',
+                     items: [
+                         { label: 'View all commands', link: '/cli/index' },
+                     ],
 				},
 				{
-					label: 'Voice',
-					items: [{ autogenerate: { directory: 'voice' } }],
+                     label: 'Voice',
+                     items: [
+                         { label: 'View all voice commands', link: '/voice/index' },
+                     ],
 				},
 				{
 					label: 'Tests',

@@ -1,8 +1,3 @@
----
-title: yo
-description: "Say after me"
----
-
 | Property | Value |
 |---|---|
 | description | Say after me |

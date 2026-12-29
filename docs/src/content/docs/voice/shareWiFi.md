@@ -1,8 +1,3 @@
----
-title: shareWiFi
-description: "creates a QR code of guest WiFi and push image to iPhone"
----
-
 | Property | Value |
 |---|---|
 | description | creates a QR code of guest WiFi and push image to iPhone |

@@ -27,7 +27,7 @@ Huge NAS with room for 15x 3.5" harddrives.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/hyfd81b61sipfa33ic2n8m5ja679jyzq-source/home";
+  home = "/nix/store/f992w1ai9hq6d9kmsl0dvmdlfmc4dhkv-source/home";
   host = {
     boot = {
       initrd = {
@@ -136,8 +136,8 @@ Huge NAS with room for 15x 3.5" harddrives.
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/hyfd81b61sipfa33ic2n8m5ja679jyzq-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/hyfd81b61sipfa33ic2n8m5ja679jyzq-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/f992w1ai9hq6d9kmsl0dvmdlfmc4dhkv-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/f992w1ai9hq6d9kmsl0dvmdlfmc4dhkv-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

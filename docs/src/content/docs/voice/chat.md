@@ -1,8 +1,3 @@
----
-title: chat
-description: "No fwendz? Let's chat yo!"
----
-
 | Property | Value |
 |---|---|
 | description | No fwendz? Let's chat yo! |

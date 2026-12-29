@@ -1,8 +1,3 @@
----
-title: tv
-description: "Android TV Controller. Fuzzy search all media types and creates playlist and serves over webserver for casting."
----
-
 | Property | Value |
 |---|---|
 | description | Android TV Controller. Fuzzy search all media types and creates playlist and serves over webserver for casting. |

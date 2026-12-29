@@ -1,8 +1,3 @@
----
-title: search
-description: "Perform web search using Kagi with Quick Answer"
----
-
 | Property | Value |
 |---|---|
 | description | Perform web search using Kagi with Quick Answer |

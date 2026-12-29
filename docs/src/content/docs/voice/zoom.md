@@ -1,8 +1,3 @@
----
-title: zoom
-description: "Magnify the display enough even a blind duck can see a little.."
----
-
 | Property | Value |
 |---|---|
 | description | Magnify the display enough even a blind duck can see a little.. |

@@ -1,8 +1,3 @@
----
-title: while
-description: "Repeat a command while a condition holds."
----
-
 | Property | Value |
 |---|---|
 | description | Repeat a command while a condition holds. |

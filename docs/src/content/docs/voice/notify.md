@@ -1,8 +1,3 @@
----
-title: notify
-description: "Send a Zigduck notification."
----
-
 | Property | Value |
 |---|---|
 | description | Send a Zigduck notification. |

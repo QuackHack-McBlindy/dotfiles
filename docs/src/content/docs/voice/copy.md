@@ -1,8 +1,3 @@
----
-title: copy
-description: "Copy a file or directory to a new location"
----
-
 | Property | Value |
 |---|---|
 | description | Copy a file or directory to a new location |

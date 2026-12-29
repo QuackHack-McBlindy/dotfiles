@@ -1,8 +1,3 @@
----
-title: duckPUCK-games
-description: "Hockey Game Assistant. Fetches game schedule/results from SHL or HockeyAllsvenskan and delivers analyzed natural-language responses (TTS)."
----
-
 | Property | Value |
 |---|---|
 | description | Hockey Game Assistant. Fetches game schedule/results from SHL or HockeyAllsvenskan and delivers analyzed natural-language responses (TTS). |

@@ -1,8 +1,3 @@
----
-title: switch
-description: "Rebuild and switch with dry runs as default ('!' to save new system generation)"
----
-
 | Property | Value |
 |---|---|
 | description | Rebuild and switch with dry runs as default ('!' to save new system generation) |

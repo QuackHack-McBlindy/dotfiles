@@ -1,8 +1,3 @@
----
-title: speed
-description: "Test internet download speed"
----
-
 | Property | Value |
 |---|---|
 | description | Test internet download speed |
