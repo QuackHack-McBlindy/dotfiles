@@ -1,3 +1,8 @@
+---
+title: invokeai
+description: "AI generated images powered by InvokeAI"
+---
+
 | Property | Value |
 |---|---|
 | description | AI generated images powered by InvokeAI |

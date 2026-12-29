@@ -1,3 +1,8 @@
+---
+title: joke
+description: "Duck says s funny joke."
+---
+
 | Property | Value |
 |---|---|
 | description | Duck says s funny joke. |

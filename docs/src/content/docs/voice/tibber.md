@@ -1,3 +1,8 @@
+---
+title: tibber
+description: "Fetches home electricity price data and starts/stops XMRig based on price. "
+---
+
 | Property | Value |
 |---|---|
 | description | Fetches home electricity price data and starts/stops XMRig based on price.  |

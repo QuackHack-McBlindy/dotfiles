@@ -1,3 +1,8 @@
+---
+title: countdown
+description: "Set a countdown on a Zigduck device (turns off after N seconds)."
+---
+
 | Property | Value |
 |---|---|
 | description | Set a countdown on a Zigduck device (turns off after N seconds). |

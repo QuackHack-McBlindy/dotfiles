@@ -1,3 +1,8 @@
+---
+title: mqtt2history
+description: "Save an MQTT payload field into a JSON history file for the frontend."
+---
+
 | Property | Value |
 |---|---|
 | description | Save an MQTT payload field into a JSON history file for the frontend. |

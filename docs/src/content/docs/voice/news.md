@@ -1,3 +1,8 @@
+---
+title: news
+description: "API caller and playlist manager for latest Swedish news from SR."
+---
+
 | Property | Value |
 |---|---|
 | description | API caller and playlist manager for latest Swedish news from SR. |

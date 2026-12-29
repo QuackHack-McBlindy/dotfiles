@@ -1,3 +1,8 @@
+---
+title: calculator
+description: "Calculate math expressions"
+---
+
 | Property | Value |
 |---|---|
 | description | Calculate math expressions |

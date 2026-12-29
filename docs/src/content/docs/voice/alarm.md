@@ -1,3 +1,8 @@
+---
+title: alarm
+description: "Set an alarm for a specified time"
+---
+
 | Property | Value |
 |---|---|
 | description | Set an alarm for a specified time |

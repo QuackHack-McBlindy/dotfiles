@@ -1,3 +1,8 @@
+---
+title: until
+description: "Repeat a command until a condition becomes true."
+---
+
 | Property | Value |
 |---|---|
 | description | Repeat a command until a condition becomes true. |

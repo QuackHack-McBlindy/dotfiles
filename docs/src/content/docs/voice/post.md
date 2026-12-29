@@ -1,3 +1,8 @@
+---
+title: post
+description: "Check for the next postal delivery day. (Sweden)"
+---
+
 | Property | Value |
 |---|---|
 | description | Check for the next postal delivery day. (Sweden) |

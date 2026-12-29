@@ -1,3 +1,8 @@
+---
+title: say
+description: "Text to speech with baked in model and full duplex audio streaming"
+---
+
 | Property | Value |
 |---|---|
 | description | Text to speech with baked in model and full duplex audio streaming |

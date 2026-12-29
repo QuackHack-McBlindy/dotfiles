@@ -1,3 +1,8 @@
+---
+title: pull
+description: "Pull the latest changes from your dotfiles repo. Resets tracked files to origin/main but keeps local extras."
+---
+
 | Property | Value |
 |---|---|
 | description | Pull the latest changes from your dotfiles repo. Resets tracked files to origin/main but keeps local extras. |

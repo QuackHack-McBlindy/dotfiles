@@ -1,3 +1,8 @@
+---
+title: suno
+description: "AI generated lyrics and music files powered by Suno"
+---
+
 | Property | Value |
 |---|---|
 | description | AI generated lyrics and music files powered by Suno |

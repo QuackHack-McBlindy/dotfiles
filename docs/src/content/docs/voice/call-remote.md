@@ -1,3 +1,8 @@
+---
+title: call-remote
+description: "Used to call the tv remote, for easy localization."
+---
+
 | Property | Value |
 |---|---|
 | description | Used to call the tv remote, for easy localization. |

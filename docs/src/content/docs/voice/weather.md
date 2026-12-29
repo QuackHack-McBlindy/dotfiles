@@ -1,3 +1,8 @@
+---
+title: weather
+description: "Weather Assistant. Ask anything weather related (3 day forecast)"
+---
+
 | Property | Value |
 |---|---|
 | description | Weather Assistant. Ask anything weather related (3 day forecast) |

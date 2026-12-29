@@ -1,3 +1,8 @@
+---
+title: automate
+description: "Define an automation in natural language. Trigger + actions are compiled to the shared IR and persisted for runtime pickup."
+---
+
 | Property | Value |
 |---|---|
 | description | Define an automation in natural language. Trigger + actions are compiled to the shared IR and persisted for runtime pickup. |

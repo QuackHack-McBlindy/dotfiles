@@ -1,3 +1,8 @@
+---
+title: ping
+description: "Turns kitchen fan on/off"
+---
+
 | Property | Value |
 |---|---|
 | description | Turns kitchen fan on/off |

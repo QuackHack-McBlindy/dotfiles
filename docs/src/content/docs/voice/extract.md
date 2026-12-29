@@ -1,3 +1,8 @@
+---
+title: extract
+description: "Extract the value between two segments in MQTT_TOPIC and overwrite it."
+---
+
 | Property | Value |
 |---|---|
 | description | Extract the value between two segments in MQTT_TOPIC and overwrite it. |

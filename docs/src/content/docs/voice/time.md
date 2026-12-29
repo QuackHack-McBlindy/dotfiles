@@ -1,3 +1,8 @@
+---
+title: time
+description: "Tells time, day, date & week"
+---
+
 | Property | Value |
 |---|---|
 | description | Tells time, day, date & week |

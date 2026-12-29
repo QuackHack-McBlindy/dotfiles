@@ -1,3 +1,8 @@
+---
+title: chain
+description: "Chain commands.  Splits and dispatches each part sequentially."
+---
+
 | Property | Value |
 |---|---|
 | description | Chain commands.  Splits and dispatches each part sequentially. |

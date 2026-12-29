@@ -1,3 +1,8 @@
+---
+title: text
+description: "Text message a phone number from contact list"
+---
+
 | Property | Value |
 |---|---|
 | description | Text message a phone number from contact list |

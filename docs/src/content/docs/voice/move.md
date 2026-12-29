@@ -1,3 +1,8 @@
+---
+title: move
+description: "Move a file or directory to a new location"
+---
+
 | Property | Value |
 |---|---|
 | description | Move a file or directory to a new location |

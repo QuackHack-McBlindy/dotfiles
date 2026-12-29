@@ -1,3 +1,8 @@
+---
+title: if
+description: "Run a command when a condition holds. Condition is any natural-language query that returns true/false."
+---
+
 | Property | Value |
 |---|---|
 | description | Run a command when a condition holds. Condition is any natural-language query that returns true/false. |

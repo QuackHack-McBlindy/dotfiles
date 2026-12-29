@@ -1,3 +1,8 @@
+---
+title: health
+description: "Check system health report for tihs host & ESP32 devices. Returns JSON structured response and forwards to zigduck."
+---
+
 | Property | Value |
 |---|---|
 | description | Check system health report for tihs host & ESP32 devices. Returns JSON structured response and forwards to zigduck. |

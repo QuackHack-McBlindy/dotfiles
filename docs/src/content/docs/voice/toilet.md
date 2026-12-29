@@ -1,3 +1,8 @@
+---
+title: toilet
+description: "Flush the toilet"
+---
+
 | Property | Value |
 |---|---|
 | description | Flush the toilet |

@@ -1,3 +1,8 @@
+---
+title: calendar
+description: "Calendar assistant. Provides easy calendar access. Interactive terminal calendar, or manage the calendar through yo commands or with voice."
+---
+
 | Property | Value |
 |---|---|
 | description | Calendar assistant. Provides easy calendar access. Interactive terminal calendar, or manage the calendar through yo commands or with voice. |

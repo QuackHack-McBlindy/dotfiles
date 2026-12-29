@@ -1,3 +1,8 @@
+---
+title: compare
+description: "Return true/false whether a device's numeric metric (power, battery, temperature, humidity, brightness, signal, lux) is above or below a threshold."
+---
+
 | Property | Value |
 |---|---|
 | description | Return true/false whether a device's numeric metric (power, battery, temperature, humidity, brightness, signal, lux) is above or below a threshold. |

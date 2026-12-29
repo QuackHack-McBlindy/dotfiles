@@ -1,3 +1,8 @@
+---
+title: bed
+description: "Bed controller"
+---
+
 | Property | Value |
 |---|---|
 | description | Bed controller |

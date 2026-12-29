@@ -1,3 +1,8 @@
+---
+title: house
+description: "High-performance unified CLI for controlling all smart home devices."
+---
+
 | Property | Value |
 |---|---|
 | description | High-performance unified CLI for controlling all smart home devices. |
