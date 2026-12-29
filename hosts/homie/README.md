@@ -12,6 +12,18 @@ Zigbee / smart home fanless server.
 
 <br>
 
+| Component | Specification |
+|---|---|
+| Motherboard | H610I DDR4 |
+| CPU | Intel Celeron G6900 |
+| GPU | Intel UHD Graphics 710 |
+| RAM | 32 GB |
+| Storage | 1 TB NVMe SSD |
+| ├─ /dev/nvme0n1 | NVMe SSD — 1 TB |
+| Network | eno1 |
+| Local IP | 192.168.1.211 |
+
+<br>
 
 # **config.this**
 

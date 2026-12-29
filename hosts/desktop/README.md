@@ -13,6 +13,18 @@ Today my daily driver.
 
 <br>
 
+| Component | Specification |
+|---|---|
+| Display | BenQ GW2480 (1920×1080, 24", 60 Hz) |
+| CPU | Intel Core i5-10400 |
+| GPU | Intel UHD Graphics 630 |
+| RAM | 16 GB |
+| Storage | 1 TB NVMe SSD |
+| ├─ /dev/nvme0n1 | NVMe SSD — 1 TB |
+| Network | enp116s0 |
+| Local IP | 192.168.1.111 |
+
+<br>
 
 # **config.this**
 
@@ -23,7 +35,7 @@ Today my daily driver.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/home";
+  home = "/nix/store/37wd83zkwdk2dq1racp27l0xp11nv80f-source/home";
   host = {
     boot = {
       binfmt = {
@@ -152,7 +164,7 @@ Today my daily driver.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/37wd83zkwdk2dq1racp27l0xp11nv80f-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {

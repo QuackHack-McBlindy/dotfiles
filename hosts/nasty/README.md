@@ -13,6 +13,25 @@ Huge NAS with room for 15x 3.5" harddrives.
 <br>
 
 
+| Component | Specification |
+|---|---|
+| Motherboard | Unknown |
+| CPU | Intel Core i5-3570 |
+| GPU | Intel HD Graphics 4000 |
+| RAM | 8 GB |
+| Storage | 29 TB (7 HDDs) |
+| ├─ /dev/sda | Hitachi HDS723020BLA642 — 2 TB — / |
+| ├─ /dev/sdb | WDC WD40EFZX — 4 TB — /mnt/disks/media1 |
+| ├─ /dev/sdc | Seagate ST4000DM004 — 4 TB — /mnt/disks/media2 |
+| ├─ /dev/sdd | WDC WD80EFZZ — 8 TB — /mnt/disks/media3 |
+| ├─ /dev/sde | Hitachi HDS723020BLA642 — 2 TB — /mnt/disks/media5 |
+| ├─ /dev/sdf | WDC WD80EFZZ — 8 TB — /mnt/disks/media4 |
+| └─ /dev/sdg | WDC WD10SDRW — 1 TB — /backup |
+| Network | Ethernet (model/interface unknown) |
+| IP Address | 192.168.1.28 |
+
+<br>
+
 # **config.this**
 
 
