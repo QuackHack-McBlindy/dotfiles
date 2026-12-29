@@ -27,12 +27,12 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'hosts' } }],
 				},
 				{
-					label: 'Keybindings',
-					items: [{ autogenerate: { directory: 'keybindings' } }],
+					label: 'Hyprland / QuickShell',
+					items: [{ autogenerate: { directory: 'desktop' } }],
 				},
 				{
-					label: 'Secrets',
-					items: [{ autogenerate: { directory: 'secrets' } }],
+					label: 'Keybindings',
+					items: [{ autogenerate: { directory: 'keybindings' } }],
 				},
 				{
                      label: 'CLI',
@@ -47,6 +47,10 @@ export default defineConfig({
                      ],
 				},
 				{
+					label: 'Secrets',
+					items: [{ autogenerate: { directory: 'secrets' } }],
+				},
+				{
 					label: 'Tests',
 					items: [{ autogenerate: { directory: 'tests' } }],
 				},
@@ -54,6 +58,23 @@ export default defineConfig({
 					label: 'Workflows',
 					items: [{ autogenerate: { directory: 'workflows' } }],
 				},
+				{
+					label: 'Packages',
+					items: [{ autogenerate: { directory: 'packages' } }],
+				},
+				{
+					label: 'Modules',
+					items: [
+						{ label: 'Hardware',       items: [{ autogenerate: { directory: 'modules/hardware' } }] },
+						{ label: 'System',         items: [{ autogenerate: { directory: 'modules/system' } }] },
+						{ label: 'Networking',     items: [{ autogenerate: { directory: 'modules/networking' } }] },
+						{ label: 'Services',       items: [{ autogenerate: { directory: 'modules/services' } }] },
+						{ label: 'Programs',       items: [{ autogenerate: { directory: 'modules/programs' } }] },
+						{ label: 'Virtualisation', items: [{ autogenerate: { directory: 'modules/virtualisation' } }] },
+					],
+				},
+				
+				
 				{
 					label: 'Option reference',
 					items: [{ autogenerate: { directory: 'reference/options' } }],

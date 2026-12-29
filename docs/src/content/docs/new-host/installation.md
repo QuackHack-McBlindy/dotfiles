@@ -1,5 +1,5 @@
 ---
-title: Installing a machine already in the flake
+title: (Re)Installing a configured machine
 description: Installing a machine already in the flake.
 ---
 

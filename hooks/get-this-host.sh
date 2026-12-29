@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# dotfiles/hooks/get-this-host.sh ⮞ https://github.com/quackhack-mcblindy/dotfiles
+# » ★ QuackHack-McBLindy.com ★ «
+
+# Creates config.this docs for a specified host
 
 set -euo pipefail
 

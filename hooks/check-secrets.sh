@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# hooks/check-secrets.sh
+# dotfiles/hooks/check-secrets.sh ⮞ https://github.com/quackhack-mcblindy/dotfiles
+# » ★ QuackHack-McBLindy.com ★ «
 set -euo pipefail
 
 [ -d secrets ] || { echo "No secrets/ directory — nothing to check."; exit 0; }

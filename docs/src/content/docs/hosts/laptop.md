@@ -5,6 +5,7 @@ description: Old tiny junk laptop.
 
 # **laptop**
 
+Old tiny junk laptop.
 
 <br>
 
@@ -19,7 +20,7 @@ description: Old tiny junk laptop.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/r0qgyl61lk5ri0kshvyh85dcfjpg1zgl-source/home";
+  home = "/nix/store/bp5iiq3xaybczipx0vf4ww5qyvaxy9m8-source/home";
   host = {
     boot = { };
     headless = false;
@@ -100,8 +101,8 @@ description: Old tiny junk laptop.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk3.css";
-    styles = "/nix/store/r0qgyl61lk5ri0kshvyh85dcfjpg1zgl-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/r0qgyl61lk5ri0kshvyh85dcfjpg1zgl-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/bp5iiq3xaybczipx0vf4ww5qyvaxy9m8-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/bp5iiq3xaybczipx0vf4ww5qyvaxy9m8-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

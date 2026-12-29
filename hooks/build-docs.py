@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# dotfiles/hooks/build-docs.py ⮞ https://github.com/quackhack-mcblindy/dotfiles
+# » ★ QuackHack-McBLindy.com ★ «
 """Convert nixosOptionsDoc options.json + service.json to beginner-friendly static Wiki HTML.
 
     python3 hooks/build-docs.py

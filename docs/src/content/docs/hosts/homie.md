@@ -3,7 +3,7 @@ title: Homie
 description: Homie is my Zigbee / smart home fanless server.
 ---
 
-# **homie**
+## **homie**
 
 <br>
 
@@ -12,7 +12,7 @@ Zigbee / smart home fanless server.
 <br>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/quackhack-mcblindy/dotfiles/main/hosts/homie/homie.jpeg" alt="Desktop host" width="680px">
+  <img src="https://raw.githubusercontent.com/quackhack-mcblindy/dotfiles/main/hosts/homie/homie.jpg" alt="Homie host" width="680px">
 </div>
 
 <br>
@@ -28,7 +28,7 @@ Zigbee / smart home fanless server.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/7z30zyfz9lkfy2gx41ky9sr6a3ws0jn7-source/home";
+  home = "/nix/store/xi4dh67lligbss52ipwnyy49vscazhzg-source/home";
   host = {
     boot = {
       binfmt = {
@@ -138,8 +138,8 @@ Zigbee / smart home fanless server.
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/7z30zyfz9lkfy2gx41ky9sr6a3ws0jn7-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/7z30zyfz9lkfy2gx41ky9sr6a3ws0jn7-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/xi4dh67lligbss52ipwnyy49vscazhzg-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/xi4dh67lligbss52ipwnyy49vscazhzg-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

@@ -48,6 +48,12 @@ in {
       # 🦆 say ⮞ builds cli tables
       bash hooks/get-cli-docs.sh
 
+      # 🦆 say ⮞ builds modules docs pages
+      bash hooks/get-modules-docs.sh
+
+      # 🦆 say ⮞ builds packages docs pages
+      bash hooks/get-pkgs-docs.sh
+
       # 🦆 say ⮞ fetch config.this definitions from all hosts
       bash hooks/get-this-host.sh desktop
       bash hooks/get-this-host.sh homie

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# hooks/get-cli-docs.sh
+# dotfiles/hooks/get-cli-docs.sh ⮞ https://github.com/quackhack-mcblindy/dotfiles
+# » ★ QuackHack-McBLindy.com ★ «
+
 # generate markdown docs for all yo scripts (CLI reference).
 # dumps markdown files at docs/src/content/docs/cli/
 
