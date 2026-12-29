@@ -9,8 +9,7 @@
   lib,
   pkgs,
   ...
-} : let
-  # 🐈 says ⮞ meoew
+} : let # 🐈 says ⮞ meoew
 in {
   config = lib.mkIf (lib.elem "kitty" config.this.host.modules.programs) {
     programs.kitty = {
@@ -27,15 +26,20 @@ in {
       };
 
       maps = {
+        # 🐈 says ⮞ copy
         "ctrl+c"        = [ "copy_or_interrupt" ];
+        "ctrl+sshift+c" = [ "copy_last_command_output" ];
+        # 🐈 says ⮞ search
         "ctrl+f"        = [ "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id" ];
         "kitty_mod+f"   = [ "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id" ];
+        # 🐈 says ⮞ scrolling
         "ctrl+up"       = [ "scroll_line_up" ];
         "ctrl+down"     = [ "scroll_line_down" ];
         "ctrl+home"     = [ "scroll_home" ];
         "ctrl+end"      = [ "scroll_end" ];
         "page_up"       = [ "scroll_page_up" ];
         "page_down"     = [ "scroll_page_down" ];
+        # 🐈 says ⮞ change font size
         "ctrl+plus"     = [ "change_font_size all +1" ];
         "ctrl+equal"    = [ "change_font_size all +1" ];
         "ctrl+kp_add"   = [ "change_font_size all +1" ];

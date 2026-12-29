@@ -10,7 +10,7 @@
 
   cfg = config.yo;
 
-  # 🦆 duck say ⮞ quacky hacky helper 2 escape md special charizardz yo
+  # 🦆 say ⮞ quacky hacky helper 2 escape md special charizardz yo
   escapeMD = str: let
     replacements = [
       [ "\\" "\\\\" ]
@@ -25,7 +25,6 @@
 
 
 in {
-
 
   yo.scripts.update-docs = {
     description = "Updates documentation files, builds host definition for docs, and extracts data from README. Must be ran after update-readme to get most recent data.";
@@ -42,6 +41,11 @@ in {
       README_PATH="$readmePath"
       dt_debug "README.md Path: $README_PATH"
       cd ${config.this.user.me.dotfilesDir}
+
+      # 🦆 say ⮞ builds voice tables
+      bash hooks/get-voice-docs.sh
+
+      # 🦆 say ⮞ fetch config.this definitions from all hosts
       bash hooks/get-this-host.sh desktop
       bash hooks/get-this-host.sh homie
       bash hooks/get-this-host.sh fatlap

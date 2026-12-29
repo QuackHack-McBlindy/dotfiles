@@ -22,7 +22,7 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/home";
+  home = "/nix/store/9m6d7gx262wijhmalnmg8bbwll642b7h-source/home";
   host = {
     boot = { };
     headless = false;
@@ -106,8 +106,8 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/modules/themes/css/gtk.css";
-    wallpaper = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/9m6d7gx262wijhmalnmg8bbwll642b7h-source/modules/themes/css/gtk.css";
+    wallpaper = "/nix/store/9m6d7gx262wijhmalnmg8bbwll642b7h-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

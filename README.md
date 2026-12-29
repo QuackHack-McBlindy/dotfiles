@@ -230,8 +230,8 @@ Customized to the max, to maintain all of the below.<br>
 <!-- BADGES_START -->
 | **Category** | **Contents** |
 |---|---|
-| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-106-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-73-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8454-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-416-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-100-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
+| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-107-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-73-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8454-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-416-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-101-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -519,6 +519,7 @@ View all keybindings
 | `ctrl+kp_subtract` | `change_font_size all -1` |
 | `ctrl+minus` | `change_font_size all -1` |
 | `ctrl+plus` | `change_font_size all +1` |
+| `ctrl+sshift+c` | `copy_last_command_output` |
 | `ctrl+underscore` | `change_font_size all -1` |
 | `ctrl+up` | `scroll_line_up` |
 | `kitty_mod+f` | `launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id` |
@@ -750,6 +751,34 @@ Define Zigbee-devices, scenes, automations, tv's, channels etc at `config.house`
       { room = "esp";        ip = devices.ESP32-S3-BOX-3.ip;    gain = 1.0; }
     ]
   ));
+  
+  # 🦆 says ⮞ mosquitto msg -> JSON history data
+  Mqtt2jsonHistory = field: file: ''    
+    FILE="/var/lib/zigduck/${file}"
+    VALUE=$(echo "$MQTT_PAYLOAD" | jq '.${field}')
+    mkdir -p "$(dirname "$FILE")"
+    
+    # 🦆 says ⮞ check current value
+    if [ -s "$FILE" ]; then
+        CURRENT=$(jq ".${field}" "$FILE")
+        if [ "$CURRENT" = "$VALUE" ]; then
+            exit 0 # 🦆 says ⮞ skip write – value unchanged
+        fi
+    fi
+    
+    # 🦆 says ⮞ otherwise, update
+    if [ ! -s "$FILE" ]; then
+        jq -n --argjson v "$VALUE" \
+            '{ ${field}: $v, history: [$v] }' > "$FILE"
+    else
+        jq --argjson v "$VALUE" '
+            .${field} = $v
+            | .history += [$v]
+            | .history = (.history[-200:])
+        ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+    fi
+  '';
+
 
 in { # 🦆 duck say ⮞ house config
   yo.splitWords = [ ];
@@ -994,53 +1023,56 @@ in { # 🦆 duck say ⮞ house config
       # 🦆 says ⮞ below are used to create cards
       # 🦆 says ⮞ cards are read & displayed by the frontend
           # 🦆say⮞ crypto tickers
-          xmr           = {
-            enable      = true;
+          xmr = {
+            enable = true;
             description = "Updating XMR price data on dashboard";
-            topic       = "${zigduck.baseTopic}/crypto/xmr/price";
-            actions     = [ "spara current_price i xmr.json" ];
-          };
-          btc           = {
-            enable      = true;
+            topic = "zigduck/crypto/xmr/price";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "xmr.json"; }];
+          };            
+          btc = {
+            enable = true;
             description = "Updating BTC price data on dashboard";
-            topic       = "${zigduck.baseTopic}/crypto/btc/price";
-            actions     = [ "spara current_price i btc.json" ];
+            topic = "zigduck/crypto/btc/price";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "btc.json"; }];
           };
-          # 🦆say⮞ energy tracking
-          energyPrice   = {
-            enable      = true;
+          # 🦆say⮞ energy tracking 
+          energyPrice = {
+            enable = true;
             description = "Updating energy data on dashboard";
-            topic       = "${zigduck.baseTopic}/tibber/energy";
-            actions     = [ "spara current_price i energy_price.json" ];
+            topic = "zigduck/tibber/energy";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "energy_price.json"; }];
           };
-          energyUsage   = {
-            enable      = true;
+          energyUsage = {
+            enable = true;
             description = "Updating energy data on dashboard";
-            topic       = "${zigduck.baseTopic}/tibber/energy";
-            actions     = [ "spara monthly_usage i energy_usage.json" ];
-          };
-          # 🦆say⮞ hallway temperature
-          temperature   = {
-            enable      = true;
+            topic = "zigduck/tibber/energy";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "monthly_usage" "energy_usage.json"; }];
+          };   
+          # 🦆say⮞ hallway temperature  
+          temperature = {
+            enable = true;
             description = "Updating temperature data on dashboard";
-            topic       = "${zigduck.baseTopic}/Motion Sensor Hall";
-            actions     = [ "spara temperature i temperature.json" ];
+            topic = "zigduck/Motion Sensor Hall";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "temperature" "temperature.json"; }];
           };
-          # 🦆say⮞ calendar
-          calendar      = {
-            enable      = true;
+          # 🦆say⮞ calendar 
+          calendar = {
+            enable = true;
             description = "Updated calendar events";
-            topic       = "${zigduck.baseTopic}/calendar";
+            topic = "zigduck/calendar";
             actions = [
-              { type    = "shell"; command = ''
-                iso_date=$(echo "$MQTT_PAYLOAD" | jq -r '.today_date')
-                formatted_date=$(date -d "$iso_date" +"%b %d")
-                MQTT_PAYLOAD=$(echo "$MQTT_PAYLOAD" | jq --arg d "$formatted_date" '.today_date = $d')
-                echo "$MQTT_PAYLOAD" > ${zigduck.stateDir}/calendar.json
-              ''; }
+              {
+                type = "shell";
+                command = ''
+                  iso_date=$(echo "$MQTT_PAYLOAD" | jq -r '.today_date')
+                  formatted_date=$(date -d "$iso_date" +"%b %d")
+                  MQTT_PAYLOAD=$(echo "$MQTT_PAYLOAD" | jq --arg d "$formatted_date" '.today_date = $d')
+                  echo "$MQTT_PAYLOAD" > /var/lib/zigduck/calendar.json
+                '';
+              }
             ];
           };
-        };
+        };  
 
         # 🦆 says ⮞ 4. room action automations
         room_actions = {
@@ -1939,6 +1971,7 @@ View All Scripts
 | [yo fzf](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/fzf.nix)  |  | Interactive fzf search for file content with quick edit & jump to line | 📛 |
 | [yo hitta](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/hitta.nix) --search |  | Locate a persons address with help of Hitta.se | ✅ |
 | [yo img2phone](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/img2phone.nix) --image |  | Send images to an iPhone | 📛 |
+| [yo png2gif](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/png2gif.nix) [--fps] [--width] [--height] |  | Creates a .GIF from .PNG files in current directory. | 📛 |
 | [yo pr-release](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/pr-release.nix) [--confirm] |  | Creates PR dev > main to release, changelog as description. | 📛 |
 | [yo pull](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/pull.nix) [--flake] [--host] |  | Pull the latest changes from your dotfiles repo. Resets tracked files to origin/main but keeps local extras. | ✅ |
 | [yo pull-request](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/pull-request.nix)  | pr | Copies git diff to clipboard for summarizing | 📛 |

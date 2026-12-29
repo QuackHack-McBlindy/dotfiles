@@ -54,6 +54,34 @@
     ]
   ));
 
+  # 🦆 says ⮞ mosquitto msg -> JSON history data
+  Mqtt2jsonHistory = field: file: ''
+    FILE="/var/lib/zigduck/${file}"
+    VALUE=$(echo "$MQTT_PAYLOAD" | jq '.${field}')
+    mkdir -p "$(dirname "$FILE")"
+
+    # 🦆 says ⮞ check current value
+    if [ -s "$FILE" ]; then
+        CURRENT=$(jq ".${field}" "$FILE")
+        if [ "$CURRENT" = "$VALUE" ]; then
+            exit 0 # 🦆 says ⮞ skip write – value unchanged
+        fi
+    fi
+
+    # 🦆 says ⮞ otherwise, update
+    if [ ! -s "$FILE" ]; then
+        jq -n --argjson v "$VALUE" \
+            '{ ${field}: $v, history: [$v] }' > "$FILE"
+    else
+        jq --argjson v "$VALUE" '
+            .${field} = $v
+            | .history += [$v]
+            | .history = (.history[-200:])
+        ' "$FILE" > "$FILE.tmp" && mv "$FILE.tmp" "$FILE"
+    fi
+  '';
+
+
 in { # 🦆 duck say ⮞ house config
   yo.splitWords = [ ];
   house = {
@@ -297,50 +325,53 @@ in { # 🦆 duck say ⮞ house config
       # 🦆 says ⮞ below are used to create cards
       # 🦆 says ⮞ cards are read & displayed by the frontend
           # 🦆say⮞ crypto tickers
-          xmr           = {
-            enable      = true;
+          xmr = {
+            enable = true;
             description = "Updating XMR price data on dashboard";
-            topic       = "${zigduck.baseTopic}/crypto/xmr/price";
-            actions     = [ "spara current_price i xmr.json" ];
+            topic = "zigduck/crypto/xmr/price";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "xmr.json"; }];
           };
-          btc           = {
-            enable      = true;
+          btc = {
+            enable = true;
             description = "Updating BTC price data on dashboard";
-            topic       = "${zigduck.baseTopic}/crypto/btc/price";
-            actions     = [ "spara current_price i btc.json" ];
+            topic = "zigduck/crypto/btc/price";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "btc.json"; }];
           };
           # 🦆say⮞ energy tracking
-          energyPrice   = {
-            enable      = true;
+          energyPrice = {
+            enable = true;
             description = "Updating energy data on dashboard";
-            topic       = "${zigduck.baseTopic}/tibber/energy";
-            actions     = [ "spara current_price i energy_price.json" ];
+            topic = "zigduck/tibber/energy";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "current_price" "energy_price.json"; }];
           };
-          energyUsage   = {
-            enable      = true;
+          energyUsage = {
+            enable = true;
             description = "Updating energy data on dashboard";
-            topic       = "${zigduck.baseTopic}/tibber/energy";
-            actions     = [ "spara monthly_usage i energy_usage.json" ];
+            topic = "zigduck/tibber/energy";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "monthly_usage" "energy_usage.json"; }];
           };
           # 🦆say⮞ hallway temperature
-          temperature   = {
-            enable      = true;
+          temperature = {
+            enable = true;
             description = "Updating temperature data on dashboard";
-            topic       = "${zigduck.baseTopic}/Motion Sensor Hall";
-            actions     = [ "spara temperature i temperature.json" ];
+            topic = "zigduck/Motion Sensor Hall";
+            actions = [{ type = "shell"; command = Mqtt2jsonHistory "temperature" "temperature.json"; }];
           };
           # 🦆say⮞ calendar
-          calendar      = {
-            enable      = true;
+          calendar = {
+            enable = true;
             description = "Updated calendar events";
-            topic       = "${zigduck.baseTopic}/calendar";
+            topic = "zigduck/calendar";
             actions = [
-              { type    = "shell"; command = ''
-                iso_date=$(echo "$MQTT_PAYLOAD" | jq -r '.today_date')
-                formatted_date=$(date -d "$iso_date" +"%b %d")
-                MQTT_PAYLOAD=$(echo "$MQTT_PAYLOAD" | jq --arg d "$formatted_date" '.today_date = $d')
-                echo "$MQTT_PAYLOAD" > ${zigduck.stateDir}/calendar.json
-              ''; }
+              {
+                type = "shell";
+                command = ''
+                  iso_date=$(echo "$MQTT_PAYLOAD" | jq -r '.today_date')
+                  formatted_date=$(date -d "$iso_date" +"%b %d")
+                  MQTT_PAYLOAD=$(echo "$MQTT_PAYLOAD" | jq --arg d "$formatted_date" '.today_date = $d')
+                  echo "$MQTT_PAYLOAD" > /var/lib/zigduck/calendar.json
+                '';
+              }
             ];
           };
         };

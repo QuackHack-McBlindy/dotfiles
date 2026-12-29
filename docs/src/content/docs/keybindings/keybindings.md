@@ -120,6 +120,7 @@ description: Hyprland/QuickShell/terminal keybindings.
 | `ctrl+kp_subtract` | `change_font_size all -1` |
 | `ctrl+minus` | `change_font_size all -1` |
 | `ctrl+plus` | `change_font_size all +1` |
+| `ctrl+sshift+c` | `copy_last_command_output` |
 | `ctrl+underscore` | `change_font_size all -1` |
 | `ctrl+up` | `scroll_line_up` |
 | `kitty_mod+f` | `launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id` |
