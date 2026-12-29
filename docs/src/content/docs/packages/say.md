@@ -1,3 +1,8 @@
+---
+title: say
+description: say Nix package.
+---
+
 # say
 
 Text-to-speech wrapper around [Piper](https://github.com/rhasspy/piper). Detects language, downloads the right voice model on first use, and plays the result through `aplay`.

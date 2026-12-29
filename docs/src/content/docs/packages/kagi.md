@@ -1,3 +1,8 @@
+---
+title: kagi
+description: kagi Nix package.
+---
+
 # kagi
 
 CLI for searching Kagi using a session token. Prints Quick Answer first, then regular search results.

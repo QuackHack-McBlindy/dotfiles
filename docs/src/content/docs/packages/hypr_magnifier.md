@@ -1,3 +1,8 @@
+---
+title: hypr_magnifier
+description: hypr_magnifier Nix package.
+---
+
 # hypr_magnifier
 
 Tiny CLI to adjust Hyprland's cursor zoom factor. Useful for keybinding to zoom-in / zoom-out / reset the magnifier.

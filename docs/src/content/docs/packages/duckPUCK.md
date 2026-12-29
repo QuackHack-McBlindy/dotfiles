@@ -1,3 +1,8 @@
+---
+title: duckPUCK
+description: duckPUCK Nix package.
+---
+
 # duckPUCK
 
 Qt desktop app for SHL and HockeyAllsvenskan - standings, upcoming games, and latest news, pulled live from the `duckPUCK-shl` / `duckPUCK-ha` CLIs.

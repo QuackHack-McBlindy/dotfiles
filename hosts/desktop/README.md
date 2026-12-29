@@ -23,7 +23,7 @@ Today my daily driver.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/3nq884yg5kd8cx6fndf2c72v45b49pjk-source/home";
+  home = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/home";
   host = {
     boot = {
       binfmt = {
@@ -152,7 +152,7 @@ Today my daily driver.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/3nq884yg5kd8cx6fndf2c72v45b49pjk-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {

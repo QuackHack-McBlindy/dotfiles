@@ -1,3 +1,8 @@
+---
+title: health-rs
+description: health-rs Nix package.
+---
+
 # health-rs
 
 One-shot system stats reporter. Prints a JSON snapshot of host, CPU, memory, disks, and temperatures to stdout.
