@@ -785,7 +785,7 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "0.6"
+      "text": "0.8"
     },
     "description": "Fuzzy similarity threshold (0.0–1.0) required for a match. Lower values allow more permissive matching.",
     "loc": [

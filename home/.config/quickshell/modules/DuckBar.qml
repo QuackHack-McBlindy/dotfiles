@@ -289,6 +289,7 @@ ShellRoot {
                     Behavior on color { ColorAnimation { duration: 110 } }
                     Behavior on scale { NumberAnimation { duration: 110 } }
 
+
                     Text {
                         anchors.centerIn: parent
                         text: "󰌌"

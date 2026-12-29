@@ -2,6 +2,10 @@
 
 <br>
 
+Zigbee / smart home fanless server.
+
+<br>
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/quackhack-mcblindy/dotfiles/main/hosts/homie/homie.jpeg" alt="Desktop host" width="680px">
 </div>
@@ -19,7 +23,7 @@
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/5gdgagcb1s7nn6jgc8q0c0xz3i72gijy-source/home";
+  home = "/nix/store/a3iv2ay38ll5cwsrxs9lj867c1l3461j-source/home";
   host = {
     boot = {
       binfmt = {
@@ -86,8 +90,6 @@
       ];
       services = [
         "ssh"
-        "yo"
-        "yo-client"
         "default"
         "zigduck"
       ];
@@ -131,8 +133,8 @@
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/5gdgagcb1s7nn6jgc8q0c0xz3i72gijy-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/5gdgagcb1s7nn6jgc8q0c0xz3i72gijy-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/a3iv2ay38ll5cwsrxs9lj867c1l3461j-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/a3iv2ay38ll5cwsrxs9lj867c1l3461j-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

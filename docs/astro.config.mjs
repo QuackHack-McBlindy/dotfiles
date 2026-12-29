@@ -54,14 +54,6 @@ export default defineConfig({
 					label: 'Option reference',
 					items: [{ autogenerate: { directory: 'reference/options' } }],
 				},
-
-				{
-					label: 'dotfiles',
-					items: [
-						{ autogenerate: { directory: 'dotfiles' } },
-						{ label: 'Changelog', link: `${repo}/blob/${branch}/CHANGELOG.md`, attrs: { target: '_blank' } },
-					],
-				},
 			],
 		}),
 	],

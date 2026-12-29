@@ -56,7 +56,7 @@
                 hardware       = [ "cpu/intel" "audio" ];
                 system         = [ "nix" "xdg" "pkgs" ];
                 networking     = [ "default" "dns" "pool" "wg-server" ];
-                services       = [ "ssh" "yo" "yo-client" "default" "zigduck" ];
+                services       = [ "ssh" "default" "zigduck" ];
                 programs       = [ "default" ];
                 virtualisation = [ "docker-rootless" ];
             };

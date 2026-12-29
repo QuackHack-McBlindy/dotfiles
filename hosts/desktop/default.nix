@@ -87,7 +87,7 @@
                 networking = [ "pool" "wg-client" ];
                 services   = [
                   # smart home / voice
-                  "yo-client"
+                  #"yo-client"
                   # networking services
                   "ssh" "backup" "cache" "keyd" "duckdns" "tor"
                 ];

@@ -25,6 +25,7 @@ in { # 🦆 duck say ⮞ all machines needz some of dis
         #self.inputs.yo.nixosModules.yo
         self.inputs.zigduck.nixosModules.zigduck
         self.inputs.pokenix.nixosModules.pokenix
+        ./options
         ./modules # 🦆 duck say ⮞ load ./modules/default.nix
         ./bin     # 🦆 duck say ⮞ loadz yo script's default.nix
     ];

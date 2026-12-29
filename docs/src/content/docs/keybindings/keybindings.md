@@ -53,8 +53,8 @@ description: Hyprland/QuickShell/terminal keybindings.
 | `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
 | `SUPER + right` | `window.move({ workspace = "m+1" })` |  |
 | `SUPER + left` | `window.move({ workspace = "m-1" })` |  |
-| `Print` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` | locked=true |
-| `SUPER + SHIFT + R` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` |  |
+| `Print` | _fn_ | locked=true |
+| `SUPER + Print` | `screenshotApp("zigduck")` | locked=true |
 | `SUPER + Tab` | `exec_cmd("qs ipc call overview toggle")` |  |
 | `ALT_L + Tab` | `exec_cmd("qs ipc call overview toggle")` |  |
 | `CTRL + SHIFT + Tab` | `exec_cmd("hyprctl dispatch cycleprev")` | repeating=true |
@@ -130,5 +130,6 @@ description: Hyprland/QuickShell/terminal keybindings.
 
 
 <br>
+
 <!-- DOCS_KEYBINDS_END -->
 

@@ -27,12 +27,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/ding.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/ding.wav\""
     },
     "description": "Path to a custom WAV file played on wake detection (client‑side).",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/ding.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/ding.wav\""
     },
     "loc": [
       "services",
@@ -93,12 +93,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/done.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/done.wav\""
     },
     "description": "Path to a custom WAV file played on successful command execution (client‑side).",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/done.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/done.wav\""
     },
     "loc": [
       "services",
@@ -177,12 +177,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/fail.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/fail.wav\""
     },
     "description": "Path to a custom WAV file played on successful command execution (client‑side).",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/fail.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/fail.wav\""
     },
     "loc": [
       "services",
@@ -455,12 +455,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/ding.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/ding.wav\""
     },
     "description": "Path to a custom WAV file played on wake detection.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/ding.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/ding.wav\""
     },
     "loc": [
       "services",
@@ -521,12 +521,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/done.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/done.wav\""
     },
     "description": "Path to a custom WAV file played on successful command execution.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/done.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/done.wav\""
     },
     "loc": [
       "services",
@@ -623,12 +623,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/fail.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/fail.wav\""
     },
     "description": "Path to a custom WAV file played on successful command execution.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/fail.wav\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/fail.wav\""
     },
     "loc": [
       "services",
@@ -711,12 +711,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/tts/sv_SE-lisa-medium.onnx\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/tts/en_US-amy-medium.onnx\""
     },
     "description": "Path to the text-to-speech ONNX model.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/tts/sv_SE-lisa-medium.onnx\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/tts/en_US-amy-medium.onnx\""
     },
     "loc": [
       "services",
@@ -865,12 +865,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/vad/silero_vad.onnx\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/vad/silero_vad.onnx\""
     },
     "description": "Voice Activation Detection ONNX model path.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/vad/silero_vad.onnx\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/vad/silero_vad.onnx\""
     },
     "loc": [
       "services",
@@ -931,12 +931,12 @@
     ],
     "default": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/stt/ggml-base.bin\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/stt/ggml-base.bin\""
     },
     "description": "Path to the Whisper GGML model.",
     "example": {
       "_type": "literalExpression",
-      "text": "\"/nix/store/zb91dvwr6y6y4h8j2rxqm0nz3q606ghp-yo-rs-0.2.17/share/yo-rs/models/stt/ggml-base.bin\""
+      "text": "\"/nix/store/nqygc74n0yh1s5yqw14rqy81iqfhnaan-yo-rs-0.2.17/share/yo-rs/models/stt/ggml-base.bin\""
     },
     "loc": [
       "services",

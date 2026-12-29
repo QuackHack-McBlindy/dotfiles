@@ -14,8 +14,7 @@
             "_netdev"
             "nofail"
             "x-systemd.automount"
-            "x-systemd.requires=network-online.target"
-            "x-systemd.after=network-online.target"
+            "x-systemd.mount-timeout=30"
           ];
         };
 

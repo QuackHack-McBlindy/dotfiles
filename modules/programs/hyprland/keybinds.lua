@@ -173,10 +173,11 @@ apps = {
 --===============================--
 -- DEFAULTS
 --===============================--
-local TERMINAL = "kitty"
-local BROWSER  = "firefox"
-local EDITOR   = "editor"
-local FILES    = "thunar"
+local TERMINAL       = "kitty"
+local BROWSER        = "firefox"
+local EDITOR         = "editor"
+local FILES          = "thunar"
+local SCREENSHOT_DIR = os.getenv("HOME") .. "/.config/Screenshots"
 
 --===============================--
 -- APPLICATION HELPERS
@@ -437,6 +438,68 @@ end
 local function zoom(level)
     level = math.max(1, math.min(10, level))
     hl.config({ cursor = { zoom_factor = level } })
+end
+
+
+--===============================--
+-- PRINTSCREEN
+--===============================--
+
+local function screenshotFile()
+    return SCREENSHOT_DIR
+        .. "/screenshot-"
+        .. os.date("%Y-%m-%d_%H-%M-%S")
+        .. ".png"
+end
+
+-- TAKES A POS AND SIZE AND CAPTURES THE RECTANGLE
+local function grimScreenshot(x, y, width, height)
+    if not x or not y or not width or not height then
+        return
+    end
+
+    local geometry = string.format(
+        "%d,%d %dx%d",
+        math.floor(x),
+        math.floor(y),
+        math.floor(width),
+        math.floor(height)
+    )
+
+    local file = screenshotFile()
+
+    hl.exec_cmd(
+        "mkdir -p " .. string.format("%q", SCREENSHOT_DIR) ..
+        " && grim -g " .. string.format("%q", geometry) ..
+        " " .. string.format("%q", file)
+    )
+end
+
+-- CAPTURES ALL OUTPUTS
+local function grimFullScreenshot()
+    local file = screenshotFile()
+
+    hl.exec_cmd(
+        "mkdir -p " .. string.format("%q", SCREENSHOT_DIR) ..
+        " && grim " .. string.format("%q", file)
+    )
+end
+
+-- CAPTURE A SINGLE APP'S WINDOW BY REGISTRY NAME
+local function screenshotApp(name)
+    for _, win in ipairs(hl.get_windows()) do
+        if matches(win, name) then
+            local x = win.at.x or win.at[1]
+            local y = win.at.y or win.at[2]
+            local w = win.size.x or win.size[1]
+            local h = win.size.y or win.size[2]
+
+            grimScreenshot(x, y, w, h)
+            return
+        end
+    end
+
+    hl.exec_cmd("notify-send 'Screenshot' '" .. name .. " window is not open'")
 end
 
 --===============================--
@@ -765,23 +828,25 @@ hl.bind(
     hl.dsp.window.move({ workspace = "m-1" })
 )
 
+
 --===============================--
 -- SCREENSHOT / SCREENRECORD
 --===============================--
 
-local screenshot = runOnce("hyprscreenshot")
-
--- SCREENSHOT [PRINT]
+-- PRINT FULL-SCREEN CAPTURE [PRINT]
 hl.bind(
     "Print",
-    hl.dsp.exec_cmd(screenshot),
+    grimFullScreenshot,
     { locked = true }
 )
 
--- SCREENSHOT [SUPER + SHIFT + R]
+-- PRINT APP WINDOW ONLY [SUPER + PRINT]
 hl.bind(
-    mod .. " + SHIFT + R",
-    hl.dsp.exec_cmd(screenshot)
+    mod .. " + Print",
+    function()
+        screenshotApp("zigduck")
+    end,
+    { locked = true }
 )
 
 

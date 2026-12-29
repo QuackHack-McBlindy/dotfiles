@@ -637,9 +637,13 @@ EOF
           TREE)
             local flake_path="${config.this.user.me.dotfilesDir}"
             echo '```nix' > "$temp_file"
-            nix flake show "$flake_path" 2>/dev/null | sed -e 's/\x1B\[[0-9;]*[A-Za-z]//g' >> "$temp_file" || {
-              echo "Error: Unable to show flake for $flake_path" >> "$temp_file"
-            }
+            if timeout 60 nix flake show "$flake_path" \
+                 --offline --no-write-lock-file 2>&1 \
+               | sed -e 's/\x1B\[[0-9;]*[A-Za-z]//g' >> "$temp_file"; then
+              :
+            else
+              echo "Error: nix flake show timed out or failed for $flake_path" >> "$temp_file"
+            fi
             echo '```' >> "$temp_file"
             ;;
 
@@ -783,7 +787,7 @@ EOF
 
       dt_info "Updating sections..."
 
-      for section in YO_DOCS KEYBINDS KITTY_KEYBINDS USER HOST THEME DEVICES_SCENES SMARTHOME TREE FLAKE CONTACT; do
+      for section in YO_DOCS KEYBINDS KITTY_KEYBINDS USER HOST THEME DEVICES_SCENES SMARTHOME FLAKE CONTACT; do
         dt_debug "Updating section: $section..."
         content_file=$(generate_section "$section")
         if [ -f "$content_file" ]; then

@@ -6,6 +6,7 @@ description: Desktop configuration.
 
 <!-- DOCS_DESKTOP_START -->
 
+
 <a id="toc-screenshots"></a>
 ### **Screenshots**
 
@@ -105,6 +106,7 @@ For a more complete feature list, see the QuickShell <a href="home/.config/quick
 <!-- QUICKSHELL_END -->
 
 
+
 <br>
 
 <a id="toc-hyprland"></a>
@@ -127,8 +129,5 @@ An Lua validation check is performed from here on every system rebuild.<br>
 └── settings.lua
 ```
 <!-- HYPRLAND_END -->
-
-
-<br>
 
 <!-- DOCS_DESKTOP_END -->

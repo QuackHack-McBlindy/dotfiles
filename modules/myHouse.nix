@@ -276,7 +276,7 @@ in { # 🦆 duck say ⮞ house config
               "vänta tio sekunder sedan blinkepartaj"
               "pinga boxen samt pinga klockan sedan vänta tio sekunder"
               "rulla upp persiennerna samt pinga boxen"
-              "om det inte är någon i sovrummet så ring fjärrkontrollen"
+              "om det inte är någon i sovrummet så ring fjärrkontrollen i sovrummet"
             ];
           };
 

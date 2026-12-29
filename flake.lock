@@ -718,11 +718,11 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -734,11 +734,11 @@
     },
     "nixpkgs_11": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -1283,15 +1283,16 @@
         "yo": "yo_2"
       },
       "locked": {
-        "lastModified": 1796907084,
-        "narHash": "sha256-1cYkaLWhrxLELuVvKmccvlQiwBI8SkQbUSUiBVdv3/0=",
+        "lastModified": 1798501787,
+        "narHash": "sha256-tM1807CQ8cMNZyqxmgto/KwOAXlak2TGseY7cjDzP9c=",
         "owner": "QuackHack-McBlindy",
         "repo": "zigduck",
-        "rev": "da728e3ce35caa38cac681b9fad39a4cca8ad31b",
+        "rev": "6b1435cba5ffd89b744e6668d89003444cf55bc2",
         "type": "github"
       },
       "original": {
         "owner": "QuackHack-McBlindy",
+        "ref": "dev",
         "repo": "zigduck",
         "type": "github"
       }

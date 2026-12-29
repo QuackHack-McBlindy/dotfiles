@@ -2,6 +2,11 @@
 
 <br>
 
+Originally built as an entry for SteelSeries chmapionships builds.<br>
+Today my daily driver.
+
+<br>
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/quackhack-mcblindy/dotfiles/main/hosts/desktop/desktop.jpeg" alt="Desktop host" width="680px">
 </div>
@@ -18,7 +23,7 @@
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/743rrw11a53simxvdwnai6if9fydizjp-source/home";
+  home = "/nix/store/hqbgxhbmgvx871ky29ig8d2v54rlq3c7-source/home";
   host = {
     boot = {
       binfmt = {
@@ -88,7 +93,6 @@
         "matrix"
       ];
       services = [
-        "yo-client"
         "ssh"
         "backup"
         "cache"
@@ -148,7 +152,7 @@
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/743rrw11a53simxvdwnai6if9fydizjp-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/hqbgxhbmgvx871ky29ig8d2v54rlq3c7-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {

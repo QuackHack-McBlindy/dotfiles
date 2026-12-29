@@ -84,7 +84,7 @@
                 hardware = [ "cpu/intel" "audio" ];
                 system = [ "nix" "pkgs" "xdg" "gtk" ];
                 networking = [ "wireless" "pool" "wg-client" ];
-                services = [ "ssh" "keyd" "yo-client" ];
+                services = [ "ssh" "keyd" ];
                 programs = [ "default" "hypr" "ghostty" "thunar" "firefox" "vesktop" ];
                 virtualisation = [  ];
             };

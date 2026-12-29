@@ -7,6 +7,10 @@ description: MMass storage NAS with room for 15x 3.5" HDD drives.
 
 <br>
 
+Huge NAS with room for 15x 3.5" harddrives.
+
+<br>
+
 <div align="center">
   <img src="https://raw.githubusercontent.com/quackhack-mcblindy/dotfiles/main/hosts/nasty/nasty.jpg" alt="Desktop host" width="680px">
 </div>
@@ -23,7 +27,7 @@ description: MMass storage NAS with room for 15x 3.5" HDD drives.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/home";
+  home = "/nix/store/v72zqyq385vcdv301j3lkcr5qssd5ibb-source/home";
   host = {
     boot = {
       initrd = {
@@ -83,7 +87,6 @@ description: MMass storage NAS with room for 15x 3.5" HDD drives.
         "ssh"
         "backup"
         "borg"
-        "yo-client"
         "jelly"
         "navidrome"
         "www"
@@ -133,8 +136,8 @@ description: MMass storage NAS with room for 15x 3.5" HDD drives.
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/jnbmsaaf4gld6cl9d17gzxf4zs4sq87s-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/v72zqyq385vcdv301j3lkcr5qssd5ibb-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/v72zqyq385vcdv301j3lkcr5qssd5ibb-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

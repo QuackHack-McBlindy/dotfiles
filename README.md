@@ -3,8 +3,8 @@
 <!-- VERSIONS_START -->
 ![License](https://img.shields.io/badge/license-MIT-black?style=plastic-square&logo=opensourceinitiative&logoColor=white)
 ![NixOS](https://img.shields.io/badge/NixOS-27.05-blue?style=flat-square&logo=NixOS&logoColor=white)
-![Nix](https://img.shields.io/badge/Nix-2.35.6-blue?style=flat-square&logo=nixos&logoColor=white)
-![Linux Kernel](https://img.shields.io/badge/Linux-6.18.68-red?style=flat-square&logo=linux&logoColor=white)
+![Nix](https://img.shields.io/badge/Nix-2.35.6+1-blue?style=flat-square&logo=nixos&logoColor=white)
+![Linux Kernel](https://img.shields.io/badge/Linux-6.18.71-red?style=flat-square&logo=linux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-0.57.2-00a8cc?style=flat-square&logo=hyprland&logoColor=white)
 ![QuickShell](https://img.shields.io/badge/QuickShell-0.3.2-7c3aed?style=flat-square&logo=qt&logoColor=white)
 ![Bash](https://img.shields.io/badge/bash-5.3.20-red?style=flat-square&logo=gnubash&logoColor=white)
@@ -31,6 +31,7 @@ _This is a <abbr title="Magically automated with duck-powered quackery">automagi
   
   <a href="https://github.com/sponsors/QuackHack-McBlindy"><img src=".github/sponsor.svg" alt="GitHub Sponsors"></a>
   <a href="https://buymeacoffee.com/quackhackmcblindy"><img src=".github/sponsor_coffee.svg" alt="Buy Me a Coffee"></a>
+  <a href="https://quackhack-mcblindy.github.io/dotfiles"><img src=".github/read-the-docs.svg" alt="Read the documentation"></a>  
 
   <img src="https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/build.yml/badge.svg" alt="Build">
   <img src="https://github.com/quackhack-mcblindy/dotfiles/actions/workflows/docs.yml/badge.svg" alt="Docs">
@@ -229,8 +230,8 @@ Customized to the max, to maintain all of the below.<br>
 <!-- BADGES_START -->
 | **Category** | **Contents** |
 |---|---|
-| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-105-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-73-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8454-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-418-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-100-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
+| 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-106-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-73-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8454-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-416-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-100-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -386,7 +387,7 @@ An Lua validation check is performed from here on every system rebuild.<br>
 ```
 <!-- HYPRLAND_END -->
 
-<!-- DOCS_DESKTOP_EBD -->
+<!-- DOCS_DESKTOP_END -->
 <br>
 
 <a id="toc-keybindings"></a>
@@ -400,6 +401,8 @@ View all keybindings
 </strong></summary>
 
 <br>
+
+<!-- DOCS_KEYBINDS_START -->
 
 ### **General**
 
@@ -449,8 +452,8 @@ View all keybindings
 | `SUPER + U` | `exec_cmd("XDG_CURRENT_DESKTOP=gnome nix-shell -p gnome-control-center --run 'gnome-control-center'")` |  |
 | `SUPER + right` | `window.move({ workspace = "m+1" })` |  |
 | `SUPER + left` | `window.move({ workspace = "m-1" })` |  |
-| `Print` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` | locked=true |
-| `SUPER + SHIFT + R` | `exec_cmd("pgrep -x 'hyprscreenshot' >/dev/null 2>&1 || uwsm app -- hyprscreenshot")` |  |
+| `Print` | _fn_ | locked=true |
+| `SUPER + Print` | `screenshotApp("zigduck")` | locked=true |
 | `SUPER + Tab` | `exec_cmd("qs ipc call overview toggle")` |  |
 | `ALT_L + Tab` | `exec_cmd("qs ipc call overview toggle")` |  |
 | `CTRL + SHIFT + Tab` | `exec_cmd("hyprctl dispatch cycleprev")` | repeating=true |
@@ -526,6 +529,8 @@ View all keybindings
 
 
 <br>
+
+<!-- DOCS_KEYBINDS_END -->
 
 </details>
 
@@ -621,7 +626,7 @@ Define each hosts data at `config.this.host`.
     hardware = [ "cpu/intel" "audio" ];
     networking = [ "pool" "wg-client" ];
     programs = [ "hypr" "kitty" "thunar" "firefox" "vesktop" "matrix" ];
-    services = [ "yo-client" "ssh" "backup" "cache" "keyd" "duckdns" "tor" ];
+    services = [ "ssh" "backup" "cache" "keyd" "duckdns" "tor" ];
     system = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
     virtualisation = [ "docker" "vm" ]
   };
@@ -654,13 +659,13 @@ Define any optional theme configuration at `config.this.theme`.
 {
   cursorTheme =   {
     name = "Bibata-Modern-Classic-Hyprcursor";
-    package = "/nix/store/mjas3jgnmni8pngv956qwwfmz8i9v6ri-bibata-cursors-2.0.7";
+    package = "/nix/store/9a496rh3c3xgcanqs3sxnlsmd40mrk6c-bibata-cursors-2.0.7";
     size = 16
   };
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/xv97j8x9a444cjpm3f5rciwjypglq9ji-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/a7v2yf8iiz24gladbplqa7aqwxj8wfc6-fira-code-6.2" "/nix/store/7vs8lp9dcgh62shaa72gdqbcigr02xd6-noto-fonts-cjk-sans-2.004" ];
+    packages = [ "/nix/store/hhympj9v76ahm8y3sqyvai7m2blpl0bv-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2" "/nix/store/1dpaikiw06mka7pd03ad40vwalivakqs-noto-fonts-cjk-sans-2.004" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -670,7 +675,7 @@ Define any optional theme configuration at `config.this.theme`.
   };
   iconTheme =   {
     name = "Papirus-Dark";
-    package = "/nix/store/hg967pv7icjpk7q59dlp8fi0wh4c23qd-papirus-icon-theme-20260801"
+    package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801"
   };
   name = "gtk.css";
   styles = "/nix/store/8z37dvqhbfcp408h3ca8k44rga1c0vrk-gtk.css";
@@ -968,7 +973,7 @@ in { # 🦆 duck say ⮞ house config
               "vänta tio sekunder sedan blinkepartaj"
               "pinga boxen samt pinga klockan sedan vänta tio sekunder"
               "rulla upp persiennerna samt pinga boxen"
-              "om det inte är någon i sovrummet så ring fjärrkontrollen"
+              "om det inte är någon i sovrummet så ring fjärrkontrollen i sovrummet"
             ];
           };
 
@@ -1714,13 +1719,11 @@ I like my flakes tiny & ny modules dynamically loaded,
         nixpkgs.url                     = "github:nixos/nixpkgs/nixos-unstable";
         sops-nix.url                    = "github:Mic92/sops-nix";
         sops-nix.inputs.nixpkgs.follows = "nixpkgs";
-        hyprscreenshot.url   = "github:hyprwm/hyprscreenshot";
+        hyprland.url         = "github:hyprwm/hyprland";
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
         zigduck.url          = "github:QuackHack-McBlindy/zigduck?ref=dev";
-        #zigduck.url          = "path:/home/pungkula/zigduck";
-        #zigduck.url          = "github:pungkula1337anka/zigduck?ref=alarms-language-neutral";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";
         installer.url        = "github:QuackHack-McBlindy/auto-installer-nixos";
@@ -1740,10 +1743,12 @@ I like my flakes tiny & ny modules dynamically loaded,
         in lib.makeFlake {
             systems     = [ "x86_64-linux" "aarch64-linux" ];
             overlays    = lib.mapOverlays ./overlays { inherit lib self inputs; };
+            options     = lib.mapModules  ./options import;
+            modules     = lib.mapModules  ./modules import;
             hosts       = lib.mapHosts    ./hosts;
             packages    = lib.mapModules  ./packages import;
             devShells   = lib.mapModules  ./devShells (path: import path);
-            #checks      = lib.mapModules ./tests (path: import path);
+            checks      = lib.mapModules ./tests (path: import path);
             specialArgs = { pkgs = system: nixpkgs.legacyPackages.${system}; };
         };} # 🦆 duck say ⮞ flakes all set, with no debating - next nix file awaiting, ducks be there waitin'
 ```
@@ -1822,7 +1827,7 @@ git+file:///home/pungkula/dotfiles
 
 
 
-[![Read the docs](.github/read-docs.svg)](https://quackhack-mcblindy.github.io/dotfiles/) 
+[![Read the docs](.github/read-the-docs.svg)](https://quackhack-mcblindy.github.io/dotfiles/) 
 
 
 **Build automated, offline USB installer**
@@ -1942,6 +1947,7 @@ View All Scripts
 | [yo scp](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/scp.nix) --host [--path] [--username] [--downloadPath] |  | Move files between hosts interactively | 📛 |
 | [yo search](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/search.nix) --search [--token-file] [--num-results] |  | Perform web search using Kagi with Quick Answer | ✅ |
 | [yo sum-pr](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/sum-pr.nix)  |  | Copies git diff to clipboard for summarizing | 📛 |
+| [yo update-docs](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/update-docs.nix) [--readmePath] |  | Updates documentation files, builds host definition for docs, and extracts data from README. Must be ran after update-readme to get most recent data. | 📛 |
 | [yo update-readme](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/productivity/update-readme.nix) [--readmePath] |  | Updates documentation in README.md with current system state (uses build-time config) | 📛 |
 | **🌍 Localization** | | | |
 | [yo stores](https://github.com/QuackHack-McBlindy/dotfiles/blob/main/bin/misc/stores.nix) --store_name [--location] [--radius] | store, shop | Finds nearby stores using OpenStreetMap data with fuzzy name matching. Returns results with opening hours. | ✅ |

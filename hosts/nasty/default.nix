@@ -66,7 +66,7 @@ in {
                     # default services
                     "default" "ssh" "backup" "borg"
                     # smart home / voice control
-                    "yo-client" "jelly" "navidrome"
+                    "jelly" "navidrome"
                     # networking services
                     "www" "duckdns"
                 ];

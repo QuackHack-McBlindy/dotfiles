@@ -5,6 +5,9 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
 
 # **fatlap**
 
+<br>
+
+19 inch ASUS laptop.
 
 <br>
 
@@ -19,7 +22,7 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/sv7f1jnrm02dzbjb7k8kz0zw3n3nvzrz-source/home";
+  home = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/home";
   host = {
     boot = { };
     headless = false;
@@ -63,7 +66,6 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
       services = [
         "ssh"
         "keyd"
-        "yo-client"
       ];
       system = [
         "nix"
@@ -104,8 +106,8 @@ description: Fatlap is an 19 inch ASUS laptop. Phat.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/sv7f1jnrm02dzbjb7k8kz0zw3n3nvzrz-source/modules/themes/css/gtk.css";
-    wallpaper = "/nix/store/sv7f1jnrm02dzbjb7k8kz0zw3n3nvzrz-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/modules/themes/css/gtk.css";
+    wallpaper = "/nix/store/qsqwxf67zwb8cgids7qhsdsfav0vxlx2-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

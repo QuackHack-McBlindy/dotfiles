@@ -23,12 +23,23 @@
       keybind = a=quit
       keybind = b=quit
       keybind = c=quit
-      keybind = ctrl+a=quit
-      keybind = ctrl+b=quit
-      keybind = ctrl+c=quit
-      keybind = esc=quit
-      keybind = enter=quit
-      keybind = space=quit
+      keybind = d=quit
+      keybind = d=quit
+      keybind = f=quit
+      keybind = g=quit
+      keybind = h=quit
+      keybind = i=quit
+      keybind = j=quit
+      keybind = k=quit
+      keybind = l=quit
+      keybind = m=quit
+      keybind = n=quit
+      keybind = o=quit
+      keybind = p=quit
+      keybind = q=quit
+      keybind = x=quit
+      keybind = y=quit
+      keybind = z=quit
       keybind = ctrl+q=close_all_windows
 
 
