@@ -15,7 +15,7 @@ Old tiny junk laptop.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/8jh9k85yrxcy7y101zkc4i0xar03sjfm-source/home";
+  home = "/nix/store/q13k90b7i8xqwc3c4nk9zh8dksr8h91s-source/home";
   host = {
     boot = { };
     headless = false;
@@ -96,8 +96,8 @@ Old tiny junk laptop.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk3.css";
-    styles = "/nix/store/8jh9k85yrxcy7y101zkc4i0xar03sjfm-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/8jh9k85yrxcy7y101zkc4i0xar03sjfm-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/q13k90b7i8xqwc3c4nk9zh8dksr8h91s-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/q13k90b7i8xqwc3c4nk9zh8dksr8h91s-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

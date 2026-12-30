@@ -35,7 +35,7 @@ Zigbee / smart home fanless server.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/qnnkp06mym5sppsvrn9f57jgnjn9zrzf-source/home";
+  home = "/nix/store/ad2lzx90ycw6vm8r9krs9yk0l9i621n5-source/home";
   host = {
     boot = {
       binfmt = {
@@ -145,8 +145,8 @@ Zigbee / smart home fanless server.
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/qnnkp06mym5sppsvrn9f57jgnjn9zrzf-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/qnnkp06mym5sppsvrn9f57jgnjn9zrzf-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/ad2lzx90ycw6vm8r9krs9yk0l9i621n5-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/ad2lzx90ycw6vm8r9krs9yk0l9i621n5-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

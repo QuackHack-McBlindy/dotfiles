@@ -1,7 +1,7 @@
 {
   "house.dashboard": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -17,7 +17,7 @@
   },
   "house.dashboard.pages": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -34,7 +34,7 @@
   },
   "house.dashboard.pages.<name>.code": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -53,7 +53,7 @@
   },
   "house.dashboard.pages.<name>.css": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -72,7 +72,7 @@
   },
   "house.dashboard.pages.<name>.files": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -91,7 +91,7 @@
   },
   "house.dashboard.pages.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -110,7 +110,7 @@
   },
   "house.dashboard.pages.<name>.title": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -129,7 +129,7 @@
   },
   "house.dashboard.statusCards": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -146,7 +146,7 @@
   },
   "house.dashboard.statusCards.<name>.chart": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -165,7 +165,7 @@
   },
   "house.dashboard.statusCards.<name>.color": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -188,7 +188,7 @@
   },
   "house.dashboard.statusCards.<name>.defaultDetails": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -211,7 +211,7 @@
   },
   "house.dashboard.statusCards.<name>.defaultValue": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -234,7 +234,7 @@
   },
   "house.dashboard.statusCards.<name>.details": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -257,7 +257,7 @@
   },
   "house.dashboard.statusCards.<name>.detailsFormat": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -280,7 +280,7 @@
   },
   "house.dashboard.statusCards.<name>.detailsJsonField": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -303,7 +303,7 @@
   },
   "house.dashboard.statusCards.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -326,7 +326,7 @@
   },
   "house.dashboard.statusCards.<name>.filePath": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -349,7 +349,7 @@
   },
   "house.dashboard.statusCards.<name>.format": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -372,7 +372,7 @@
   },
   "house.dashboard.statusCards.<name>.group": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -395,7 +395,7 @@
   },
   "house.dashboard.statusCards.<name>.historyField": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -418,7 +418,7 @@
   },
   "house.dashboard.statusCards.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "description": "Font Awesome class rendered in the card header. Any free\nor pro icon class works. See https://fontawesome.com/search\n",
     "example": {
@@ -437,7 +437,7 @@
   },
   "house.dashboard.statusCards.<name>.jsonField": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -460,7 +460,7 @@
   },
   "house.dashboard.statusCards.<name>.on_click_action": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -483,7 +483,7 @@
   },
   "house.dashboard.statusCards.<name>.source": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -506,7 +506,7 @@
   },
   "house.dashboard.statusCards.<name>.theme": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -529,7 +529,7 @@
   },
   "house.dashboard.statusCards.<name>.title": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/dashboard.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/dashboard.nix"
     ],
     "description": "Text shown as the card's heading. Unicode and emoji are\nsupported (e.g. `𝑿𝑴𝑹`, `𝑩𝑻𝑪`).\n",
     "example": {
@@ -548,7 +548,7 @@
   },
   "house.devices": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -564,7 +564,7 @@
   },
   "house.devices.<name>.controls": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -582,7 +582,7 @@
   },
   "house.devices.<name>.controls.<name>.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -606,7 +606,7 @@
   },
   "house.devices.<name>.controls.<name>.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -630,7 +630,7 @@
   },
   "house.devices.<name>.controls.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -654,7 +654,7 @@
   },
   "house.devices.<name>.controls.<name>.max": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -678,7 +678,7 @@
   },
   "house.devices.<name>.controls.<name>.min": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -702,7 +702,7 @@
   },
   "house.devices.<name>.controls.<name>.type": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "description": "Widget type rendered in the frontend.",
     "example": {
@@ -722,7 +722,7 @@
   },
   "house.devices.<name>.controls.<name>.values": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -746,7 +746,7 @@
   },
   "house.devices.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -768,7 +768,7 @@
   },
   "house.devices.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -790,7 +790,7 @@
   },
   "house.devices.<name>.ip": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "description": "Device IP address",
     "example": {
@@ -808,7 +808,7 @@
   },
   "house.devices.<name>.room": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "description": "Room where this device is located",
     "example": {
@@ -826,7 +826,7 @@
   },
   "house.devices.<name>.state": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -848,7 +848,7 @@
   },
   "house.devices.<name>.state.endpoint": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -871,7 +871,7 @@
   },
   "house.devices.<name>.state.refresh": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -894,7 +894,7 @@
   },
   "house.https": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -910,7 +910,7 @@
   },
   "house.https.dashboard": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -927,7 +927,7 @@
   },
   "house.https.dashboard.url": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -949,7 +949,7 @@
   },
   "house.https.dashboard.urlFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -971,7 +971,7 @@
   },
   "house.https.media": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -988,7 +988,7 @@
   },
   "house.https.media.url": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1010,7 +1010,7 @@
   },
   "house.https.media.urlFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/https.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/https.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1032,7 +1032,7 @@
   },
   "house.languages": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/languages.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/languages.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1052,7 +1052,7 @@
   },
   "house.media": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1068,7 +1068,7 @@
   },
   "house.media.audiobooks": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1089,7 +1089,7 @@
   },
   "house.media.favouritesFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1110,7 +1110,7 @@
   },
   "house.media.movies": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1131,7 +1131,7 @@
   },
   "house.media.music": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1152,7 +1152,7 @@
   },
   "house.media.musicVideos": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1173,7 +1173,7 @@
   },
   "house.media.otherVideos": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1194,7 +1194,7 @@
   },
   "house.media.playlistFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1215,7 +1215,7 @@
   },
   "house.media.podcasts": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1236,7 +1236,7 @@
   },
   "house.media.root": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1257,7 +1257,7 @@
   },
   "house.media.tv": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1278,7 +1278,7 @@
   },
   "house.media.youtubePasswordFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/media.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/media.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1299,7 +1299,7 @@
   },
   "house.presence.awayActions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1320,7 +1320,7 @@
   },
   "house.presence.delay": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1341,7 +1341,7 @@
   },
   "house.presence.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1362,7 +1362,7 @@
   },
   "house.presence.homeActions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1383,7 +1383,7 @@
   },
   "house.presence.probeInterval": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1404,7 +1404,7 @@
   },
   "house.presence.probeTimeout": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1425,7 +1425,7 @@
   },
   "house.presence.probes": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/presence.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/presence.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1446,7 +1446,7 @@
   },
   "house.rooms": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/rooms.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/rooms.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1462,7 +1462,7 @@
   },
   "house.rooms.<name>.aliases": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/rooms.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/rooms.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1484,7 +1484,7 @@
   },
   "house.rooms.<name>.entertainment": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/rooms.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/rooms.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1506,7 +1506,7 @@
   },
   "house.rooms.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/rooms.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/rooms.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1528,7 +1528,7 @@
   },
   "house.tv": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/tv.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/tv.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -1537,7 +1537,7 @@
     "description": "Attrset of TV devices, keyed by an arbitrary device name\n(e.g. `\"livingroom\"`). Each entry describes how to reach the TV\nover ADB, its room, its channel lineup, and how to map logical\nplayback/navigation actions to Android keycodes.\n\nThe two reserved keys `privateKeyFile` and `publicKey` are\nglobal ADB key settings - not TV entries.\n",
     "example": {
       "_type": "literalExpression",
-      "text": "{\n  livingroom = {\n    apps = {\n      telenor = \"se.telenor.stream/.MainActivity\";\n      tv4 = \"se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity\";\n    };\n    channels = {\n      svt1 = {\n        cmd = \"\";\n        icon = /nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/icons/svt1.png;\n        id = 1;\n        name = \"SVT1\";\n        scrape_url = \"https://www.svtplay.se/kanaler/svt1\";\n        stream_url = \"\";\n      };\n      tv4 = {\n        cmd = \"am start -n se.tv4.tv4playtab/.MainActivity\";\n        name = \"TV4\";\n        scrape_url = \"https://www.tv4play.se/kanaler/tv4\";\n      };\n    };\n    enable = true;\n    ip = \"192.168.1.42\";\n    isDefault = true;\n    keymap = {\n      nav_back = \"KEYCODE_BACK\";\n      nav_down = \"KEYCODE_DPAD_DOWN\";\n      nav_home = \"KEYCODE_HOME\";\n      nav_left = \"KEYCODE_DPAD_LEFT\";\n      nav_menu = \"KEYCODE_MENU\";\n      nav_right = \"KEYCODE_DPAD_RIGHT\";\n      nav_select = \"KEYCODE_DPAD_CENTER\";\n      nav_up = \"KEYCODE_DPAD_UP\";\n      play_pause = \"KEYCODE_MEDIA_PLAY_PAUSE\";\n      power_off = \"KEYCODE_SLEEP\";\n      power_on = \"KEYCODE_WAKEUP\";\n      volume_down = \"KEYCODE_VOLUME_DOWN\";\n      volume_up = \"KEYCODE_VOLUME_UP\";\n    };\n    room = \"livingroom\";\n  };\n  privateKeyFile = \"/run/secrets/adb\";\n  publicKey = \"/run/secrets/adb.pub\";\n}"
+      "text": "{\n  livingroom = {\n    apps = {\n      telenor = \"se.telenor.stream/.MainActivity\";\n      tv4 = \"se.tv4.tv4playtab/se.tv4.tv4play.ui.mobile.main.BottomNavigationActivity\";\n    };\n    channels = {\n      svt1 = {\n        cmd = \"\";\n        icon = /nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/icons/svt1.png;\n        id = 1;\n        name = \"SVT1\";\n        scrape_url = \"https://www.svtplay.se/kanaler/svt1\";\n        stream_url = \"\";\n      };\n      tv4 = {\n        cmd = \"am start -n se.tv4.tv4playtab/.MainActivity\";\n        name = \"TV4\";\n        scrape_url = \"https://www.tv4play.se/kanaler/tv4\";\n      };\n    };\n    enable = true;\n    ip = \"192.168.1.42\";\n    isDefault = true;\n    keymap = {\n      nav_back = \"KEYCODE_BACK\";\n      nav_down = \"KEYCODE_DPAD_DOWN\";\n      nav_home = \"KEYCODE_HOME\";\n      nav_left = \"KEYCODE_DPAD_LEFT\";\n      nav_menu = \"KEYCODE_MENU\";\n      nav_right = \"KEYCODE_DPAD_RIGHT\";\n      nav_select = \"KEYCODE_DPAD_CENTER\";\n      nav_up = \"KEYCODE_DPAD_UP\";\n      play_pause = \"KEYCODE_MEDIA_PLAY_PAUSE\";\n      power_off = \"KEYCODE_SLEEP\";\n      power_on = \"KEYCODE_WAKEUP\";\n      volume_down = \"KEYCODE_VOLUME_DOWN\";\n      volume_up = \"KEYCODE_VOLUME_UP\";\n    };\n    room = \"livingroom\";\n  };\n  privateKeyFile = \"/run/secrets/adb\";\n  publicKey = \"/run/secrets/adb.pub\";\n}"
     },
     "loc": [
       "house",
@@ -2564,7 +2564,7 @@
   },
   "house.tv.privateKeyFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/tv.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/tv.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2585,7 +2585,7 @@
   },
   "house.tv.publicKey": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/tv.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/tv.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2606,7 +2606,7 @@
   },
   "house.zigbee.automations": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2623,7 +2623,7 @@
   },
   "house.zigbee.automations.dimmer_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2645,7 +2645,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_hold_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2669,7 +2669,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_hold_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -2690,7 +2690,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_hold_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2715,7 +2715,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_hold_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2740,7 +2740,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_hold_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2765,7 +2765,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_press_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2789,7 +2789,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_press_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -2810,7 +2810,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_press_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2835,7 +2835,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_press_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2860,7 +2860,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.down_press_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2885,7 +2885,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_hold_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2909,7 +2909,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_hold_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -2930,7 +2930,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_hold_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2955,7 +2955,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_hold_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -2980,7 +2980,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_hold_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3005,7 +3005,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_press_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3029,7 +3029,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_press_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -3050,7 +3050,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_press_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3075,7 +3075,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_press_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3100,7 +3100,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.off_press_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3125,7 +3125,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_hold_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3149,7 +3149,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_hold_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -3170,7 +3170,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_hold_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3195,7 +3195,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_hold_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3220,7 +3220,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_hold_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3245,7 +3245,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_press_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3269,7 +3269,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_press_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -3290,7 +3290,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_press_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3315,7 +3315,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_press_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3340,7 +3340,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.on_press_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3365,7 +3365,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_hold_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3389,7 +3389,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_hold_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -3410,7 +3410,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_hold_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3435,7 +3435,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_hold_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3460,7 +3460,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_hold_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3485,7 +3485,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_press_release": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3509,7 +3509,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_press_release.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable description of what this handler does.\n",
     "example": {
@@ -3530,7 +3530,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_press_release.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3555,7 +3555,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_press_release.extra_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3580,7 +3580,7 @@
   },
   "house.zigbee.automations.dimmer_actions.<name>.up_press_release.override_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3605,7 +3605,7 @@
   },
   "house.zigbee.automations.global_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3627,7 +3627,7 @@
   },
   "house.zigbee.automations.greeting": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3649,7 +3649,7 @@
   },
   "house.zigbee.automations.greeting.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3672,7 +3672,7 @@
   },
   "house.zigbee.automations.greeting.awayDuration": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3695,7 +3695,7 @@
   },
   "house.zigbee.automations.greeting.delay": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3718,7 +3718,7 @@
   },
   "house.zigbee.automations.greeting.door": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3741,7 +3741,7 @@
   },
   "house.zigbee.automations.greeting.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3764,7 +3764,7 @@
   },
   "house.zigbee.automations.greeting.message": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3787,7 +3787,7 @@
   },
   "house.zigbee.automations.mqtt_triggered": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3809,7 +3809,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3833,7 +3833,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3853,7 +3853,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3875,7 +3875,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.days": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3901,7 +3901,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.device": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3927,7 +3927,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.end": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3953,7 +3953,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.invert": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -3979,7 +3979,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.operator": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4005,7 +4005,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.property": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4031,7 +4031,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.room": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4057,7 +4057,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.start": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4083,7 +4083,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.type": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Kind of condition to evaluate.\n\n  dark_time     -> currently inside the configured dark window\n  someone_home  -> any presence tracker reports home\n  room_occupied -> `room` currently reports occupancy\n  lights_on     -> any light in `room` is on\n  time_between  -> current HH:MM is within [start, end)\n  day_of_week   -> today is in `days`\n  state_is      -> device.property == value\n  compare       -> device.property <op> value\n",
     "example": {
@@ -4105,7 +4105,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.value": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4131,7 +4131,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.conditions.*.value_max": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4157,7 +4157,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable summary shown in logs and generated\ndocumentation. Does not affect behaviour.\n",
     "example": {
@@ -4177,7 +4177,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4201,7 +4201,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.message": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4225,7 +4225,7 @@
   },
   "house.zigbee.automations.mqtt_triggered.<name>.topic": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "MQTT topic the automation subscribes to. Must be fully\nqualified with the broker's `baseTopic` prefix\n(default: `zigbee2mqtt/`).\n",
     "example": {
@@ -4245,7 +4245,7 @@
   },
   "house.zigbee.automations.presence_based": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4267,7 +4267,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4291,7 +4291,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4311,7 +4311,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4333,7 +4333,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.days": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4359,7 +4359,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.device": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4385,7 +4385,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.end": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4411,7 +4411,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.invert": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4437,7 +4437,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.operator": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4463,7 +4463,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.property": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4489,7 +4489,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.room": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4515,7 +4515,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.start": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4541,7 +4541,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.type": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Kind of condition to evaluate.\n\n  dark_time     -> currently inside the configured dark window\n  someone_home  -> any presence tracker reports home\n  room_occupied -> `room` currently reports occupancy\n  lights_on     -> any light in `room` is on\n  time_between  -> current HH:MM is within [start, end)\n  day_of_week   -> today is in `days`\n  state_is      -> device.property == value\n  compare       -> device.property <op> value\n",
     "example": {
@@ -4563,7 +4563,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.value": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4589,7 +4589,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.conditions.*.value_max": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4615,7 +4615,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable summary shown in logs and generated\ndocumentation. Does not affect behaviour.\n",
     "example": {
@@ -4635,7 +4635,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4659,7 +4659,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.motion_restored_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4683,7 +4683,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.motion_sensors": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4707,7 +4707,7 @@
   },
   "house.zigbee.automations.presence_based.<name>.no_motion_duration": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4731,7 +4731,7 @@
   },
   "house.zigbee.automations.room_actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4753,7 +4753,7 @@
   },
   "house.zigbee.automations.state_changed": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4775,7 +4775,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4799,7 +4799,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4823,7 +4823,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.device": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Friendly name or alias of the device to monitor.\n",
     "example": {
@@ -4843,7 +4843,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4867,7 +4867,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.from": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4891,7 +4891,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.property": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Device property to monitor for changes.\nExamples: state, brightness, temperature, occupancy, power.\n",
     "example": {
@@ -4911,7 +4911,7 @@
   },
   "house.zigbee.automations.state_changed.<name>.to": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4935,7 +4935,7 @@
   },
   "house.zigbee.automations.string": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4953,7 +4953,7 @@
   },
   "house.zigbee.automations.string.prefix": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4976,7 +4976,7 @@
   },
   "house.zigbee.automations.time_based": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -4998,7 +4998,7 @@
   },
   "house.zigbee.automations.time_based.<name>.actions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5022,7 +5022,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5042,7 +5042,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.conditions": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5064,7 +5064,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.days": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5090,7 +5090,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.device": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5116,7 +5116,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.end": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5142,7 +5142,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.invert": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5168,7 +5168,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.operator": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5194,7 +5194,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.property": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5220,7 +5220,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.room": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5246,7 +5246,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.start": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5272,7 +5272,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.type": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Kind of condition to evaluate.\n\n  dark_time     -> currently inside the configured dark window\n  someone_home  -> any presence tracker reports home\n  room_occupied -> `room` currently reports occupancy\n  lights_on     -> any light in `room` is on\n  time_between  -> current HH:MM is within [start, end)\n  day_of_week   -> today is in `days`\n  state_is      -> device.property == value\n  compare       -> device.property <op> value\n",
     "example": {
@@ -5294,7 +5294,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.value": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5320,7 +5320,7 @@
   },
   "house.zigbee.automations.time_based.<name>.conditions.*.value_max": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5346,7 +5346,7 @@
   },
   "house.zigbee.automations.time_based.<name>.description": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "Human-readable summary shown in logs and generated\ndocumentation. Does not affect behaviour.\n",
     "example": {
@@ -5366,7 +5366,7 @@
   },
   "house.zigbee.automations.time_based.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5390,7 +5390,7 @@
   },
   "house.zigbee.automations.time_based.<name>.schedule": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/automations.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/automations.nix"
     ],
     "description": "When the automation fires. Either:\n\n  string-> a standard 5-field cron expression\n           (e.g. `\"0 22 * * *\"` = every day at 22:00)\n\n  attrset-> structured `{ start; end; days; }` for the\n            common \"within this window\" case\n",
     "example": {
@@ -5410,7 +5410,7 @@
   },
   "house.zigbee.coordinator": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/coordinator.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/coordinator.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5427,7 +5427,7 @@
   },
   "house.zigbee.coordinator.adapter": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/coordinator.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/coordinator.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5445,7 +5445,7 @@
   },
   "house.zigbee.coordinator.productId": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/coordinator.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/coordinator.nix"
     ],
     "description": "USB product ID of the Zigbee coordinator, in hexadecimal.\n\nYou can find this with `lsusb`. For example, if it reports\n`ID 10c3:ea61`, the product ID is `ea61`.\n\nTogether with `vendorId`, this identifies the coordinator USB\ndevice.\n",
     "loc": [
@@ -5459,7 +5459,7 @@
   },
   "house.zigbee.coordinator.symlink": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/coordinator.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/coordinator.nix"
     ],
     "description": "Name of the stable symlink to create under /dev.\n\nFor example, setting this to \"zigbee\" creates /dev/zigbee,\nwhich can then be used as the serial device for Zigbee2MQTT.\n\nUsing a symlink avoids depending on unstable device names such\nas /dev/ttyUSB0, which can change when USB devices are plugged\nin or removed.\n",
     "loc": [
@@ -5473,7 +5473,7 @@
   },
   "house.zigbee.coordinator.vendorId": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/coordinator.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/coordinator.nix"
     ],
     "description": "USB vendor ID of the Zigbee coordinator, in hexadecimal.\n\nYou can find this with `lsusb`. For example, if it reports\n`ID 10c3:ea61`, the vendor ID is `10c3`.\n\nThis is used together with `productId` to identify the correct\nUSB device, regardless of which /dev/ttyUSB* or /dev/ttyACM*\ndevice name Linux assigns to it.\n",
     "loc": [
@@ -5487,7 +5487,7 @@
   },
   "house.zigbee.dataDir": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/zigbee.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/zigbee.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5508,7 +5508,7 @@
   },
   "house.zigbee.devices": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5529,7 +5529,7 @@
   },
   "house.zigbee.devices.<name>.aliases": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5552,7 +5552,7 @@
   },
   "house.zigbee.devices.<name>.batteryType": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5571,7 +5571,7 @@
   },
   "house.zigbee.devices.<name>.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5594,7 +5594,7 @@
   },
   "house.zigbee.devices.<name>.endpoint": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "description": "The Zigbee endpoint to control this device.",
     "example": {
@@ -5613,7 +5613,7 @@
   },
   "house.zigbee.devices.<name>.friendly_name": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "description": "A human-readable device name.",
     "example": {
@@ -5632,7 +5632,7 @@
   },
   "house.zigbee.devices.<name>.hue_id": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5655,7 +5655,7 @@
   },
   "house.zigbee.devices.<name>.icon": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5674,7 +5674,7 @@
   },
   "house.zigbee.devices.<name>.room": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "description": "The room this device belongs to.",
     "example": {
@@ -5693,7 +5693,7 @@
   },
   "house.zigbee.devices.<name>.supports_color": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5712,7 +5712,7 @@
   },
   "house.zigbee.devices.<name>.supports_temperature": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5731,7 +5731,7 @@
   },
   "house.zigbee.devices.<name>.type": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/devices.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/devices.nix"
     ],
     "description": "The type of device.",
     "example": {
@@ -5750,7 +5750,7 @@
   },
   "house.zigbee.dimmer": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5767,7 +5767,7 @@
   },
   "house.zigbee.dimmer.actions.downHold": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5786,7 +5786,7 @@
   },
   "house.zigbee.dimmer.actions.downPress": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5805,7 +5805,7 @@
   },
   "house.zigbee.dimmer.actions.offHold": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5824,7 +5824,7 @@
   },
   "house.zigbee.dimmer.actions.offPress": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5843,7 +5843,7 @@
   },
   "house.zigbee.dimmer.actions.onHold": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5862,7 +5862,7 @@
   },
   "house.zigbee.dimmer.actions.onPress": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5885,7 +5885,7 @@
   },
   "house.zigbee.dimmer.actions.upHold": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5904,7 +5904,7 @@
   },
   "house.zigbee.dimmer.actions.upPress": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5923,7 +5923,7 @@
   },
   "house.zigbee.dimmer.doubleClickTimeout": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5945,7 +5945,7 @@
   },
   "house.zigbee.dimmer.message": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/dimmer.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/dimmer.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5967,7 +5967,7 @@
   },
   "house.zigbee.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/zigbee.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/zigbee.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -5988,7 +5988,7 @@
   },
   "house.zigbee.hueSyncBox": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6005,7 +6005,7 @@
   },
   "house.zigbee.hueSyncBox.bridge.ip": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "description": "IP address of the Philips Hue Bridge",
     "loc": [
@@ -6020,7 +6020,7 @@
   },
   "house.zigbee.hueSyncBox.bridge.passwordFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "description": "Path to a file containing the Hue Bridge API key (username).\nTo get a key, press the physical button on your Hue Bridge, then run:\n  curl -X POST http://<bridge-ip>/api -d '{\"devicetype\":\"house#nixos\"}'\nThe response will contain a `username` field – save that string in this file.\n",
     "loc": [
@@ -6035,7 +6035,7 @@
   },
   "house.zigbee.hueSyncBox.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6057,7 +6057,7 @@
   },
   "house.zigbee.hueSyncBox.syncBox.ip": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "description": "IP address of the Philips Hue Sync Box",
     "loc": [
@@ -6072,7 +6072,7 @@
   },
   "house.zigbee.hueSyncBox.syncBox.passwordFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "description": "Path to a file containing the Hue Sync Box API token.\nTo get a token, run the following command:\n  curl -k -sS -X POST \"https://<SYNC_BOX_IP>/api/v1/registrations\" -H \"Content-Type: application/json\" -d '{\"appName\": \"zigduck\", \"instanceName\": \"zigduck\"}'\nThen press and hold the physical button on the Sync Box until the LED turns green, then send the command again.\nThe resposne will contain the API token.\n",
     "loc": [
@@ -6087,7 +6087,7 @@
   },
   "house.zigbee.hueSyncBox.syncBox.tv": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/hue-sync-box.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/hue-sync-box.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6110,7 +6110,7 @@
   },
   "house.zigbee.livingScenes": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/livingScenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/livingScenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6127,7 +6127,7 @@
   },
   "house.zigbee.livingScenes.<name>._aliases": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/livingScenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/livingScenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6146,7 +6146,7 @@
   },
   "house.zigbee.livingScenes.<name>.colors": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/livingScenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/livingScenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6165,7 +6165,7 @@
   },
   "house.zigbee.livingScenes.<name>.interval": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/livingScenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/livingScenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6184,7 +6184,7 @@
   },
   "house.zigbee.mosquitto": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "description": "This option has no description.",
     "loc": [
@@ -6197,7 +6197,7 @@
   },
   "house.zigbee.mosquitto.baseTopic": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6219,7 +6219,7 @@
   },
   "house.zigbee.mosquitto.host": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6241,7 +6241,7 @@
   },
   "house.zigbee.mosquitto.passwordFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6263,7 +6263,7 @@
   },
   "house.zigbee.mosquitto.ssl.caCertFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6282,7 +6282,7 @@
   },
   "house.zigbee.mosquitto.ssl.clientCertFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6301,7 +6301,7 @@
   },
   "house.zigbee.mosquitto.ssl.clientKeyFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6320,7 +6320,7 @@
   },
   "house.zigbee.mosquitto.ssl.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6343,7 +6343,7 @@
   },
   "house.zigbee.mosquitto.username": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6365,7 +6365,7 @@
   },
   "house.zigbee.mosquitto.whitelist": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/mosquitto.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/mosquitto.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6387,7 +6387,7 @@
   },
   "house.zigbee.motion": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6404,7 +6404,7 @@
   },
   "house.zigbee.motion.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6426,7 +6426,7 @@
   },
   "house.zigbee.motion.trigger": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6444,7 +6444,7 @@
   },
   "house.zigbee.motion.trigger.lights": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6463,7 +6463,7 @@
   },
   "house.zigbee.motion.trigger.lights.after": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6483,7 +6483,7 @@
   },
   "house.zigbee.motion.trigger.lights.before": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6503,7 +6503,7 @@
   },
   "house.zigbee.motion.trigger.lights.duration": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6523,7 +6523,7 @@
   },
   "house.zigbee.motion.trigger.lights.transition": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6543,7 +6543,7 @@
   },
   "house.zigbee.motion.when.dark.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6567,7 +6567,7 @@
   },
   "house.zigbee.networkKeyFile": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/zigbee.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/zigbee.nix"
     ],
     "description": "Path to a file containing the Zigbee network key used by\nZigbee2MQTT (`network_key`).\n\nThe network key identifies and secures the Zigbee network. Keep\nthis key stable: changing or losing it will require Zigbee devices\nto be paired with the network again.\n\nThe file should contain the key in the following format:\n```\n- 86\n- 208\n...\n```\n",
     "example": {
@@ -6584,7 +6584,7 @@
   },
   "house.zigbee.no.motion": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6602,7 +6602,7 @@
   },
   "house.zigbee.no.motion.trigger.all": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6622,7 +6622,7 @@
   },
   "house.zigbee.no.motion.trigger.all.lights.off": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6644,7 +6644,7 @@
   },
   "house.zigbee.no.motion.trigger.all.lights.off.after": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6667,7 +6667,7 @@
   },
   "house.zigbee.no.motion.trigger.all.lights.off.enable": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6694,7 +6694,7 @@
   },
   "house.zigbee.no.motion.trigger.all.lights.off.exclude": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/no-motion.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/no-motion.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6717,7 +6717,7 @@
   },
   "house.zigbee.scenes": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/scenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/scenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6738,7 +6738,7 @@
   },
   "house.zigbee.scenes.<name>._aliases": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/scenes.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/scenes.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -6761,7 +6761,7 @@
   },
   "house.zigbee.settings": {
     "declarations": [
-      "/nix/store/p7l027kyjhzm8qhqh3zpighnkxygipbg-source/options/zigbee/zigbee.nix"
+      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/zigbee/zigbee.nix"
     ],
     "default": {
       "_type": "literalExpression",

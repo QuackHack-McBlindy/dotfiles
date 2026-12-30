@@ -43,6 +43,7 @@ _This is a <abbr title="Magically automated with duck-powered quackery">automagi
 > __Do not blindly run this flake.__ <br>
 > **That's my job.** 🧑‍🦯<br>
 > [QuackHack-McBLindy.com](https://QuackHack-McBLindy.com)<br>
+> [Read the generated documentation](https://quackhack-mcblindy.github.io/dotfiles)<br>
 
 
 <img src="modules/themes/images/duck.png" alt="QuackHack-McBlindy" width="160px">
@@ -81,6 +82,10 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 
 <a id="toc-architecture"></a>
 ## **Architecture**
+
+<details><summary><strong>
+View repository tree (with info)
+</strong></summary>
 
 
 ```markdown
@@ -198,6 +203,8 @@ __easily expanded and used to deploy, doc, and duck around__<br>
 ```
 
 <br>
+
+</details>
 
 <br>
 
@@ -666,7 +673,7 @@ Define any optional theme configuration at `config.this.theme`.
   enable = false;
   fonts =   {
     monospace = "Fira Code";
-    packages = [ "/nix/store/hhympj9v76ahm8y3sqyvai7m2blpl0bv-nerd-fonts-jetbrains-mono-3.5.0+2.304" "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2" "/nix/store/1dpaikiw06mka7pd03ad40vwalivakqs-noto-fonts-cjk-sans-2.004" ];
+    packages = [ "/nix/store/brzpkkb74jqmiyvrfl50h21wsyysr90y-nerd-fonts-jetbrains-mono-3.5.1+2.304" "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2" "/nix/store/1dpaikiw06mka7pd03ad40vwalivakqs-noto-fonts-cjk-sans-2.004" ];
     system = "Fira Sans"
   };
   gtkSettings =   {
@@ -2098,6 +2105,10 @@ For specific command help:
 ## **Sponsor**
 
 [![Sponsors](https://img.shields.io/github/sponsors/QuackHack-McBlindy?logo=githubsponsors&label=Sponsor&style=flat&labelColor=ff1493&logoColor=fff&color=rgba(234,74,170,0.5) "")](https://github.com/sponsors/QuackHack-McBlindy) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Sponsor?style=flat&logo=buymeacoffee&logoColor=fff&labelColor=ff1493&color=ff1493)](https://buymeacoffee.com/quackhackmcblindy)
+
+<a href="https://github.com/sponsors/QuackHack-McBlindy"><img src=".github/sponsor.svg" alt="GitHub Sponsors"></a>
+<a href="https://buymeacoffee.com/quackhackmcblindy"><img src=".github/sponsor_coffee.svg" alt="Buy Me a Coffee"></a>
+
 > 🦆🧑‍🦯 says ⮞ Hi! I'm QuackHack-McBlindy!<br>
 > Like my work?<br>
 > Buy me a coffee, or become a sponsor.<br>

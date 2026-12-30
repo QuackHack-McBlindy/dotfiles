@@ -18,6 +18,18 @@ Today my daily driver.
 
 <br>
 
+| Component | Specification |
+|---|---|
+| Display | BenQ GW2480 (1920×1080, 24", 60 Hz) |
+| CPU | Intel Core i5-10400 |
+| GPU | Intel UHD Graphics 630 |
+| RAM | 16 GB |
+| Storage | 1 TB NVMe SSD |
+| ├─ /dev/nvme0n1 | NVMe SSD — 1 TB |
+| Network | enp116s0 |
+| Local IP | 192.168.1.111 |
+
+<br>
 
 # **config.this**
 
@@ -28,7 +40,7 @@ Today my daily driver.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/home";
+  home = "/nix/store/kiyd3jzhwclbkcrdb9bvf224wbrjr574-source/home";
   host = {
     boot = {
       binfmt = {
@@ -141,7 +153,7 @@ Today my daily driver.
     fonts = {
       monospace = "Fira Code";
       packages = [
-        "/nix/store/hhympj9v76ahm8y3sqyvai7m2blpl0bv-nerd-fonts-jetbrains-mono-3.5.0+2.304"
+        "/nix/store/brzpkkb74jqmiyvrfl50h21wsyysr90y-nerd-fonts-jetbrains-mono-3.5.1+2.304"
         "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2"
         "/nix/store/1dpaikiw06mka7pd03ad40vwalivakqs-noto-fonts-cjk-sans-2.004"
       ];
@@ -157,7 +169,7 @@ Today my daily driver.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/y16hiys8qx9x8mm2zxhdcyzyfn3xziyz-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/kiyd3jzhwclbkcrdb9bvf224wbrjr574-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {

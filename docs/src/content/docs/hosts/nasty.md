@@ -18,6 +18,25 @@ Huge NAS with room for 15x 3.5" harddrives.
 <br>
 
 
+| Component | Specification |
+|---|---|
+| Motherboard | Unknown |
+| CPU | Intel Core i5-3570 |
+| GPU | Intel HD Graphics 4000 |
+| RAM | 8 GB |
+| Storage | 29 TB (7 HDDs) |
+| ├─ /dev/sda | Hitachi HDS723020BLA642 — 2 TB — / |
+| ├─ /dev/sdb | WDC WD40EFZX — 4 TB — /mnt/disks/media1 |
+| ├─ /dev/sdc | Seagate ST4000DM004 — 4 TB — /mnt/disks/media2 |
+| ├─ /dev/sdd | WDC WD80EFZZ — 8 TB — /mnt/disks/media3 |
+| ├─ /dev/sde | Hitachi HDS723020BLA642 — 2 TB — /mnt/disks/media5 |
+| ├─ /dev/sdf | WDC WD80EFZZ — 8 TB — /mnt/disks/media4 |
+| └─ /dev/sdg | WDC WD10SDRW — 1 TB — /backup |
+| Network | Ethernet (model/interface unknown) |
+| IP Address | 192.168.1.28 |
+
+<br>
+
 # **config.this**
 
 
@@ -27,7 +46,7 @@ Huge NAS with room for 15x 3.5" harddrives.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/7w72bpn1nbrg9fbayg2dkn9plxnmy87z-source/home";
+  home = "/nix/store/71mxpx7imiym1g30lpdzwpg8mh61ig86-source/home";
   host = {
     boot = {
       initrd = {
@@ -136,8 +155,8 @@ Huge NAS with room for 15x 3.5" harddrives.
       package = "/nix/store/4q417fmj4kglw3rpdm2h3hk8cypc7xh2-adwaita-icon-theme-51.0";
     };
     name = "gtk3.css";
-    styles = "/nix/store/7w72bpn1nbrg9fbayg2dkn9plxnmy87z-source/modules/themes/css/gtk3.css";
-    wallpaper = "/nix/store/7w72bpn1nbrg9fbayg2dkn9plxnmy87z-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/71mxpx7imiym1g30lpdzwpg8mh61ig86-source/modules/themes/css/gtk3.css";
+    wallpaper = "/nix/store/71mxpx7imiym1g30lpdzwpg8mh61ig86-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {

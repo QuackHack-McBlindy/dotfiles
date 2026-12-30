@@ -17,7 +17,7 @@
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/mq1x732vd4izn1vgcgljzbcihg7gpini-source/home";
+  home = "/nix/store/63fmrdc8g1kyiylj72ac16j05fp4h5i0-source/home";
   host = {
     boot = { };
     headless = false;
@@ -86,7 +86,7 @@
     fonts = {
       monospace = "Fira Code";
       packages = [
-        "/nix/store/hhympj9v76ahm8y3sqyvai7m2blpl0bv-nerd-fonts-jetbrains-mono-3.5.0+2.304"
+        "/nix/store/brzpkkb74jqmiyvrfl50h21wsyysr90y-nerd-fonts-jetbrains-mono-3.5.1+2.304"
         "/nix/store/g0bkbmv9h74r9isibldk7x2j95zyyahd-fira-code-6.2"
       ];
       system = "Fira Sans";
@@ -101,8 +101,8 @@
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/mq1x732vd4izn1vgcgljzbcihg7gpini-source/modules/themes/css/gtk.css";
-    wallpaper = "/nix/store/mq1x732vd4izn1vgcgljzbcihg7gpini-source/home/.config/.wallpaper.png";
+    styles = "/nix/store/63fmrdc8g1kyiylj72ac16j05fp4h5i0-source/modules/themes/css/gtk.css";
+    wallpaper = "/nix/store/63fmrdc8g1kyiylj72ac16j05fp4h5i0-source/home/.config/.wallpaper.png";
   };
   user = {
     builder = {
