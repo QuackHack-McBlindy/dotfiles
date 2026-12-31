@@ -4,13 +4,6 @@ import { Icon } from '@astrojs/starlight/components';
 
 export interface Props extends HTMLAttributes<'article'> {
   title: string;
-  /**
-   * One of:
-   *  - Starlight built-in icon name (e.g. "seti:config", "rocket")
-   *  - Raw SVG path `d` string (starts with "M" or "m")
-   *  - Image URL/path (starts with "/", "http", "data:", or ends in
-   *    .png/.jpg/.jpeg/.svg/.webp/.gif)
-   */
   icon?: string;
 }
 
@@ -19,11 +12,19 @@ const { title, icon, ...attrs } = Astro.props;
 const isSvgPath = typeof icon === 'string' && /^\s*[Mm]/.test(icon);
 const isImage =
   typeof icon === 'string' &&
+  !isSvgPath &&
   (icon.startsWith('/') ||
     icon.startsWith('http') ||
     icon.startsWith('data:') ||
-    /\.(png|jpe?g|svg|webp|gif)$/i.test(icon));
+    /\.(png|jpe?g|svg|webp|gif)(\?.*)?$/i.test(icon));
 const isBuiltinIcon = !!icon && !isSvgPath && !isImage;
+
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const imgSrc =
+  isImage && icon.startsWith('/') && !icon.startsWith('//')
+    ? `${base}${icon}`
+    : icon;
 ---
 
 <article class="card" {...attrs}>
@@ -31,12 +32,12 @@ const isBuiltinIcon = !!icon && !isSvgPath && !isImage;
     {icon && (
       <span class="card-icon" aria-hidden="true">
         {isSvgPath && (
-          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+          <svg viewBox="0 0 24 24" fill="currentColor">
             <path d={icon} />
           </svg>
         )}
-        {isImage && <img src={icon} alt="" width="24" height="24" />}
-        {isBuiltinIcon && <Icon name={icon} size="1.5rem" />}
+        {isImage && <img src={imgSrc} alt="" />}
+        {isBuiltinIcon && <Icon name={icon} />}
       </span>
     )}
     <span class="card-title">{title}</span>
@@ -68,19 +69,24 @@ const isBuiltinIcon = !!icon && !isSvgPath && !isImage;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 2rem;
+    height: 2rem;
     color: var(--sl-color-white);
-    font-size: 1.5rem;
+    font-size: 2rem;
     flex-shrink: 0;
   }
-  .card-icon svg {
+  .card-icon :global(svg),
+  .card-icon :global(img) {
     width: 1em;
     height: 1em;
-  }
-  .card-icon img {
-    width: 1em;
-    height: 1em;
-    object-fit: contain;
     display: block;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+    transform-origin: center;
+  }
+  .card-icon:hover :global(svg),
+  .card-icon:hover :global(img) {
+    transform: scale(1.5);
   }
   .card-title {
     font-size: var(--sl-text-lg);
