@@ -6,7 +6,8 @@ description: Auto-generated docs for the navidrome module (services).
 # navidrome
 
 **Category:** `services`  
-**Source:** `modules/services/navidrome.nix`
+**Source:** `modules/services/navidrome.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

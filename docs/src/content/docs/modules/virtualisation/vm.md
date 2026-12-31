@@ -6,7 +6,8 @@ description: Auto-generated docs for the vm module (virtualisation).
 # vm
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/vm.nix`
+**Source:** `modules/virtualisation/vm.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

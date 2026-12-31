@@ -846,11 +846,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1798465808,
-        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -1283,18 +1283,14 @@
         "yo": "yo_2"
       },
       "locked": {
-        "lastModified": 1798567341,
-        "narHash": "sha256-oGKuxFs4/LF5MFPwK1YeV/XEAZ3K0IK/aDqQFGQ+e8o=",
-        "owner": "QuackHack-McBlindy",
-        "repo": "zigduck",
-        "rev": "47b893ee08d56f9061e30631afef3822db7807d7",
-        "type": "github"
+        "lastModified": 1798656214,
+        "narHash": "sha256-yD897r/FRnscWpFctNq/8TjrFucfFoih8kCqF1YkFDs=",
+        "path": "/home/pungkula/zigduck",
+        "type": "path"
       },
       "original": {
-        "owner": "QuackHack-McBlindy",
-        "ref": "dev",
-        "repo": "zigduck",
-        "type": "github"
+        "path": "/home/pungkula/zigduck",
+        "type": "path"
       }
     }
   },

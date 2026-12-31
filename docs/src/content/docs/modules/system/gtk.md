@@ -6,7 +6,8 @@ description: Auto-generated docs for the gtk module (system).
 # gtk
 
 **Category:** `system`  
-**Source:** `modules/system/gtk.nix`
+**Source:** `modules/system/gtk.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

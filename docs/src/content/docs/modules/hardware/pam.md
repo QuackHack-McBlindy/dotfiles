@@ -6,7 +6,8 @@ description: Auto-generated docs for the pam module (hardware).
 # pam
 
 **Category:** `hardware`  
-**Source:** `modules/hardware/pam.nix`
+**Source:** `modules/hardware/pam.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

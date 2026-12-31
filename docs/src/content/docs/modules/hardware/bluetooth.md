@@ -6,7 +6,8 @@ description: Auto-generated docs for the bluetooth module (hardware).
 # bluetooth
 
 **Category:** `hardware`  
-**Source:** `modules/hardware/bluetooth.nix`
+**Source:** `modules/hardware/bluetooth.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

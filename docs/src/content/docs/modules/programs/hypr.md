@@ -6,7 +6,8 @@ description: Auto-generated docs for the hypr module (programs).
 # hypr
 
 **Category:** `programs`  
-**Source:** `modules/programs/hyprland.nix`
+**Source:** `modules/programs/hyprland.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

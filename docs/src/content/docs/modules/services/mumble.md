@@ -6,7 +6,8 @@ description: Auto-generated docs for the mumble module (services).
 # mumble
 
 **Category:** `services`  
-**Source:** `modules/services/mumble.nix`
+**Source:** `modules/services/mumble.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

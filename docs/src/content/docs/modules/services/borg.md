@@ -6,7 +6,8 @@ description: Auto-generated docs for the borg module (services).
 # borg
 
 **Category:** `services`  
-**Source:** `modules/services/borg.nix`
+**Source:** `modules/services/borg.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

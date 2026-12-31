@@ -6,7 +6,8 @@ description: Auto-generated docs for the crossEnv module (system).
 # crossEnv
 
 **Category:** `system`  
-**Source:** `modules/system/crossEnv.nix`
+**Source:** `modules/system/crossEnv.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

@@ -6,7 +6,8 @@ description: Auto-generated docs for the xmrig module (services).
 # xmrig
 
 **Category:** `services`  
-**Source:** `modules/services/xmrig.nix`
+**Source:** `modules/services/xmrig.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

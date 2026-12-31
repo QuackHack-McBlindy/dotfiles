@@ -6,7 +6,8 @@ description: Auto-generated docs for the keyd module (services).
 # keyd
 
 **Category:** `services`  
-**Source:** `modules/services/keyd.nix`
+**Source:** `modules/services/keyd.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

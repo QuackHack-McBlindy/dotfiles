@@ -23,12 +23,16 @@ in {
         cursor_trail            = 1;
         shell                   = "bash";
         confirm_os_window_close = 0;
+        shell_integration       = "enabled";
       };
 
       maps = {
         # 🐈 says ⮞ copy
         "ctrl+c"        = [ "copy_or_interrupt" ];
-        "ctrl+sshift+c" = [ "copy_last_command_output" ];
+         # 🐈 says ⮞ actually copies all
+        "ctrl+shift+a"  = [ "copy_last_command_output" ];
+        # 🐈 says ⮞ copies output of last command
+        "ctrl+shift+c"  = [ "kitten copy_output.py" ];
         # 🐈 says ⮞ search
         "ctrl+f"        = [ "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id" ];
         "kitty_mod+f"   = [ "launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id" ];

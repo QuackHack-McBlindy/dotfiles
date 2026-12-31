@@ -6,7 +6,8 @@ description: Auto-generated docs for the caddy module (virtualisation).
 # caddy
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/caddy.nix`
+**Source:** `modules/virtualisation/caddy.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

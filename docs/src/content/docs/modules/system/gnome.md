@@ -6,7 +6,8 @@ description: Auto-generated docs for the gnome module (system).
 # gnome
 
 **Category:** `system`  
-**Source:** `modules/system/gnome.nix`
+**Source:** `modules/system/gnome.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

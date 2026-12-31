@@ -6,7 +6,8 @@ description: Auto-generated docs for the docker module (virtualisation).
 # docker
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/docker.nix`
+**Source:** `modules/virtualisation/docker.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

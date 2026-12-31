@@ -6,7 +6,8 @@ description: Auto-generated docs for the docker-rootless module (virtualisation)
 # docker-rootless
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/docker-rootless.nix`
+**Source:** `modules/virtualisation/docker-rootless.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

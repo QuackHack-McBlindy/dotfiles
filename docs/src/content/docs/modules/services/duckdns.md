@@ -6,7 +6,8 @@ description: Auto-generated docs for the duckdns module (services).
 # duckdns
 
 **Category:** `services`  
-**Source:** `modules/services/duckdns.nix`
+**Source:** `modules/services/duckdns.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

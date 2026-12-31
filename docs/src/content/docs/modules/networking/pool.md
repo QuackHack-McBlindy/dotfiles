@@ -6,7 +6,8 @@ description: Auto-generated docs for the pool module (networking).
 # pool
 
 **Category:** `networking`  
-**Source:** `modules/networking/pool.nix`
+**Source:** `modules/networking/pool.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

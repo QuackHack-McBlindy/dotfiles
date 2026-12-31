@@ -6,7 +6,8 @@ description: Auto-generated docs for the openrgb module (services).
 # openrgb
 
 **Category:** `services`  
-**Source:** `modules/services/openrgb.nix`
+**Source:** `modules/services/openrgb.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

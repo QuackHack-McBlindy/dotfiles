@@ -6,7 +6,8 @@ description: Auto-generated docs for the caddy module (networking).
 # caddy
 
 **Category:** `networking`  
-**Source:** `modules/networking/caddy.nix`
+**Source:** `modules/networking/caddy.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

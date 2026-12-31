@@ -6,7 +6,8 @@ description: Auto-generated docs for the homepage module (virtualisation).
 # homepage
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/homepage.nix`
+**Source:** `modules/virtualisation/homepage.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

@@ -6,7 +6,8 @@ description: Auto-generated docs for the arr module (virtualisation).
 # arr
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/gluetun.nix`
+**Source:** `modules/virtualisation/gluetun.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

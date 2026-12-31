@@ -6,7 +6,8 @@ description: Auto-generated docs for the ss module (networking).
 # ss
 
 **Category:** `networking`  
-**Source:** `modules/networking/ss.nix`
+**Source:** `modules/networking/ss.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

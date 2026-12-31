@@ -6,7 +6,8 @@ description: Auto-generated docs for the xdg module (system).
 # xdg
 
 **Category:** `system`  
-**Source:** `modules/system/xdg.nix`
+**Source:** `modules/system/xdg.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

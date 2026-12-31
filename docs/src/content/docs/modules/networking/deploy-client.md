@@ -6,7 +6,8 @@ description: Auto-generated docs for the deploy-client module (networking).
 # deploy-client
 
 **Category:** `networking`  
-**Source:** `modules/networking/deploy-client.nix`
+**Source:** `modules/networking/deploy-client.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

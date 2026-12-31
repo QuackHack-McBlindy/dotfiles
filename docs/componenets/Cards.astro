@@ -1,0 +1,98 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from '@astrojs/starlight/components';
+
+export interface Props extends HTMLAttributes<'article'> {
+  title: string;
+  /**
+   * One of:
+   *  - Starlight built-in icon name (e.g. "seti:config", "rocket")
+   *  - Raw SVG path `d` string (starts with "M" or "m")
+   *  - Image URL/path (starts with "/", "http", "data:", or ends in
+   *    .png/.jpg/.jpeg/.svg/.webp/.gif)
+   */
+  icon?: string;
+}
+
+const { title, icon, ...attrs } = Astro.props;
+
+const isSvgPath = typeof icon === 'string' && /^\s*[Mm]/.test(icon);
+const isImage =
+  typeof icon === 'string' &&
+  (icon.startsWith('/') ||
+    icon.startsWith('http') ||
+    icon.startsWith('data:') ||
+    /\.(png|jpe?g|svg|webp|gif)$/i.test(icon));
+const isBuiltinIcon = !!icon && !isSvgPath && !isImage;
+---
+
+<article class="card" {...attrs}>
+  <div class="card-header">
+    {icon && (
+      <span class="card-icon" aria-hidden="true">
+        {isSvgPath && (
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
+            <path d={icon} />
+          </svg>
+        )}
+        {isImage && <img src={icon} alt="" width="24" height="24" />}
+        {isBuiltinIcon && <Icon name={icon} size="1.5rem" />}
+      </span>
+    )}
+    <span class="card-title">{title}</span>
+  </div>
+  <div class="card-content">
+    <slot />
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-black);
+    color: var(--sl-color-gray-2);
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sl-color-white);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .card-icon svg {
+    width: 1em;
+    height: 1em;
+  }
+  .card-icon img {
+    width: 1em;
+    height: 1em;
+    object-fit: contain;
+    display: block;
+  }
+  .card-title {
+    font-size: var(--sl-text-lg);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    line-height: 1.2;
+  }
+  .card-content {
+    flex: 1;
+    font-size: var(--sl-text-base);
+  }
+  .card-content :global(p) {
+    margin: 0;
+  }
+</style>

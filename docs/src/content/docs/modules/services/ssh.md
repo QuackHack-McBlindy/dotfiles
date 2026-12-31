@@ -6,7 +6,8 @@ description: Auto-generated docs for the ssh module (services).
 # ssh
 
 **Category:** `services`  
-**Source:** `modules/services/ssh.nix`
+**Source:** `modules/services/ssh.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

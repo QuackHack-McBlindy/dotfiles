@@ -6,7 +6,8 @@ description: Auto-generated docs for the fs/nixos module (hardware).
 # fs/nixos
 
 **Category:** `hardware`  
-**Source:** `modules/hardware/fs/nixos.nix`
+**Source:** `modules/hardware/fs/nixos.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

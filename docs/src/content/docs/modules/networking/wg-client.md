@@ -6,7 +6,8 @@ description: Auto-generated docs for the wg-client module (networking).
 # wg-client
 
 **Category:** `networking`  
-**Source:** `modules/networking/wg-client.nix`
+**Source:** `modules/networking/wg-client.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

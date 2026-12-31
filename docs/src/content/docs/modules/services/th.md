@@ -6,7 +6,8 @@ description: Auto-generated docs for the th module (services).
 # th
 
 **Category:** `services`  
-**Source:** `modules/services/th.nix`
+**Source:** `modules/services/th.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

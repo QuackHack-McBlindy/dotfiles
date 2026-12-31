@@ -6,7 +6,8 @@ description: Auto-generated docs for the backup module (services).
 # backup
 
 **Category:** `services`  
-**Source:** `modules/services/backup.nix`
+**Source:** `modules/services/backup.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

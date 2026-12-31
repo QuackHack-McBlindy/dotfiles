@@ -6,7 +6,8 @@ description: Auto-generated docs for the audio module (hardware).
 # audio
 
 **Category:** `hardware`  
-**Source:** `modules/hardware/audio.nix`
+**Source:** `modules/hardware/audio.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

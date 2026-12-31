@@ -6,7 +6,8 @@ description: Auto-generated docs for the atuin module (services).
 # atuin
 
 **Category:** `services`  
-**Source:** `modules/services/atuin.nix`
+**Source:** `modules/services/atuin.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

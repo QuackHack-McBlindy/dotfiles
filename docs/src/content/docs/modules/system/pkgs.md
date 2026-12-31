@@ -6,7 +6,8 @@ description: Auto-generated docs for the pkgs module (system).
 # pkgs
 
 **Category:** `system`  
-**Source:** `modules/system/pkgs.nix`
+**Source:** `modules/system/pkgs.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

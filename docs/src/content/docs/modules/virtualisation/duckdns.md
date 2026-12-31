@@ -6,7 +6,8 @@ description: Auto-generated docs for the duckdns module (virtualisation).
 # duckdns
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/duckdns.nix`
+**Source:** `modules/virtualisation/duckdns.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

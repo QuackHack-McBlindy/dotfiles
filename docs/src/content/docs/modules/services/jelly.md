@@ -6,7 +6,8 @@ description: Auto-generated docs for the jelly module (services).
 # jelly
 
 **Category:** `services`  
-**Source:** `modules/services/jelly.nix`
+**Source:** `modules/services/jelly.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

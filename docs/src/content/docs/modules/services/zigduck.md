@@ -6,7 +6,8 @@ description: Auto-generated docs for the zigduck module (services).
 # zigduck
 
 **Category:** `services`  
-**Source:** `modules/services/zigduck.nix`
+**Source:** `modules/services/zigduck.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

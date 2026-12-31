@@ -6,7 +6,8 @@ description: Auto-generated docs for the sunshine module (services).
 # sunshine
 
 **Category:** `services`  
-**Source:** `modules/services/sunshine.nix`
+**Source:** `modules/services/sunshine.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

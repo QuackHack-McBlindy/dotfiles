@@ -6,7 +6,8 @@ description: Auto-generated docs for the thunar module (programs).
 # thunar
 
 **Category:** `programs`  
-**Source:** `modules/programs/thunar.nix`
+**Source:** `modules/programs/thunar.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

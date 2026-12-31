@@ -316,7 +316,7 @@
 
 in {
   # 🦆 duck say ⮞ enabled by exposing `"firefox"` in `this.host.modules.programs`
-  config = lib.mkIf (lib.elem "firefox" cfg) {
+  config = lib.mkIf (lib.elem "firefox" config.this.host.modules.programs) {
     programs.firefox = {
       enable = true;
       package = pkgs.firefox-esr; # 🦆 duck say ⮞ ESR is a good option - required for search engines

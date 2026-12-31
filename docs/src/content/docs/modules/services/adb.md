@@ -6,7 +6,8 @@ description: Auto-generated docs for the adb module (services).
 # adb
 
 **Category:** `services`  
-**Source:** `modules/services/adb.nix`
+**Source:** `modules/services/adb.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

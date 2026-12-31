@@ -6,7 +6,8 @@ description: Auto-generated docs for the sheets module (services).
 # sheets
 
 **Category:** `services`  
-**Source:** `modules/services/gs.nix`
+**Source:** `modules/services/gs.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

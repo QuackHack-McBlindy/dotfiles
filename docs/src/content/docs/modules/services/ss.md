@@ -6,7 +6,8 @@ description: Auto-generated docs for the ss module (services).
 # ss
 
 **Category:** `services`  
-**Source:** `modules/services/shadowsocks.nix`
+**Source:** `modules/services/shadowsocks.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

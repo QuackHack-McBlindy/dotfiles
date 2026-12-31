@@ -17,20 +17,21 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Card from '../../components/Card.astro';
 
 <CardGrid stagger>
-	<Card title="Reproducible" icon="seti:config">
-		Keep machine configurations declarative and version-controlled with Nix.
+        <Card title="Scripts" icon="M12 2L4 6v6c0 5 3.4 9.7 8 10 4.6-.3 8-5 8-10V6l-8-4zm0 4.2l5 2.5V12c0 3.6-2.1 6.9-5 7.9-2.9-1-5-4.3-5-7.9V8.7l5-2.5z">
+                100+ custom scripts.
+        </Card>
+	<Card title="QuickSHell" icon="rocket">
+		View QuickSHell widgets and integrations.
 	</Card>
-	<Card title="Modular" icon="star">
-		Share modules and options across machines while keeping host-specific settings explicit.
+	<Card title="Hyprland" icon="/images/hyprland.png">
+		Explore the Hyprland mix Nix/Lua configuration.
 	</Card>
-	<Card title="Consistent" icon="rocket">
-		Manage packages, services, and system settings from one flake.
-	</Card>
-	<Card title="Desktop" icon="laptop">
-		Explore the desktop environment and its supporting tools.
+	<Card title="Kitty" icon="/images/kitty.png">
+		My terminal of choice: Kitty - with kittens.
 	</Card>
 </CardGrid>
 
@@ -39,6 +40,6 @@ import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 <CardGrid>
 	<LinkCard title="Add new host" href="new-host/installation/" description="Set up a fresh machine in the dotfiles flake." />
 	<LinkCard title="View all machines" href="hosts/" description="Browse the machines managed by this configuration." />
-	<LinkCard title="Hyprland" href="desktop/" description="Explore the desktop environment configuration." />
+	<LinkCard title="Hyprland" href="desktop/desktop" description="Explore the desktop environment configuration." />
 	<LinkCard title="All 276 options" href="reference/options/" description="Browse the NixOS options generated from the module source." />
 </CardGrid>

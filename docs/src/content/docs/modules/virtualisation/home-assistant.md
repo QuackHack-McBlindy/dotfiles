@@ -6,7 +6,8 @@ description: Auto-generated docs for the home-assistant module (virtualisation).
 # home-assistant
 
 **Category:** `virtualisation`  
-**Source:** `modules/virtualisation/home-assistant.nix`
+**Source:** `modules/virtualisation/home-assistant.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

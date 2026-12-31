@@ -6,7 +6,8 @@ description: Auto-generated docs for the gpu/amd module (hardware).
 # gpu/amd
 
 **Category:** `hardware`  
-**Source:** `modules/hardware/gpu/amd.nix`
+**Source:** `modules/hardware/gpu/amd.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

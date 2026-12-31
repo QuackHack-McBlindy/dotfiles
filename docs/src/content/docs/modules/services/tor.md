@@ -6,7 +6,8 @@ description: Auto-generated docs for the tor module (services).
 # tor
 
 **Category:** `services`  
-**Source:** `modules/services/tor.nix`
+**Source:** `modules/services/tor.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

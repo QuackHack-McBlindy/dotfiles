@@ -6,7 +6,8 @@ description: Auto-generated docs for the dns module (networking).
 # dns
 
 **Category:** `networking`  
-**Source:** `modules/networking/dns.nix`
+**Source:** `modules/networking/dns.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

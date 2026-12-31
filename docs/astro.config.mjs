@@ -47,6 +47,10 @@ export default defineConfig({
                      ],
 				},
 				{
+					label: 'Home Directory',
+					items: [{ autogenerate: { directory: 'home-management' } }],
+				},				
+				{
 					label: 'Secrets',
 					items: [{ autogenerate: { directory: 'secrets' } }],
 				},

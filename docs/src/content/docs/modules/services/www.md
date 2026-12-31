@@ -6,7 +6,8 @@ description: Auto-generated docs for the www module (services).
 # www
 
 **Category:** `services`  
-**Source:** `modules/services/www.nix`
+**Source:** `modules/services/www.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 

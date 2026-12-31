@@ -6,7 +6,8 @@ description: Auto-generated docs for the gnome-terminal module (programs).
 # gnome-terminal
 
 **Category:** `programs`  
-**Source:** `modules/programs/gnome-terminal.nix`
+**Source:** `modules/programs/gnome-terminal.nix`  
+**Auto-enabled:** no
 
 ## Enabling
 
