@@ -3,7 +3,7 @@ title: dotfiles
 description: A declarative NixOS configuration for my machines.
 template: splash
 hero:
-  tagline: One flake. Multiple machines. Reproducible NixOS configurations, shared modules, and a desktop setup managed in one place.
+  tagline: One flake. Multiple machines. Reproducible NixOS configurations, shared modules, snart home automations and a desktop setup managed in one place.
   actions:
     - text: Add new host
       link: new-host/installation/
@@ -21,8 +21,11 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Card from '../../components/Card.astro';
 
 <CardGrid stagger>
-	<Card title="Kitty" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/nix.png">
+	<Card title="NixOS" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/nix.png">
 	        One flake, one repository, one source of truth for everything.
+	</Card>
+	<Card title="Documentation" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/docs.png">
+	        Automated documentation updated on every deployment.
 	</Card>
         <Card title="Scripts" icon="rocket">
                 100+ custom scripts.
