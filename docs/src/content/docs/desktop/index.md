@@ -12,27 +12,27 @@ description: Desktop configuration.
 
 <div align="center">
   <strong>Lockscreen</strong>
-  <img src="home/.config/Screenshots/docs/locked.png" alt="Hyprlock" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/locked.png" alt="Hyprlock" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Desktop</strong>
-  <img src="home/.config/Screenshots/docs/desktop.png" alt="Desktop" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/desktop.png" alt="Desktop" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Overview</strong>
-  <img src="home/.config/Screenshots/docs/overview.png" alt="Workspaces Overview" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/overview.png" alt="Workspaces Overview" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Screensaver</strong>
-  <img src="home/.config/Screenshots/docs/screensaver.png" alt="Screensaver" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/screensaver.png" alt="Screensaver" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Wlogout</strong>
-  <img src="home/.config/Screenshots/docs/wlogout.png" alt="Power off menu" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/wlogout.png" alt="Power off menu" width="%50">
 </div><br><br>
 
 

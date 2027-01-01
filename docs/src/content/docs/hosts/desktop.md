@@ -40,7 +40,7 @@ Today my daily driver.
 <!--- THIS_START --->
 ```nix
 {
-  home = "/nix/store/wg6amj0hsg7nnsx6dkqn3g7wmc00j7i9-source/home";
+  home = "/nix/store/j4vl6bi11v0np75d0zs3zf17lj14pivi-source/home";
   host = {
     boot = {
       binfmt = {
@@ -94,6 +94,7 @@ Today my daily driver.
     };
     modules = {
       hardware = [
+        "fs/ext4"
         "cpu/intel"
         "audio"
       ];
@@ -169,7 +170,7 @@ Today my daily driver.
       package = "/nix/store/4x7wpf8561w9pzy55kzkcppa0zzfr3kc-papirus-icon-theme-20260801";
     };
     name = "gtk.css";
-    styles = "/nix/store/wg6amj0hsg7nnsx6dkqn3g7wmc00j7i9-source/modules/themes/css/gtk.css";
+    styles = "/nix/store/j4vl6bi11v0np75d0zs3zf17lj14pivi-source/modules/themes/css/gtk.css";
     wallpaper = "/home/pungkula/.config/.wallpaper.png";
   };
   user = {

@@ -1,3 +1,5 @@
+# dotfiles/modules/hardware/audio.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+#  » ★ QuackHack-McBLindy.com ★ «
 {
   config,
   lib,

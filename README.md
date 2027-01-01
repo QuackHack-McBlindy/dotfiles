@@ -238,7 +238,7 @@ Customized to the max, to maintain all of the below.<br>
 | **Category** | **Contents** |
 |---|---|
 | 🎙️ **Execution** | [![Scripts](https://img.shields.io/badge/📜_Scripts-107-7c3aed?style=plastic)](bin/) [![Voice Scripts](https://img.shields.io/badge/🎙️_Voice_Scripts-73-7c3aed?style=plastic)](bin/) [![Voice Patterns](https://img.shields.io/badge/🎯_Voice_Patterns-8454-7c3aed?style=plastic)](bin/) [![Phrases](https://img.shields.io/badge/💬_Understandable_Phrases-1.14B-7c3aed?style=plastic)](bin/) |
-| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-416-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-101-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
+| 🖥️ **Infrastructure** | [![Hosts](https://img.shields.io/badge/🖥️_Hosts-6-2563eb?style=plastic)](hosts/) [![Phones](https://img.shields.io/badge/📲_Phones-1-2563eb?style=plastic)](hosts/pinephone/default.nix) [![ESP32](https://img.shields.io/badge/ESP32-2-2563eb?style=plastic&logo=espressif&logoColor=white)](modules/devices.nix) [![Packages](https://img.shields.io/badge/📦_Packages-416-f97316?style=plastic)](modules/system/pkgs.nix) [![DevShells](https://img.shields.io/badge/🚧_DevShells-11-f97316?style=plastic)](devShells/) [![Keybindings](https://img.shields.io/badge/⌨️_Keybindings-111-2563eb?style=plastic)](home/hyprland/keybinds.lua) |
 | 🏠 **Home Automation** | [![TVs](https://img.shields.io/badge/📺_TVs-2-0891b2?style=plastic)](modules/myHouse.nix) [![Channels](https://img.shields.io/badge/📺_Channels-17-0891b2?style=plastic)](modules/myHouse.nix) [![Devices](https://img.shields.io/badge/🐝_Devices-47-0891b2?style=plastic)](modules/devices.nix) [![Scenes](https://img.shields.io/badge/🎨_Scenes-19-0891b2?style=plastic)](modules/myHouse.nix) |
 | 🔐 **Security** | [![Yubikeys](https://img.shields.io/badge/🔑_Yubikeys-2-dc2626?style=plastic)](modules/secrets.nix) [![Secrets](https://img.shields.io/badge/🔒_Secrets-42-dc2626?style=plastic)](modules/secrets.nix) |
 | 🚀 **Workflows** | [![Auto--Docs](https://img.shields.io/badge/Auto--Docs-✅-22c55e?style=plastic)](.github/workflows/) [![Auto--Deploy](https://img.shields.io/badge/Auto--Deploy-✅-22c55e?style=plastic)](.github/workflows/) |
@@ -276,27 +276,27 @@ Each window has it's own magnification level configured, that's applied as the w
 
 <div align="center">
   <strong>Lockscreen</strong>
-  <img src="home/.config/Screenshots/docs/locked.png" alt="Hyprlock" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/locked.png" alt="Hyprlock" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Desktop</strong>
-  <img src="home/.config/Screenshots/docs/desktop.png" alt="Desktop" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/desktop.png" alt="Desktop" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Overview</strong>
-  <img src="home/.config/Screenshots/docs/overview.png" alt="Workspaces Overview" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/overview.png" alt="Workspaces Overview" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Screensaver</strong>
-  <img src="home/.config/Screenshots/docs/screensaver.png" alt="Screensaver" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/screensaver.png" alt="Screensaver" width="%50">
 </div><br><br><br>
 
 <div align="center">
   <strong>Wlogout</strong>
-  <img src="home/.config/Screenshots/docs/wlogout.png" alt="Power off menu" width="%50">
+  <img src="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/home/.config/Screenshots/docs/wlogout.png" alt="Power off menu" width="%50">
 </div><br><br>
 
 
@@ -526,10 +526,20 @@ View all keybindings
 | `ctrl+kp_subtract` | `change_font_size all -1` |
 | `ctrl+minus` | `change_font_size all -1` |
 | `ctrl+plus` | `change_font_size all +1` |
-| `ctrl+sshift+c` | `copy_last_command_output` |
+| `ctrl+shift+c` | `copy_selection_or_last_command_output` |
 | `ctrl+underscore` | `change_font_size all -1` |
 | `ctrl+up` | `scroll_line_up` |
+| `ctrl+v` | `paste_from_clipboard` |
+| `kitty_mod+[` | `previous_window` |
+| `kitty_mod+]` | `next_window` |
+| `kitty_mod+enter` | `launch --cwd=current` |
 | `kitty_mod+f` | `launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id` |
+| `kitty_mod+f5` | `reload_config` |
+| `kitty_mod+left` | `previous_tab` |
+| `kitty_mod+q` | `close_tab` |
+| `kitty_mod+right` | `next_tab` |
+| `kitty_mod+t` | `new_tab` |
+| `kitty_mod+w` | `close_window` |
 | `page_down` | `scroll_page_down` |
 | `page_up` | `scroll_page_up` |
 
@@ -631,7 +641,7 @@ Define each hosts data at `config.this.host`.
     }
   };
   modules =   {
-    hardware = [ "cpu/intel" "audio" ];
+    hardware = [ "fs/ext4" "cpu/intel" "audio" ];
     networking = [ "pool" "wg-client" ];
     programs = [ "hypr" "kitty" "thunar" "firefox" "vesktop" "matrix" ];
     services = [ "ssh" "backup" "cache" "keyd" "duckdns" "tor" ];
@@ -1762,6 +1772,7 @@ I like my flakes tiny & ny modules dynamically loaded,
         ducktrace-python.url = "github:QuackHack-McBlindy/ducktrace-python";
         yo.url               = "github:QuackHack-McBlindy/yo";
         #yo.url               = "path:/home/pungkula/new/yo";
+        #zigduck.url          = "path:/home/pungkula/zigduck";
         zigduck.url          = "github:QuackHack-McBlindy/zigduck?ref=dev";
         pokenix.url          = "github:QuackHack-McBlindy/pokenix";
         caddy-duckdns.url    = "github:QuackHack-McBlindy/nix-caddy-duckdns";

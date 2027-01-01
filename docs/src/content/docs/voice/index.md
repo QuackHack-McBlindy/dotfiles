@@ -59,7 +59,6 @@ Browse scripts by category
 - [speed](./speed/)
 
 ## **🎧 Media Management**
-- [call-remote](./call-remote/)
 - [news](./news/)
 
 ## **📁 File Operations**

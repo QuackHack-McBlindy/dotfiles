@@ -21,6 +21,7 @@ this.host.modules.hardware = [ "gpu/amd" ];
 
 ```nix
 # dotfiles/modules/hardware/gpu/amd.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
+#  » ★ QuackHack-McBLindy.com ★ «
 {
   config,
   lib,

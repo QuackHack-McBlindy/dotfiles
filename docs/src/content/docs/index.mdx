@@ -1,12 +1,12 @@
 ---
 title: dotfiles
-description: A declarative NixOS configuration for my machines.
+description: My ecosystem. My rules.
 template: splash
 hero:
-  tagline: One flake. Multiple machines. Reproducible NixOS configurations, shared modules, snart home automations and a desktop setup managed in one place.
+  tagline: One flake. Multiple machines. Reproducible NixOS configurations, shared modules, snart home automations and so much more in one place.
   actions:
     - text: Add new host
-      link: new-host/installation/
+      link: new-host/
       icon: right-arrow
     - text: View all machines
       link: hosts/
@@ -24,28 +24,32 @@ import Card from '../../components/Card.astro';
 	<Card title="NixOS" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/nix.png">
 	        One flake, one repository, one source of truth for everything.
 	</Card>
-	<Card title="Documentation" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/docs.png">
-	        Automated documentation updated on every deployment.
-	</Card>
         <Card title="Scripts" icon="rocket">
                 100+ custom scripts.
         </Card>
 	<Card title="Hyprland" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/hyprland.png">
-		Explore the Hyprland mix Nix/Lua configuration.
-	</Card>
-	<Card title="QuickShell" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/quickshell.svg">
-		View QuickShell widgets and integrations.
+		100+ keybindings - explore the Hyprland mix Nix/Lua configuration.
 	</Card>
 	<Card title="Kitty" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/kitty.png">
 	        My terminal of choice: Kitty - with kittens.
 	</Card>
+	<Card title="QuickShell" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/quickshell.svg">
+		Clever QuickShell widgets and integrations.
+	</Card>
+	<Card title="Documentation" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/docs.png">
+	        Automated documentation updated on every deployment.
+	</Card>
+	<Card title="Offline" icon="https://raw.githubusercontent.com/QuackHack-McBlindy/dotfiles/main/docs/public/images/offline.png">
+	        Unattended / automated offline installation.
+	</Card>
+
 </CardGrid>
 
 ## Where to go next
 
 <CardGrid>
-	<LinkCard title="Add new host" href="new-host/installation/" description="Set up a fresh machine in the dotfiles flake." />
+	<LinkCard title="Add new host" href="new-host/" description="Set up a fresh machine in the dotfiles flake." />
 	<LinkCard title="View all machines" href="hosts/" description="Browse the machines managed by this configuration." />
-	<LinkCard title="Hyprland" href="desktop/desktop" description="Explore the desktop environment configuration." />
+	<LinkCard title="Hyprland" href="desktop/" description="Explore the desktop environment configuration." />
 	<LinkCard title="All 276 options" href="reference/options/" description="Browse the NixOS options generated from the module source." />
 </CardGrid>

@@ -120,10 +120,20 @@ description: Hyprland/QuickShell/terminal keybindings.
 | `ctrl+kp_subtract` | `change_font_size all -1` |
 | `ctrl+minus` | `change_font_size all -1` |
 | `ctrl+plus` | `change_font_size all +1` |
-| `ctrl+sshift+c` | `copy_last_command_output` |
+| `ctrl+shift+c` | `copy_selection_or_last_command_output` |
 | `ctrl+underscore` | `change_font_size all -1` |
 | `ctrl+up` | `scroll_line_up` |
+| `ctrl+v` | `paste_from_clipboard` |
+| `kitty_mod+[` | `previous_window` |
+| `kitty_mod+]` | `next_window` |
+| `kitty_mod+enter` | `launch --cwd=current` |
 | `kitty_mod+f` | `launch --location=hsplit --allow-remote-control kitty +kitten search.py @active-kitty-window-id` |
+| `kitty_mod+f5` | `reload_config` |
+| `kitty_mod+left` | `previous_tab` |
+| `kitty_mod+q` | `close_tab` |
+| `kitty_mod+right` | `next_tab` |
+| `kitty_mod+t` | `new_tab` |
+| `kitty_mod+w` | `close_window` |
 | `page_down` | `scroll_page_down` |
 | `page_up` | `scroll_page_up` |
 

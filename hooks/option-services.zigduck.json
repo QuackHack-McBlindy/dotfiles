@@ -1,7 +1,7 @@
 {
   "services.zigduck.broker": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -22,7 +22,7 @@
   },
   "services.zigduck.cli.enable": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -44,7 +44,7 @@
   },
   "services.zigduck.dashboard.enable": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -66,7 +66,7 @@
   },
   "services.zigduck.dashboard.host": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -88,7 +88,7 @@
   },
   "services.zigduck.dashboard.logFile": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -110,7 +110,7 @@
   },
   "services.zigduck.dashboard.openFirewall": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -132,7 +132,7 @@
   },
   "services.zigduck.dashboard.passwordFile": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -150,7 +150,7 @@
   },
   "services.zigduck.dashboard.port": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -172,7 +172,7 @@
   },
   "services.zigduck.dashboard.secure": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -194,7 +194,7 @@
   },
   "services.zigduck.debug": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -215,7 +215,7 @@
   },
   "services.zigduck.enable": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -236,7 +236,7 @@
   },
   "services.zigduck.extraEnv": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -253,7 +253,7 @@
   },
   "services.zigduck.gnomeExtension.enable": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -275,7 +275,7 @@
   },
   "services.zigduck.logFile": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -296,7 +296,7 @@
   },
   "services.zigduck.stateDir": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -317,7 +317,7 @@
   },
   "services.zigduck.user": {
     "declarations": [
-      "/nix/store/4k5018iahp496kxz0sqka4z03lvsgrij-source/options/service.nix"
+      "/nix/store/chq2f4c6bd0hyhci5m6w1dxkffzzb760-source/options/service.nix"
     ],
     "default": {
       "_type": "literalExpression",

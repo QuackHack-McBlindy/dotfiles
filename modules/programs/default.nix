@@ -24,15 +24,15 @@ in {
           hide = "firejail --net=tornet bash";
           mp3 = "find /Pool/Music -type f -name '*.mp3' | fzf | xargs mpg123";
           psx = "ps aux | fzf --preview 'echo {} | awk '\\''{print $2}'\\'' | xargs -I {} ps --pid {}'";
-          ls = "lsd --tree --depth 1";
-          ls2 = "lsd --tree --depth 2";
-          ls3 = "lsd --tree --depth 3";
-          ls4 = "lsd --tree --depth 4";
+          ls = "lsd --tree --depth 1 --hyperlink=auto";
+          ls2 = "lsd --tree --depth 2 --hyperlink=auto";
+          ls3 = "lsd --tree --depth 3 --hyperlink=auto";
+          ls4 = "lsd --tree --depth 4 --hyperlink=auto";
           services = "sudo systemctl-tui";
           ipnr = "dig +short myip.opendns.com @resolver1.opendns.com";
           localip = "nmcli device show | grep -oP 'IP4.ADDRESS\\[1\\]:\\s+\\K192\\.168\\.1\\.[0-9]+/24'";
           ips = "ifconfig -a | grep -o 'inet6\\? \\(addr:\\)\\?\\s\\?\\(\\(\\([0-9]\\+\\.\\)\\{3\\}[0-9]\\+\\)\\|[a-fA-F0-9:]\\+\\)' | awk '{ sub(/inet6? (addr:)? ?/, \"\"); print }'";
-          clr = "clear";
+          clr = "printf '\033[H\033[3J'";
           clean = "nix-collect-garbage";
           cleand = "nix-collect-garbage -d";
           flush = "rm -rf ~/.local/share/Trash/*";
@@ -48,6 +48,7 @@ in {
           source /home/${config.this.user.me.name}/.shell/functions.sh
           source /home/${config.this.user.me.name}/.shell/aliases.sh
           source /home/${config.this.user.me.name}/.gumrc
+          source <(kitty +complete setup bash)
 
           # 🦆 duck say ⮞ interactive shell setup
           eval "$(/run/current-system/sw/bin/starship init bash --print-full-init)"
@@ -83,6 +84,7 @@ in {
           echo "😻😻😻😻😻😻😻"
           echo "🦆🦆🦆🦆🦆🦆🦆"
           echo "-----> hejsan från Bash <-----"
+          lsd --tree --depth 2 --hyperlink=auto
         '';
       };
 

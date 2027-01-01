@@ -11,7 +11,7 @@ export default defineConfig({
 		starlight({
 			title: 'dotfiles',
 			description: 'Declarative NixOS configuration for multiple machines.',
-			logo: { src: './src/assets/profile.png', alt: 'QuackHack duck mascot' },
+			logo: { src: './src/assets/profile.png', alt: 'QuackHack profile' },
 			favicon: '/favicon.png',
 			social: [{ icon: 'github', label: 'GitHub', href: repo }],
 			editLink: { baseUrl: `${repo}/edit/${branch}/docs/` },
@@ -20,68 +20,85 @@ export default defineConfig({
 			sidebar: [
 				{
 					label: 'Add new host',
-					items: [{ autogenerate: { directory: 'new-host' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'new-host', collapsed: true } }],
 				},
 				{
 					label: 'View machines',
-					items: [{ autogenerate: { directory: 'hosts' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'hosts', collapsed: true } }],
 				},
 				{
-					label: 'Hyprland / QuickShell',
-					items: [{ autogenerate: { directory: 'desktop' } }],
+					label: 'Desktop',
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'desktop', collapsed: true } }],
 				},
 				{
 					label: 'Keybindings',
-					items: [{ autogenerate: { directory: 'keybindings' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'keybindings', collapsed: true } }],
 				},
 				{
                      label: 'CLI',
+                     collapsed: true,
                      items: [
                          { label: 'View all commands', link: '/cli/index' },
                      ],
 				},
 				{
                      label: 'Voice',
+                     collapsed: true,
                      items: [
                          { label: 'View all voice commands', link: '/voice/index' },
                      ],
 				},
 				{
 					label: 'Home Directory',
-					items: [{ autogenerate: { directory: 'home-management' } }],
-				},				
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'home-management', collapsed: true } }],
+				},
+				{
+					label: 'Home Automation',
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'home-automations', collapsed: true } }],
+				},
 				{
 					label: 'Secrets',
-					items: [{ autogenerate: { directory: 'secrets' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'secrets', collapsed: true } }],
 				},
 				{
 					label: 'Tests',
-					items: [{ autogenerate: { directory: 'tests' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'tests', collapsed: true } }],
 				},
 				{
 					label: 'Workflows',
-					items: [{ autogenerate: { directory: 'workflows' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'workflows', collapsed: true } }],
 				},
 				{
 					label: 'Packages',
-					items: [{ autogenerate: { directory: 'packages' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'packages', collapsed: true } }],
 				},
 				{
 					label: 'Modules',
 					items: [
-						{ label: 'Hardware',       items: [{ autogenerate: { directory: 'modules/hardware' } }] },
-						{ label: 'System',         items: [{ autogenerate: { directory: 'modules/system' } }] },
-						{ label: 'Networking',     items: [{ autogenerate: { directory: 'modules/networking' } }] },
-						{ label: 'Services',       items: [{ autogenerate: { directory: 'modules/services' } }] },
-						{ label: 'Programs',       items: [{ autogenerate: { directory: 'modules/programs' } }] },
-						{ label: 'Virtualisation', items: [{ autogenerate: { directory: 'modules/virtualisation' } }] },
+						{ label: 'Hardware',       items: [{ autogenerate: { directory: 'modules/hardware', collapsed: true } }] },
+						{ label: 'System',         items: [{ autogenerate: { directory: 'modules/system', collapsed: true } }] },
+						{ label: 'Networking',     items: [{ autogenerate: { directory: 'modules/networking', collapsed: true } }] },
+						{ label: 'Services',       items: [{ autogenerate: { directory: 'modules/services', collapsed: true } }] },
+						{ label: 'Programs',       items: [{ autogenerate: { directory: 'modules/programs', collapsed: true } }] },
+						{ label: 'Virtualisation', items: [{ autogenerate: { directory: 'modules/virtualisation', collapsed: true } }] },
 					],
 				},
 				
 				
 				{
 					label: 'Option reference',
-					items: [{ autogenerate: { directory: 'reference/options' } }],
+					collapsed: true,
+					items: [{ autogenerate: { directory: 'reference/options', collapsed: true } }],
 				},
 			],
 		}),

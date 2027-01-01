@@ -1,7 +1,7 @@
 {
   "programs.kitty.enable": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -20,15 +20,32 @@
     "readOnly": false,
     "type": "boolean"
   },
-  "programs.kitty.maps": {
+  "programs.kitty.kittens": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
       "text": "{ }"
     },
-    "description": "Keybindings: attrset from key-combo → list of actions.",
+    "description": "Custom kittens: attrset from kitten name (without .py) to Python source.\nWritten to ~/.config/kitty/kitty/<name>.py and runnable as\n`kitty +kitten <name>`.\n",
+    "loc": [
+      "programs",
+      "kitty",
+      "kittens"
+    ],
+    "readOnly": false,
+    "type": "attribute set of strings concatenated with \"\\n\""
+  },
+  "programs.kitty.maps": {
+    "declarations": [
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Keybindings: attrset from key-combo to list of actions.",
     "loc": [
       "programs",
       "kitty",
@@ -37,9 +54,43 @@
     "readOnly": false,
     "type": "attribute set of list of string"
   },
+  "programs.kitty.mouseMaps": {
+    "declarations": [
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "{ }"
+    },
+    "description": "Mouse bindings: attrset from mouse button and event to list of actions.\nGenerates mouse_map directives in kitty.conf.\n",
+    "loc": [
+      "programs",
+      "kitty",
+      "mouseMaps"
+    ],
+    "readOnly": false,
+    "type": "attribute set of list of string"
+  },
+  "programs.kitty.openActions": {
+    "declarations": [
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
+    ],
+    "default": {
+      "_type": "literalExpression",
+      "text": "[ ]"
+    },
+    "description": "open-actions.conf blocks; each inner list is one block of lines.",
+    "loc": [
+      "programs",
+      "kitty",
+      "openActions"
+    ],
+    "readOnly": false,
+    "type": "list of list of string"
+  },
   "programs.kitty.settings": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -56,7 +107,7 @@
   },
   "programs.kitty.theme.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -74,7 +125,7 @@
   },
   "programs.kitty.theme.borders.active": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -93,7 +144,7 @@
   },
   "programs.kitty.theme.borders.bell": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -112,7 +163,7 @@
   },
   "programs.kitty.theme.borders.inactive": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -131,7 +182,7 @@
   },
   "programs.kitty.theme.colors.bright.black": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -151,7 +202,7 @@
   },
   "programs.kitty.theme.colors.bright.blue": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -171,7 +222,7 @@
   },
   "programs.kitty.theme.colors.bright.cyan": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -191,7 +242,7 @@
   },
   "programs.kitty.theme.colors.bright.green": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -211,7 +262,7 @@
   },
   "programs.kitty.theme.colors.bright.magenta": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -231,7 +282,7 @@
   },
   "programs.kitty.theme.colors.bright.red": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -251,7 +302,7 @@
   },
   "programs.kitty.theme.colors.bright.white": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -271,7 +322,7 @@
   },
   "programs.kitty.theme.colors.bright.yellow": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -291,7 +342,7 @@
   },
   "programs.kitty.theme.colors.normal.black": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -311,7 +362,7 @@
   },
   "programs.kitty.theme.colors.normal.blue": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -331,7 +382,7 @@
   },
   "programs.kitty.theme.colors.normal.cyan": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -351,7 +402,7 @@
   },
   "programs.kitty.theme.colors.normal.green": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -371,7 +422,7 @@
   },
   "programs.kitty.theme.colors.normal.magenta": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -391,7 +442,7 @@
   },
   "programs.kitty.theme.colors.normal.red": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -411,7 +462,7 @@
   },
   "programs.kitty.theme.colors.normal.white": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -431,7 +482,7 @@
   },
   "programs.kitty.theme.colors.normal.yellow": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -451,7 +502,7 @@
   },
   "programs.kitty.theme.cursor.color": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -470,7 +521,7 @@
   },
   "programs.kitty.theme.cursor.textColor": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -489,7 +540,7 @@
   },
   "programs.kitty.theme.enable": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -511,7 +562,7 @@
   },
   "programs.kitty.theme.foreground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -529,7 +580,7 @@
   },
   "programs.kitty.theme.marks.mark1.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -549,7 +600,7 @@
   },
   "programs.kitty.theme.marks.mark1.foreground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -569,7 +620,7 @@
   },
   "programs.kitty.theme.marks.mark2.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -589,7 +640,7 @@
   },
   "programs.kitty.theme.marks.mark2.foreground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -609,7 +660,7 @@
   },
   "programs.kitty.theme.marks.mark3.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -629,7 +680,7 @@
   },
   "programs.kitty.theme.marks.mark3.foreground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -649,7 +700,7 @@
   },
   "programs.kitty.theme.selection.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -668,7 +719,7 @@
   },
   "programs.kitty.theme.selection.foreground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -687,7 +738,7 @@
   },
   "programs.kitty.theme.tabBar.activeBackground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -706,7 +757,7 @@
   },
   "programs.kitty.theme.tabBar.activeForeground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -725,7 +776,7 @@
   },
   "programs.kitty.theme.tabBar.background": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -744,7 +795,7 @@
   },
   "programs.kitty.theme.tabBar.inactiveBackground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -763,7 +814,7 @@
   },
   "programs.kitty.theme.tabBar.inactiveForeground": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -782,7 +833,7 @@
   },
   "programs.kitty.theme.titlebar.macos": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -801,7 +852,7 @@
   },
   "programs.kitty.theme.titlebar.wayland": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",
@@ -820,7 +871,7 @@
   },
   "programs.kitty.theme.urlColor": {
     "declarations": [
-      "/nix/store/xqz1kvk85gmxw09rjxgv2fmin0gn8fkp-source/options/kitty.nix"
+      "/nix/store/r4gb0vgf1a6p3ks6w39wk590p081s6kc-source/options/kitty.nix"
     ],
     "default": {
       "_type": "literalExpression",

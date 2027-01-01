@@ -35,8 +35,8 @@ description: "Android TV Controller. Fuzzy search all media types and creates pl
 | 18 | `{"phrase":"{typ} i [favoriter\|spellistan]","prefix":""}` | `typ` |
 | 19 | `{"phrase":"{typ} den här [låten] i [favoriter\|spellistan]","prefix":""}` | `typ` |
 | 20 | `{"phrase":"{typ} till [den] [här] [låten] i [favoriter\|spellistan]","prefix":""}` | `typ` |
-| 21 | `{"phrase":"ring {typ}","prefix":""}` | `typ` |
-| 22 | `{"phrase":"hitta {typ}","prefix":""}` | `typ` |
+| 21 | `{"phrase":"(ring\|hitta) {typ} i {room}","prefix":""}` | `room`, `typ` |
+| 22 | `{"phrase":"(ring\|hitta) {typ}","prefix":""}` | `typ` |
 
 
 ## Slot Value Lists

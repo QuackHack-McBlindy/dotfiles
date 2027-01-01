@@ -125,5 +125,167 @@ for category in "${CATEGORIES[@]}"; do
   done < <(find -L "$module_dir" -type f -name '*.nix' -print0)
 done
 
+
+home_module="$REPO_ROOT/modules/home.nix"
+home_doc="$REPO_ROOT/docs/src/content/docs/home-management/index.md"
+
+if [[ -f "$home_module" && -f "$home_doc" ]]; then
+  tmp="$(mktemp)"
+  awk -v modfile="$home_module" '
+    BEGIN {
+      while ((getline line < modfile) > 0) module_content = module_content line "\n"
+      close(modfile)
+    }
+    /<!--- HOME_START --->/ {
+      print
+      print "```nix"
+      printf "%s", module_content
+      print "```"
+      skip = 1
+      next
+    }
+    /<!--- HOME_END --->/ {
+      skip = 0
+      print
+      next
+    }
+    !skip { print }
+  ' "$home_doc" > "$tmp"
+  mv "$tmp" "$home_doc"
+  echo "Home Module Docs OK!"
+else
+  echo "Home Module Docs SKIPPED!"
+fi
+
+
+home_auto_module="$REPO_ROOT/modules/myHouse.nix"
+home_auto_doc="$REPO_ROOT/docs/src/content/docs/home-automations/index.md"
+
+if [[ -f "$home_auto_module" && -f "$home_auto_doc" ]]; then
+  tmp="$(mktemp)"
+  awk -v modfile="$home_auto_module" '
+    BEGIN {
+      while ((getline line < modfile) > 0) module_content = module_content line "\n"
+      close(modfile)
+    }
+    /<!--- HOME_AUTOMATIONS_START --->/ {
+      print
+      print "```nix"
+      printf "%s", module_content
+      print "```"
+      skip = 1
+      next
+    }
+    /<!--- HOME_AUTOMATIONS_END --->/ {
+      skip = 0
+      print
+      next
+    }
+    !skip { print }
+  ' "$home_auto_doc" > "$tmp"
+  mv "$tmp" "$home_auto_doc"
+  echo "Home Automation Docs OK!"
+else
+  echo "Home Automation Docs SKIPPED!"
+fi
+
+
+home_devices_module="$REPO_ROOT/modules/devices.nix"
+home_devices_doc="$REPO_ROOT/docs/src/content/docs/home-automations/devices.md"
+
+if [[ -f "$home_devices_module" && -f "$home_devices_doc" ]]; then
+  tmp="$(mktemp)"
+  awk -v modfile="$home_devices_module" '
+    BEGIN {
+      while ((getline line < modfile) > 0) module_content = module_content line "\n"
+      close(modfile)
+    }
+    /<!--- HOME_DEVICES_START --->/ {
+      print
+      print "```nix"
+      printf "%s", module_content
+      print "```"
+      skip = 1
+      next
+    }
+    /<!--- HOME_DEVICES_END --->/ {
+      skip = 0
+      print
+      next
+    }
+    !skip { print }
+  ' "$home_devices_doc" > "$tmp"
+  mv "$tmp" "$home_devices_doc"
+  echo "Home Devices Docs OK!"
+else
+  echo "Home Devices Docs SKIPPED!"
+fi
+
+
+
+home_scenes_module="$REPO_ROOT/modules/scenes.nix"
+home_scenes_doc="$REPO_ROOT/docs/src/content/docs/home-automations/scenes.md"
+
+if [[ -f "$home_scenes_module" && -f "$home_scenes_doc" ]]; then
+  tmp="$(mktemp)"
+  awk -v modfile="$home_scenes_module" '
+    BEGIN {
+      while ((getline line < modfile) > 0) module_content = module_content line "\n"
+      close(modfile)
+    }
+    /<!--- HOME_SCENES_START --->/ {
+      print
+      print "```nix"
+      printf "%s", module_content
+      print "```"
+      skip = 1
+      next
+    }
+    /<!--- HOME_SCENES_END --->/ {
+      skip = 0
+      print
+      next
+    }
+    !skip { print }
+  ' "$home_scenes_doc" > "$tmp"
+  mv "$tmp" "$home_scenes_doc"
+  echo "Home Scenes Docs OK!"
+else
+  echo "Home Scenes Docs SKIPPED!"
+fi
+
+
+qs_readme="$REPO_ROOT/home/.config/quickshell/README.md"
+qs_doc="$REPO_ROOT/docs/src/content/docs/desktop/quickshell.md"
+
+if [[ -f "$qs_readme" && -f "$qs_doc" ]]; then
+  tmp="$(mktemp)"
+  awk -v modfile="$qs_readme" '
+    BEGIN {
+      while ((getline line < modfile) > 0) module_content = module_content line "\n"
+      close(modfile)
+    }
+    /<!--- QUICKSHELL_START --->/ {
+      print
+      print "```nix"
+      printf "%s", module_content
+      print "```"
+      skip = 1
+      next
+    }
+    /<!--- QUICKSHELL_END --->/ {
+      skip = 0
+      print
+      next
+    }
+    !skip { print }
+  ' "$qs_doc" > "$tmp"
+  mv "$tmp" "$qs_doc"
+  echo "QuickShell Docs OK!"
+else
+  echo "QuickShell Docs SKIPPED!"
+fi
+
+
 echo ""
 echo "Generated $total doc file(s) (skipped $skipped category dir(s))."

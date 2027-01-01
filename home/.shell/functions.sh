@@ -1,13 +1,66 @@
 # dotfiles/home/.shell/functions.sh ⮞ https://github.com/quackhack-mcblindy/dotfiles
 # 🦆 says ⮞ sourced bash functions (mostly junk)
 
+
+# 🦆 ⮞ CD HISTORY
+declare -ga __dir_history=("$PWD")
+declare -gi __dir_history_index=0
+
+# 🦆 ⮞ interactive cd with history
+function cd() {
+    local target
+
+    if [[ $# -eq 0 ]]; then
+        target=$(find ~ -type d 2>/dev/null | fzf) || return
+        [[ -n "$target" ]] || return 0
+    else
+        target=$1
+    fi
+
+    builtin cd -- "$target" || return
+
+    [[ "$PWD" == "${__dir_history[__dir_history_index]}" ]] && return 0
+
+    __dir_history=(
+        "${__dir_history[@]:0:$((__dir_history_index + 1))}"
+    )
+
+    __dir_history+=( "$PWD" )
+    __dir_history_index=$((${#__dir_history[@]} - 1))
+
+    lsd --tree --depth 1 --hyperlink=auto
+}
+
+# BACK
+function __dir_back() {
+    (( __dir_history_index > 0 )) || return 0
+
+    local target=$((__dir_history_index - 1))
+
+    builtin cd -- "${__dir_history[$target]}" || return
+    __dir_history_index=$target
+}
+
+# FORWARD
+function __dir_forward() {
+    (( __dir_history_index < ${#__dir_history[@]} - 1 )) || return 0
+
+    local target=$((__dir_history_index + 1))
+
+    builtin cd -- "${__dir_history[$target]}" || return
+    __dir_history_index=$target
+}
+
+
+
+
 hidden() {
     firejail --net=tornet bash -c "$*";
 }
 
 lsc() {
     git clone https://github.com/quackhack-mcblindy/dotfiles.git /tmp/dotfiles &&
-    cd /tmp/dotfiles &&
+    cd /tmp/dotfiles && rm -rf .git &&
     {
         nix-shell -p eza --run 'eza --code'
     }
@@ -192,14 +245,6 @@ wait() {
     fi
 }
 
-# 🦆 ⮞ interactive cd
-cd() {
-    if [ -z "$1" ]; then
-        builtin cd "$(find ~ -type d | fzf)"
-    else
-        builtin cd "$1" && ls
-    fi
-}
 
 detect_language() {
     local text="$1"

@@ -155,7 +155,7 @@ in {
         "<!-- DOCS_CLI_START -->" "<!-- DOCS_CLI_END -->"
 
       sync_marked_section "desktop" "$README_PATH" \
-        "docs/src/content/docs/desktop/desktop.md" \
+        "docs/src/content/docs/desktop/index.md" \
         "<!-- DOCS_DESKTOP_START -->" "<!-- DOCS_DESKTOP_END -->"
 
     '';

@@ -77,7 +77,6 @@ Browse scripts by category
 - [wifi](./wifi/)
 
 ## **🎧 Media Management**
-- [call-remote](./call-remote/)
 - [hacker-news](./hacker-news/)
 - [news](./news/)
 - [transcode](./transcode/)

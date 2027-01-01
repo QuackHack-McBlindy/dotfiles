@@ -75,23 +75,16 @@
                 loader.systemd-boot.enable = true;
                 loader.efi.canTouchEfiVariables = true;
                 binfmt.emulatedSystems = [ "aarch64-linux" ];
-                initrd = {
-                    availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
-                };
+                initrd.availableKernelModules = [ "xhci_pci" "ahci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
             };
 
             # 🦆 duck say ⮞ modulez
             modules   = {
-                hardware   = [ "cpu/intel" "audio" ];
+                hardware   = [ "fs/ext4" "cpu/intel" "audio" ];
                 system     = [ "nix" "pkgs" "crossEnv" "xdg" "gtk" ];
                 networking = [ "pool" "wg-client" ];
-                services   = [
-                  # smart home / voice
-                  #"yo-client"
-                  # networking services
-                  "ssh" "backup" "cache" "keyd" "duckdns" "tor"
-                ];
-                programs       = [ "hypr" "kitty" "thunar" "firefox" "vesktop" "matrix" ];
+                services   = [ "ssh" "backup" "cache" "keyd" "duckdns" "tor" ];
+                programs   = [ "hypr" "kitty" "thunar" "firefox" "vesktop" "matrix" ];
                 virtualisation = [ "docker" "vm" ];
             };
 
@@ -112,81 +105,6 @@
     };
 
 
-    services.orca.enable = false;
-
-    environment.sessionVariables = {
-      LIBVA_DRIVER_NAME = "iHD";
-    };
-
-
-
-    nixpkgs.overlays = [
-      (final: prev: {
-        buildGo125Module = prev.buildGoModule.override {
-          go = prev.go_1_26;
-        };
-      })
-
-      (final: prev: {
-        piper-phonemize = prev.piper-phonemize.overrideAttrs (old: {
-          cmakeFlags = (old.cmakeFlags or []) ++ [
-            "-DBUILD_TESTING=OFF"
-          ];
-        });
-      })
-
-      (final: prev:
-        let
-          pyopenjtalkFix = pyprev: {
-            pyopenjtalk-plus = pyprev.pyopenjtalk-plus.overridePythonAttrs (old: {
-              disabledTests = (old.disabledTests or []) ++ [
-                "test_run_njd_from_mecab_invalid_input_should_not_break_next_call"
-              ];
-            });
-          };
-
-          patchedPython313 = prev.python313.override {
-            packageOverrides = pyfinal: pyprev:
-              (pyopenjtalkFix pyprev) // {
-                nanoemoji = pyprev.nanoemoji.overrideAttrs (old: {
-                  src = old.src.overrideAttrs (_: {
-                    hash = "sha256-FysyKC01XBnRiur5RR9fcsTxQqE8x0JJHSoe3q6JtKc=";
-                  });
-                });
-              };
-          };
-
-          patchedPython314 = (prev.python314.override {
-            packageOverrides = pyfinal: pyprev:
-              pyopenjtalkFix pyprev;
-          }).overrideAttrs (old: {
-            passthru = old.passthru // {
-              doc = null;
-            };
-          });
-        in {
-          python313 = patchedPython313;
-          python314 = patchedPython314;
-
-          python313Packages = patchedPython313.pkgs;
-          python314Packages = patchedPython314.pkgs;
-        })
-    ];
-
-
-    # 🦆 duck say ⮞ diskz
-    fileSystems."/" =
-        { device = "/dev/disk/by-label/nixos";
-          fsType = "ext4";
-        };
-
-    fileSystems."/boot" =
-        { device  = "/dev/disk/by-label/boot";
-          fsType  = "vfat";
-          options = [ "fmask=0022" "dmask=0022" ];
-        };
-
-    swapDevices = [ ];
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

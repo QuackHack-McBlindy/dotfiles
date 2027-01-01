@@ -1,5 +1,6 @@
 # dotfiles/modules/hardware/cpu/intel.nix ⮞ https://github.com/quackhack-mcblindy/dotfiles
-{ # 🦆 say ⮞ intel cpu hardware configurations
+#  » ★ QuackHack-McBLindy.com ★ «
+{
   config,
   lib,
   pkgs,

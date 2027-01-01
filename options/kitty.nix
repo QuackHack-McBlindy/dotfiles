@@ -11,7 +11,7 @@
   cfgTheme = config.programs.kitty.theme;
   inherit (lib)
     mkOption mkEnableOption mkIf mkMerge types mkDefault
-    concatStringsSep mapAttrsToList optional concatLists;
+    concatStringsSep mapAttrsToList optional concatLists filter;
 
   renderValue = v:
     if builtins.isBool v then (if v then "yes" else "no")
@@ -31,10 +31,23 @@
         map (action: "map ${key} ${action}") actions) maps)
     );
 
+  renderMouseMaps = maps:
+    concatStringsSep "\n" (
+      concatLists (mapAttrsToList (key: actions:
+        map (action: "mouse_map ${key} ${action}") actions
+      ) maps)
+    );
+
   confText =
-    let s = renderSettings cfg.settings;
-        m = renderMaps cfg.maps;
-    in if m == "" then s + "\n" else "${s}\n${m}\n";
+    let
+      s = renderSettings cfg.settings;
+      m = renderMaps cfg.maps;
+      mm = renderMouseMaps cfg.mouseMaps;
+    in
+      concatStringsSep "\n" (filter (x: x != "") [ s m mm ]) + "\n";
+
+  renderOpenActions = blocks:
+    concatStringsSep "\n\n" (map (concatStringsSep "\n") blocks) + "\n";
 
   hexColor = types.addCheck types.str
     (s: builtins.match "#[0-9a-fA-F]{6}" s != null);
@@ -115,8 +128,34 @@ in {
     maps = mkOption {
       type = types.attrsOf (types.listOf types.str);
       default = {};
-      description = "Keybindings: attrset from key-combo → list of actions.";
+      description = "Keybindings: attrset from key-combo to list of actions.";
     };
+
+    mouseMaps = mkOption {
+      type = types.attrsOf (types.listOf types.str);
+      default = {};
+      description = ''
+        Mouse bindings: attrset from mouse button and event to list of actions.
+        Generates mouse_map directives in kitty.conf.
+      '';
+    };
+
+    openActions = mkOption {
+      type = types.listOf (types.listOf types.str);
+      default = [];
+      description = "open-actions.conf blocks; each inner list is one block of lines.";
+    };
+
+    kittens = mkOption {
+      type = types.attrsOf types.lines;
+      default = {};
+      description = ''
+        Custom kittens: attrset from kitten name (without .py) to Python source.
+        Written to ~/.config/kitty/kitty/<name>.py and runnable as
+        `kitty +kitten <name>`.
+      '';
+    };
+
 
     theme = {
       enable = mkEnableOption "kitty theme.conf generation";
@@ -199,9 +238,18 @@ in {
     (mkIf cfg.enable {
       environment.systemPackages = [ pkgs.kitty ];
       file.".config/kitty/kitty.conf" = confText;
+      file.".config/kitty/open-actions.conf" = renderOpenActions cfg.openActions;
     })
     (mkIf cfgTheme.enable {
       file.".config/kitty/theme.conf" = themeText;
+    })
+
+    (mkIf (cfg.enable && cfg.kittens != {}) {
+      file = lib.mapAttrs' (name: content:
+        lib.nameValuePair
+          ".config/kitty/${lib.removeSuffix ".py" name}.py"
+          content
+      ) cfg.kittens;
     })
 
   ];}
